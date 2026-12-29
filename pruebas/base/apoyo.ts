@@ -1,5 +1,5 @@
 import { Client } from 'pg'
-import { inject } from 'vitest'
+import { inject, vi } from 'vitest'
 
 export type Rol = 'postgres' | 'mero_app' | 'mero_migrador'
 
@@ -24,4 +24,10 @@ export async function baseNueva() {
   await admin.query(`grant connect on database ${nombre} to mero_app`)
   await admin.end()
   return nombre
+}
+
+/** Lo que necesita `variables.ts`. Se llama antes de importar código del servidor. */
+export function prepararVariables(base: string) {
+  vi.stubEnv('DATABASE_URL', urlDe('mero_app', base))
+  vi.stubEnv('BETTER_AUTH_SECRETS', `1:${crypto.randomUUID()}${crypto.randomUUID()}`)
 }

@@ -61,6 +61,12 @@ module.exports = {
       from: { path: '^src/', pathNot: '^src/infraestructura/' },
       to: { path: 'node_modules/@vercel/' },
     },
+    {
+      name: 'better-auth-solo-en-acceso',
+      severity: 'error',
+      from: { path: '^src/', pathNot: '^src/modulos/acceso/' },
+      to: { path: 'node_modules/better-auth/' },
+    },
     { name: 'sin-ciclos', severity: 'error', from: { path: '^src/' }, to: { circular: true } },
   ],
   options: {

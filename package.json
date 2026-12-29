@@ -19,6 +19,9 @@
     "neon:preparar": "tsx --conditions=react-server scripts/preparar-neon.ts",
     "db:verificar": "tsx --conditions=react-server scripts/verificar-base.ts",
     "vercel-build": "pnpm db:verificar && next build",
+    "usuario:invitar": "tsx --conditions=react-server scripts/usuario.ts invitar",
+    "usuario:quitar": "tsx --conditions=react-server scripts/usuario.ts quitar",
+    "usuario:reiniciar-factor": "tsx --conditions=react-server scripts/usuario.ts reiniciar-factor",
     "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
@@ -35,6 +38,7 @@
     "react-dom": "19.3.1",
     "server-only": "0.0.1",
     "sharp": "0.35.6",
+    "uqr": "0.1.3",
     "zod": "4.6.7"
   },
   "devDependencies": {

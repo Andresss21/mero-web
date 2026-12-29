@@ -2,7 +2,7 @@ import type { Client } from 'pg'
 import { afterAll, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 import { PERMISOS } from '@/compartido/tipos/permisos'
 import type { Actor } from '@/modulos/acceso'
-import { baseNueva, conectar, urlDe } from './apoyo'
+import { baseNueva, conectar, prepararVariables } from './apoyo'
 
 const falso = vi.hoisted(() => ({ actor: null as Actor | null, vencidas: [] as string[], falla: false }))
 vi.mock('next/cache', () => ({
@@ -13,7 +13,7 @@ vi.mock('next/cache', () => ({
 }))
 vi.mock('@/modulos/acceso', async (original) => ({
   ...(await original<typeof import('@/modulos/acceso')>()),
-  actorActual: async () => falso.actor,
+  sesionActual: async () => falso.actor && { actor: falso.actor, segundoFactor: true },
 }))
 
 const persona: Actor = { tipo: 'persona', usuarioId: null, nombre: 'Prueba', permisos: PERMISOS }
@@ -27,7 +27,7 @@ let cambiarMarca: typeof import('@/modulos/catalogo').cambiarMarca
 
 beforeAll(async () => {
   const nombre = await baseNueva()
-  vi.stubEnv('DATABASE_URL', urlDe('mero_app', nombre))
+  prepararVariables(nombre)
   // `cambios` no se puede vaciar como la aplicación.
   sql = await conectar('postgres', nombre)
   ;({ editarMarca } = await import('@/entradas/panel/marcas'))
