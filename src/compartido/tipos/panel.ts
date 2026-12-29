@@ -1,6 +1,6 @@
 import type { Descuento, FotoPublica } from './catalogo'
 import type { Permiso } from './permisos'
-import type { Color, Terminacion, TipoDeRegla } from './valores'
+import type { Color, Terminacion, TipoDeRegla, Via } from './valores'
 
 // Datos privados. La página no puede importar este archivo.
 
@@ -59,4 +59,31 @@ export type DatosPanel = {
   portada: (string | null)[]
   inventarioActivo: boolean
   permisos: Permiso[]
+}
+
+/** La semana en curso y las tres anteriores, de lunes a domingo en hora de El Salvador. */
+export type Metricas = {
+  /** Cuatro, de la más vieja a la actual. `inicio` es el lunes: `2026-12-28`. */
+  semanas: { inicio: string; mensajes: number }[]
+  /** De la más usada a la menos. Solo las que tienen mensajes. */
+  vias: { via: Via; mensajes: number }[]
+  /** `porcentaje` es `null` si nadie empezó una caja. */
+  cajas: { iniciadas: number; terminadas: number; porcentaje: number | null }
+  noEncuentran: { termino: string; veces: number }[]
+  masPedidos: { nombre: string; unidades: number }[]
+  /** En catálogo y sin una sola consulta. */
+  sinConsultas: { id: string; nombre: string }[]
+  presupuesto: { usos: { uso: string; pedidos: number }[]; montoMasFrecuente: number | null }
+  ultimos: {
+    codigo: string
+    via: Via
+    creadaEn: string
+    totalCentavos: number | null
+    productos: { nombre: string; cantidad: number }[]
+    busca: string | null
+    uso: string | null
+    montoCentavos: number | null
+    categoriaId: string | null
+    termino: string | null
+  }[]
 }

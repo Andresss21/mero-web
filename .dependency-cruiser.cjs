@@ -34,8 +34,14 @@ module.exports = {
     {
       name: 'pagina-sin-datos-privados',
       severity: 'error',
-      from: { path: '^src/(app/\\(publico\\)|componentes/publico|entradas/publico)/' },
+      from: { path: '^src/(app/\\(publico\\)|componentes/publico)/' },
       to: { path: privado },
+    },
+    {
+      name: 'rutas-publicas-solo-registran-consultas',
+      severity: 'error',
+      from: { path: '^src/(entradas/publico|app/api/publico|lecturas/publica)' },
+      to: { path: privado, pathNot: '^src/modulos/((consultas|archivos)/index|catalogo/esquema)\\.ts$' },
     },
     {
       name: 'compartido-no-depende-de-nadie',

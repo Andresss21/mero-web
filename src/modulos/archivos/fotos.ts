@@ -5,7 +5,6 @@ import { base, type Tx } from '@/infraestructura/base'
 import { registrarError } from '@/infraestructura/registro'
 import { fotoPublica } from './direcciones'
 import { fotos } from './esquema'
-import { procesar } from './procesar'
 
 /** Una foto libre se borra a los siete días. */
 export async function marcarUso(tx: Tx, enUso: string[], libres: string[]) {
@@ -19,6 +18,8 @@ export async function marcarUso(tx: Tx, enUso: string[], libres: string[]) {
 
 /** Nace libre: pasa a estar en uso cuando un producto la guarda. */
 export async function guardarFoto(original: Buffer) {
+  // Aquí y no arriba: la página usa este módulo para las direcciones y no necesita cargar sharp.
+  const { procesar } = await import('./procesar')
   const { grande, chica, ancho, alto } = await procesar(original)
   const id = crypto.randomUUID()
   const [rutaGrande, rutaChica] = [1200, 640].map((lado) => `${AMBIENTE}/fotos/${id}-${lado}.webp`) as [
