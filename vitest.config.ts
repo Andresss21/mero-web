@@ -14,6 +14,14 @@ export default defineConfig({
         resolve: { alias },
         test: { name: 'rapidas', include: ['pruebas/unidad/**/*.test.ts', 'pruebas/limites/**/*.test.ts'] },
       },
+      {
+        resolve: { alias },
+        test: {
+          name: 'base',
+          include: ['pruebas/base/**/*.test.ts'],
+          globalSetup: 'pruebas/base/preparar.ts',
+        },
+      },
     ],
   },
 })
