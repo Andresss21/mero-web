@@ -1,14 +1,13 @@
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { migrate } from 'drizzle-orm/node-postgres/migrator'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
-import { Client } from 'pg'
+import { conectar } from './conexion'
 
 const carpeta = { migrationsFolder: './drizzle' }
 
 /** Conexión directa, nunca la compartida: el migrador necesita la misma sesión de principio a fin. */
-export async function migrar(connectionString: string) {
-  const cliente = new Client({ connectionString })
-  await cliente.connect()
+export async function migrar(url: string) {
+  const cliente = await conectar(url)
   try {
     await cliente.query("set lock_timeout = '10s'")
     await migrate(drizzle(cliente), carpeta)
@@ -18,9 +17,8 @@ export async function migrar(connectionString: string) {
 }
 
 /** Cuántas migraciones del repositorio le faltan a la base. */
-export async function pendientes(connectionString: string) {
-  const cliente = new Client({ connectionString, connectionTimeoutMillis: 15_000 })
-  await cliente.connect()
+export async function pendientes(url: string) {
+  const cliente = await conectar(url)
   try {
     const { rows } = await cliente.query<{ hash: string }>('select hash from drizzle.__drizzle_migrations')
     const aplicadas = new Set(rows.map((r) => r.hash))

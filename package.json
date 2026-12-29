@@ -16,6 +16,7 @@
     "formato": "prettier --write . --log-level warn",
     "db:generar": "drizzle-kit generate",
     "db:migrar": "tsx --conditions=react-server scripts/migrar.ts",
+    "neon:preparar": "tsx --conditions=react-server scripts/preparar-neon.ts",
     "db:verificar": "tsx --conditions=react-server scripts/verificar-base.ts",
     "vercel-build": "pnpm db:verificar && next build",
     "prepare": "git config core.hooksPath .githooks"
