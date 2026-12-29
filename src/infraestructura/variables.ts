@@ -21,6 +21,9 @@ const esquema = z.object({
   BETTER_AUTH_URL: direccion.optional(),
   /** Obliga a configurar el segundo factor. Debe ser `si` antes de guardar datos reales. */
   EXIGIR_SEGUNDO_FACTOR: z.enum(['si', 'no']).default('no'),
+  // Las pone Vercel al conectar el almacén de fotos: una, la otra o las dos.
+  BLOB_STORE_ID: z.string().optional(),
+  BLOB_READ_WRITE_TOKEN: z.string().optional(),
   // Las pone Vercel.
   VERCEL_ENV: z.enum(['production', 'preview', 'development']).optional(),
   VERCEL_URL: dominio,

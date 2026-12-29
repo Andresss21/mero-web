@@ -1,2 +1,2 @@
 export { fotoPublica } from './direcciones'
-export { marcarUso } from './fotos'
+export { guardarFoto, limpiarFotos, marcarUso } from './fotos'

@@ -4,7 +4,7 @@
 # Claves y datos locales
 .env*
 !.env.ejemplo
-/.almacen/
+/public/local/
 /copias/
 
 # Generado
