@@ -1,0 +1,6 @@
+minimumReleaseAge: 0
+savePrefix: ''
+allowBuilds:
+  esbuild: false
+  sharp: false
+  unrs-resolver: false

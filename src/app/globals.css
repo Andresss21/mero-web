@@ -1,0 +1,18 @@
+/* Variables comunes. El fondo y la letra los define cada parte en su layout. */
+:root {
+  --azul: #6ebbd6;
+  --hondo: #246b87;
+  --claro: #ddf0f6;
+  --tinta: #1c1829;
+  --rosa: #f7a8bb;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}

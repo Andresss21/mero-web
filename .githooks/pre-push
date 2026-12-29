@@ -1,0 +1,3 @@
+#!/bin/sh
+# Arreglo urgente: git push --no-verify
+exec pnpm revisar

@@ -1,0 +1,4 @@
+docs/
+.next/
+drizzle/
+pnpm-lock.yaml

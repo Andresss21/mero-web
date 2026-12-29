@@ -1,0 +1,16 @@
+# Documentos internos: no se publican
+/docs/
+
+# Claves y datos locales
+.env*
+!.env.ejemplo
+/.almacen/
+/copias/
+
+# Generado
+node_modules/
+.next/
+.vercel/
+next-env.d.ts
+*.tsbuildinfo
+/test-results/
