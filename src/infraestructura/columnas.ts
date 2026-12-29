@@ -18,3 +18,9 @@ export const instante = (nombre: string) => timestamp(nombre, { withTimezone: tr
 
 /** Postgres 18. Ordena por fecha de creación. */
 export const uuidv7 = sql`uuidv7()`
+
+/** Para `onConflictDoUpdate`: cada columna toma el valor que se quiso insertar. */
+export const loNuevo = <C extends string>(...columnas: C[]) =>
+  Object.fromEntries(
+    columnas.map((c) => [c, sql.raw(`excluded.${c.replace(/[A-Z]/g, (l) => `_${l.toLowerCase()}`)}`)]),
+  ) as Record<C, SQL>

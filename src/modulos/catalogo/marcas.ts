@@ -1,21 +1,33 @@
 import 'server-only'
-import { eq } from 'drizzle-orm'
+import { count, eq, inArray } from 'drizzle-orm'
 import { claveDeMarca } from '@/compartido/funciones/texto'
 import type { Marca } from '@/compartido/tipos/panel'
 import type { Tx } from '@/infraestructura/base'
-import { marcas } from './esquema'
+import { loNuevo } from '@/infraestructura/columnas'
+import { marcas, productos } from './esquema'
 
 const columnas = { id: marcas.id, nombre: marcas.nombre, activa: marcas.activa, version: marcas.version }
 
-export const marcaPorId = async (tx: Tx, id: string): Promise<Marca | undefined> =>
-  (await tx.select(columnas).from(marcas).where(eq(marcas.id, id)))[0]
+export const marcasPorId = (tx: Tx, ids: string[]): Promise<Marca[]> =>
+  tx.select(columnas).from(marcas).where(inArray(marcas.id, ids))
 
-/** `version` es la que se vio al editar; la fila queda con la siguiente. */
-export async function cambiarMarca(tx: Tx, m: Marca): Promise<Marca> {
-  const [fila] = await tx
-    .update(marcas)
-    .set({ nombre: m.nombre, clave: claveDeMarca(m.nombre), activa: m.activa, version: m.version + 1 })
-    .where(eq(marcas.id, m.id))
-    .returning(columnas)
-  return fila!
+/** Las que ya existen, aunque estén escritas de otra forma. */
+export const marcasPorNombre = (tx: Tx, nombres: string[]): Promise<Marca[]> =>
+  tx
+    .select(columnas)
+    .from(marcas)
+    .where(inArray(marcas.clave, nombres.map(claveDeMarca)))
+
+export async function guardarMarcas(tx: Tx, filas: Marca[]) {
+  await tx
+    .insert(marcas)
+    .values(filas.map((m) => ({ ...m, clave: claveDeMarca(m.nombre) })))
+    .onConflictDoUpdate({ target: marcas.id, set: loNuevo('nombre', 'clave', 'activa', 'version') })
 }
+
+export async function borrarMarcas(tx: Tx, ids: string[]) {
+  await tx.delete(marcas).where(inArray(marcas.id, ids))
+}
+
+export const productosDeMarca = async (tx: Tx, id: string) =>
+  (await tx.select({ total: count() }).from(productos).where(eq(productos.marcaId, id)))[0]!.total

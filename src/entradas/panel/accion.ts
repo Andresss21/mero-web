@@ -43,7 +43,7 @@ export const accion =
       // Ya se guardó: responder con un error haría que se repita el cambio.
       registrarError('vencer caché', error)
     }
-    return { ok: true, datos: escrito.datos, cambio: escrito.cambio }
+    return { ok: true, datos: escrito.datos, ...(escrito.cambio && { cambio: escrito.cambio }) }
   }
 
 /** Única forma de publicar una consulta del dashboard. */

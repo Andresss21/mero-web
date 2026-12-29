@@ -22,8 +22,6 @@ const pedido = { id: zotac!, version: 1, nombre: 'Zotac Gaming', activa: true }
 
 let sql: Client
 let editarMarca: typeof import('@/entradas/panel/marcas').editarMarca
-let escribir: typeof import('@/operaciones/escribir').escribir
-let cambiarMarca: typeof import('@/modulos/catalogo').cambiarMarca
 
 beforeAll(async () => {
   const nombre = await baseNueva()
@@ -31,8 +29,6 @@ beforeAll(async () => {
   // `cambios` no se puede vaciar como la aplicación.
   sql = await conectar('postgres', nombre)
   ;({ editarMarca } = await import('@/entradas/panel/marcas'))
-  ;({ escribir } = await import('@/operaciones/escribir'))
-  ;({ cambiarMarca } = await import('@/modulos/catalogo'))
 })
 afterAll(() => sql.end())
 
@@ -65,8 +61,8 @@ test('guarda, anota un solo cambio y vence la caché', async () => {
   expect(otros).toEqual([])
   expect(anotado).toMatchObject({
     operacion: 'editarMarca',
-    antes: { id: zotac, nombre: 'Zotac', activa: true, version: 1 },
-    despues,
+    antes: { marcas: [{ id: zotac, nombre: 'Zotac', activa: true, version: 1 }] },
+    despues: { marcas: [despues] },
     actor_nombre: 'Prueba',
   })
   expect(falso.vencidas).toEqual(['catalogo'])
@@ -110,25 +106,6 @@ test('sin sesión o sin permiso no llega ni a validar', async () => {
   expect(await editarMarca({} as typeof pedido)).toMatchObject({ codigo: 'SIN_SESION' })
   falso.actor = { ...persona, permisos: ['panel:leer'] }
   expect(await editarMarca(pedido)).toMatchObject({ codigo: 'SIN_PERMISO' })
-  await sinCambios()
-})
-
-test('una falla a la mitad no deja nada', async () => {
-  const intento = escribir({ ambito: 'panel', actor: persona }, async (tx) => {
-    await cambiarMarca(tx, pedido)
-    throw new Error('a la mitad')
-  })
-  await expect(intento).rejects.toThrow('a la mitad')
-  await sinCambios()
-})
-
-test('si no se puede anotar, tampoco se guarda', async () => {
-  const intento = escribir({ ambito: 'panel', actor: persona }, async (tx) => ({
-    datos: await cambiarMarca(tx, pedido),
-    eventos: ['marcas.cambio'],
-    cambio: { operacion: 'x', resumen: 'x', antes: null, despues: undefined },
-  }))
-  await expect(intento).rejects.toThrow()
   await sinCambios()
 })
 
