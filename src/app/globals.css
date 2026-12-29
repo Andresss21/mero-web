@@ -5,6 +5,17 @@
   --claro: #ddf0f6;
   --tinta: #1c1829;
   --rosa: #f7a8bb;
+
+  /* Fondo de un producto: `var(--fondo-${color})`. Uno por cada valor de COLORES. */
+  --fondo-azul: var(--azul);
+  --fondo-rosa: var(--rosa);
+  --fondo-azul_claro: var(--claro);
+  --fondo-blanco: #fff;
+
+  /* Unidades de las tarjetas. `MarcoVista` las cambia para mostrarlas a escala. */
+  --vw: 1vw;
+  --svh: 1svh;
+  --px: 1px;
 }
 
 *,
