@@ -2,6 +2,7 @@ import 'server-only'
 import { attachDatabasePool } from '@vercel/functions'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { Pool } from 'pg'
+import { registrarError } from './registro'
 import { variables } from './variables'
 
 const url = new URL(variables.DATABASE_URL)
@@ -17,6 +18,8 @@ const conexiones = new Pool({
   idleTimeoutMillis: 5_000,
   connectionTimeoutMillis: 10_000,
 })
+// Sin esto, una conexión libre que se corta detiene el servidor.
+conexiones.on('error', (error) => registrarError('conexiones', error))
 // Cierra las conexiones libres antes de que Vercel suspenda la función.
 attachDatabasePool(conexiones)
 

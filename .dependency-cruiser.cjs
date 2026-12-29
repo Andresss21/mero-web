@@ -1,6 +1,6 @@
 /** Límites que protegen datos. Si se mueve una carpeta, se actualiza su ruta aquí en el mismo cambio. */
 const privado =
-  '^src/(modulos|operaciones|calculo|entradas/panel|lecturas/(panel|metricas)|componentes/panel)'
+  '^src/(modulos|operaciones|calculo|entradas/panel|lecturas/(panel|metricas)|componentes/panel|compartido/tipos/panel)'
 
 module.exports = {
   forbidden: [

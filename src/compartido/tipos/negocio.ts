@@ -1,0 +1,11 @@
+/** Productos que la portada muestra de cada categoría. */
+export const VISIBLES_POR_CATEGORIA = 2
+
+export const PUESTOS = [1, 2, 3, 4, 5] as const
+export type Puesto = (typeof PUESTOS)[number]
+
+/** Grados que se inclina cada destacado, según su puesto. */
+export const GIROS: Record<Puesto, number> = { 1: -3, 2: 3, 3: -3, 4: 7, 5: -7 }
+
+/** Unidades de una misma pieza que caben en la caja. */
+export const MAXIMO_POR_PIEZA = 9
