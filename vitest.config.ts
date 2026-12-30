@@ -20,6 +20,8 @@ export default defineConfig({
           name: 'base',
           include: ['pruebas/base/**/*.test.ts'],
           globalSetup: 'pruebas/base/preparar.ts',
+          // Con varias suites a la vez, copiar la plantilla puede tardar.
+          hookTimeout: 60_000,
         },
       },
     ],

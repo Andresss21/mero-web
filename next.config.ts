@@ -1,14 +1,6 @@
 import type { NextConfig } from 'next'
 import { PHASE_DEVELOPMENT_SERVER } from 'next/constants'
-
-const encabezados = [
-  { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'X-Frame-Options', value: 'DENY' },
-  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-  // La propuesta usa la marca de Mero sin que la haya aprobado: no debe aparecer en buscadores.
-  { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
-]
+import { encabezados } from './encabezados'
 
 const config = (fase: string): NextConfig => ({
   // Las páginas `.muestra.tsx` solo existen con `pnpm dev`.
@@ -19,7 +11,7 @@ const config = (fase: string): NextConfig => ({
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
-  headers: async () => [{ source: '/(.*)', headers: encabezados }],
+  headers: async () => [{ source: '/(.*)', headers: encabezados(fase === PHASE_DEVELOPMENT_SERVER) }],
 })
 
 export default config
