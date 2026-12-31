@@ -79,13 +79,15 @@ test('un cambio en el panel se ve en la siguiente carga de la página, y deshace
   }
   expect(await precio()).toContain('$279.95')
 
-  const fila = page.getByRole('listitem').filter({ hasText: 'Acer ED320QR' })
-  await fila.getByRole('button', { name: 'Descontar $1' }).click()
-  await expect(page.getByRole('status')).toContainText('Descuento en 1 producto')
+  await page.getByRole('link', { name: 'Descuentos' }).click()
+  await page.getByLabel('Descuento ($)').fill('1')
+  await page.getByRole('button', { name: /Acer ED320QR/ }).click()
+  await page.getByRole('button', { name: 'Aplicar descuento' }).click()
+  await expect(page.getByText('Descuento en 1 producto')).toBeVisible()
   expect(await precio()).toContain('$278.95')
 
   await page.getByRole('button', { name: 'Deshacer' }).click()
-  await expect(page.getByRole('status')).toContainText('Se deshizo')
+  await expect(page.getByText('Se deshizo')).toBeVisible()
   expect(await precio()).toContain('$279.95')
   expect(bloqueos).toEqual([])
 })

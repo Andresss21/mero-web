@@ -1,10 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
-import { abrirPanel, esAccesible } from './apoyo'
+import { abrirPanel, aviso, boton, esAccesible } from './apoyo'
 
 const AJUSTES = '/panel/ajustes'
-const aviso = (page: Page) => page.getByRole('main').locator('..').getByRole('status').last()
 const fila = (page: Page, marca: string) => page.getByRole('listitem').filter({ hasText: marca })
-const boton = (page: Page, nombre: string) => page.getByRole('button', { name: nombre, exact: true })
 
 async function agregar(page: Page, texto: string) {
   await page.getByLabel('Agregar marcas').fill(texto)

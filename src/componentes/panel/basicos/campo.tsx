@@ -37,6 +37,11 @@ export const TextoLargo = (p: Omit<ComponentProps<'textarea'>, 'className'>) => 
   <textarea {...use(Contexto)} {...p} className={`${css.texto} ${css.largo}`} />
 )
 
+/** Lista de opciones del navegador. */
+export const Desplegable = (p: Omit<ComponentProps<'select'>, 'className'>) => (
+  <select {...use(Contexto)} {...p} className={css.texto} />
+)
+
 export const Texto = (p: Omit<ComponentProps<'input'>, 'className'>) => (
   <input {...use(Contexto)} {...p} className={css.texto} />
 )

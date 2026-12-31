@@ -38,7 +38,7 @@ async function ConDatos({ children }: { children: React.ReactNode }) {
     )
 
   return (
-    <ProveedorDelPanel datos={r.datos}>
+    <ProveedorDelPanel datos={r.datos} hora={new Date().toISOString()}>
       <MantenerSesion />
       <Permisos valor={r.datos.permisos} />
       {children}

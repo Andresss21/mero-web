@@ -1,6 +1,7 @@
 import 'server-only'
 import { z } from 'zod'
 import { MAXIMO_CENTAVOS } from '@/compartido/funciones/dinero'
+import { faltaParaPublicar } from '@/compartido/funciones/falta-para-publicar'
 import { ErrorDeNegocio } from '@/infraestructura/errores'
 import type { ProductoCompleto } from '@/lecturas/productos'
 
@@ -43,7 +44,7 @@ export function comprobarVersiones(
 /** Falla si alguno está en el catálogo sin foto o sin precio. */
 export function comprobarPublicables(productos: ProductoCompleto[]) {
   const incompletos = productos.flatMap((p) => {
-    const falta = [p.fotoId === null && 'foto', p.precioCentavos === null && 'precio'].filter(Boolean)
+    const falta = faltaParaPublicar({ tieneFoto: p.fotoId !== null, precioCentavos: p.precioCentavos })
     return p.enCatalogo && falta.length ? [{ nombre: p.nombre, falta: falta.join(', ') }] : []
   })
   if (incompletos.length)
