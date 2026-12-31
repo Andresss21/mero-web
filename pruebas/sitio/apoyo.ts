@@ -23,11 +23,15 @@ export async function esAccesible(page: Page) {
 export const aviso = (page: Page) => page.getByRole('main').locator('..').getByRole('status').last()
 export const boton = (page: Page, nombre: string) => page.getByRole('button', { name: nombre, exact: true })
 
-/** Lo que muestra la página pública de un producto, o nada si no está. */
+/** La tarjeta de un producto en el catálogo público, o nada si no está. El precio va partido: `$279` y `95`. */
 export async function enLaPagina(page: Page, nombre: string) {
   const publica = await page.context().newPage()
-  await publica.goto('/')
-  const textos = await publica.getByRole('listitem').filter({ hasText: nombre }).allTextContents()
+  await publica.goto('/catalogo')
+  await expect(publica.getByRole('article').first()).toBeVisible()
+  // Cada categoría muestra solo los primeros: buscar enseña todos.
+  await publica.getByRole('searchbox').first().fill(nombre)
+  await expect(publica.getByText(/¿No aparece\?|Se consigue igual/)).toBeVisible()
+  const textos = await publica.getByRole('article').filter({ hasText: nombre }).allTextContents()
   await publica.close()
   return textos.join()
 }

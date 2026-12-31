@@ -49,7 +49,7 @@ test('rotar: salen dos destacados, una categoría queda vacía, entra otro y se 
 
   await boton(page, 'Deshacer').click()
   await expect(aviso(page)).toContainText('Se deshizo')
-  expect(await enLaPagina(page, 'Acer ED320QR')).toContain('$279.95')
+  expect(await enLaPagina(page, 'Acer ED320QR')).toContain('$279')
   expect(await enLaPagina(page, 'Kolink Observatory')).toBe('')
 
   // La rotación ya aplicada no deja marcas ni pregunta al salir.
@@ -105,7 +105,7 @@ test('descontar varios: acepta coma, avisa bajo el costo, omite el que quedaría
   await aplicar.click()
   await expect(page).toHaveURL('/panel')
   await expect(aviso(page)).toHaveText('Descuento en 1 producto. Se omitió 1')
-  expect(await enLaPagina(page, 'Logitech G910')).toContain('$49.95')
+  expect(await enLaPagina(page, 'Logitech G910')).toContain('$49')
 
   await page.goto('/panel/descuentos')
   await expect(producto(page, 'Logitech G910')).toContainText('Hasta el 1 ene, 10:00 a. m.')
@@ -115,7 +115,7 @@ test('descontar varios: acepta coma, avisa bajo el costo, omite el que quedaría
   await expect(producto(page, 'Logitech G910')).toContainText('$99.95 → $89.95')
   await boton(page, 'Quitar descuento').click()
   await expect(aviso(page)).toHaveText('Se quitó el descuento a 1 producto')
-  expect(await enLaPagina(page, 'Logitech G910')).toContain('$99.95')
+  expect(await enLaPagina(page, 'Logitech G910')).toContain('$99')
 })
 
 test('en celular, la barra de acción queda encima del aviso y de la navegación', async ({ browser }) => {

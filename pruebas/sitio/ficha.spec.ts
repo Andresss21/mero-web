@@ -50,8 +50,11 @@ test('editar: la vista previa muestra lo escrito, llega a la página, se conserv
   await boton(page, 'Guardar y publicar').click()
   await expect(page).toHaveURL('/panel/pagina')
   await expect(aviso(page)).toContainText('Se guardó Logitech G910')
-  expect(previa).toContain('Teclado para la prueba.')
-  expect(await enLaPagina(page, 'Logitech G910')).toContain('$68')
+  const publicado = await enLaPagina(page, 'Logitech G910')
+  for (const texto of ['$68', '-$20.00', 'Teclado para la prueba.']) {
+    expect(previa).toContain(texto)
+    expect(publicado).toContain(texto)
+  }
 
   // Otra ventana lo lee de la base, no de lo que quedó en pantalla.
   const otra = await abrirFicha(browser, 'Logitech G910')
@@ -125,7 +128,7 @@ test('dos personas editan el mismo producto y nadie pierde lo escrito', async ({
   await expect(una.getByLabel('Descripción')).toHaveValue('Lo que escribió una.')
   await boton(una, 'Guardar y publicar').click()
   await expect(aviso(una)).toContainText('Se guardó Archer nuevo')
-  expect(await enLaPagina(una, 'Archer nuevo')).not.toBe('')
+  expect(await enLaPagina(una, 'Archer nuevo')).toContain('Lo que escribió una.')
 })
 
 test('con el inventario apagado, ninguna pantalla lo menciona salvo Ajustes', async ({ browser }) => {
