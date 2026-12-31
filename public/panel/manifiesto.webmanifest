@@ -1,0 +1,17 @@
+{
+  "id": "/panel",
+  "name": "Panel de Mero",
+  "short_name": "Panel Mero",
+  "description": "Administración del catálogo de Mero",
+  "lang": "es-SV",
+  "start_url": "/panel",
+  "scope": "/panel",
+  "display": "standalone",
+  "background_color": "#f6f5f8",
+  "theme_color": "#6ebbd6",
+  "icons": [
+    { "src": "/panel/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/panel/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/panel/icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

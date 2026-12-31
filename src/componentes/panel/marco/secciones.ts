@@ -6,33 +6,45 @@ export const SECCIONES: {
   ruta: string
   nombre: string
   icono: NombreDeIcono
-  permiso: Permiso
+  /** Hacen falta todos. */
+  permisos: Permiso[]
   enBarra?: true
   /** En la barra inferior, donde no cabe el nombre completo. */
   corto?: string
   /** Abajo en el menú, junto a «Cerrar sesión». */
   alFinal?: true
 }[] = [
-  { ruta: '/panel', nombre: 'Inicio', icono: 'inicio', permiso: 'panel:leer', enBarra: true },
+  { ruta: '/panel', nombre: 'Inicio', icono: 'inicio', permisos: ['panel:leer'], enBarra: true },
   {
     ruta: '/panel/pagina',
     nombre: 'Editar la página',
     corto: 'Página',
     icono: 'pagina',
-    permiso: 'catalogo:escribir',
+    permisos: ['catalogo:escribir'],
     enBarra: true,
   },
-  { ruta: '/panel/rotar', nombre: 'Rotar el catálogo', icono: 'rotar', permiso: 'catalogo:escribir' },
-  { ruta: '/panel/descuentos', nombre: 'Descuentos', icono: 'descuento', permiso: 'precios:escribir' },
-  { ruta: '/panel/reglas', nombre: 'Reglas de precio', icono: 'regla', permiso: 'precios:escribir' },
+  { ruta: '/panel/rotar', nombre: 'Rotar el catálogo', icono: 'rotar', permisos: ['catalogo:escribir'] },
+  { ruta: '/panel/descuentos', nombre: 'Descuentos', icono: 'descuento', permisos: ['precios:escribir'] },
+  {
+    ruta: '/panel/reglas',
+    nombre: 'Reglas de precio',
+    icono: 'regla',
+    permisos: ['costos:leer', 'precios:escribir'],
+  },
   {
     ruta: '/panel/metricas',
     nombre: 'Métricas',
     icono: 'metricas',
-    permiso: 'metricas:leer',
+    permisos: ['metricas:leer'],
     enBarra: true,
   },
-  { ruta: '/panel/ajustes', nombre: 'Ajustes', icono: 'ajustes', permiso: 'ajustes:escribir', alFinal: true },
+  {
+    ruta: '/panel/ajustes',
+    nombre: 'Ajustes',
+    icono: 'ajustes',
+    permisos: ['ajustes:escribir'],
+    alFinal: true,
+  },
 ]
 
 /** Inicio es la raíz de las demás rutas: solo se marca en la suya. */

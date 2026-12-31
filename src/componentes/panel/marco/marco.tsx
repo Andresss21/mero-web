@@ -48,7 +48,7 @@ function Armazon({ children }: { children: ReactNode }) {
     medir.observe(pie.current!)
     return () => medir.disconnect()
   }, [])
-  const secciones = SECCIONES.filter((s) => !permisos || permisos.includes(s.permiso))
+  const secciones = SECCIONES.filter((s) => !permisos || s.permisos.every((p) => permisos.includes(p)))
   const [alFinal, principales] = [secciones.filter((s) => s.alFinal), secciones.filter((s) => !s.alFinal)]
   const cerrar = () => setAbierta(false)
   const puedeAgregar = !permisos || permisos.includes('catalogo:escribir')
