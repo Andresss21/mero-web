@@ -1,0 +1,88 @@
+.bloque {
+  display: grid;
+  gap: 14px;
+}
+.linea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.reglas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 12px;
+}
+.regla {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  height: 100%;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--gris);
+  text-decoration: none;
+}
+a.regla {
+  color: var(--tinta);
+}
+.regla:hover {
+  box-shadow: inset 0 0 0 2px var(--azul);
+}
+.nombre {
+  font-size: 23px;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.cuantos {
+  font-weight: 650;
+}
+
+.editor {
+  display: grid;
+  gap: 34px;
+}
+.calculo {
+  display: grid;
+  gap: 20px;
+  max-width: 760px;
+}
+.dos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  align-items: start;
+  gap: 20px 14px;
+}
+.propios {
+  display: grid;
+  gap: 6px;
+}
+.propio {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 14px;
+  background: var(--claro);
+  font-weight: 650;
+  line-height: 1.15;
+}
+.propio img {
+  object-fit: contain;
+}
+.valor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.valor input {
+  width: 96px;
+}
+@media (max-width: 760px) {
+  .valor {
+    grid-column: 2;
+  }
+}

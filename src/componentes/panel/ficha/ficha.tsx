@@ -5,7 +5,6 @@ import { faltaParaPublicar } from '@/compartido/funciones/falta-para-publicar'
 import type { ProductoDelPanel } from '@/compartido/tipos/panel'
 import { guardarProducto } from '@/entradas/panel/productos'
 import { Boton } from '../basicos/boton'
-import { Icono } from '../basicos/icono'
 import { Alerta } from '../basicos/mensaje'
 import { BarraDeAccion, Pantalla } from '../basicos/pantalla'
 import { conConflicto } from '../estado/con-conflicto'
@@ -14,8 +13,8 @@ import { useBorrador } from '../estado/use-borrador'
 import { useGuardar } from '../estado/use-guardar'
 import type { Foto } from '../foto/campo-foto'
 import { olvidarFotos, subirFoto } from '../foto/foto-local'
-import { EnlaceDelPanel } from '../marco/enlace-del-panel'
 import { usePanel } from '../marco/panel'
+import { Volver } from '../marco/volver'
 import type { Vista } from '../negocio/vista-de-producto'
 import {
   armarEnvio,
@@ -62,7 +61,7 @@ export function EditarProducto({ id }: { id: string }) {
   const producto = usePanel().datos.productos.find((p) => p.id === id)
   if (producto) return <Ficha key={id} producto={producto} />
   return (
-    <Pantalla titulo="Producto" volver={<Volver />}>
+    <Pantalla titulo="Producto" volver={<Volver a={LISTA} />}>
       <p>Este producto ya no existe.</p>
     </Pantalla>
   )
@@ -124,7 +123,7 @@ export function Ficha({ producto = null }: { producto?: ProductoDelPanel | null 
   return (
     <Pantalla
       titulo={producto ? 'Editar producto' : 'Agregar producto'}
-      volver={<Volver />}
+      volver={<Volver a={LISTA} />}
       acciones={
         <nav className={css.pasos} aria-label="Pasos">
           {PASOS.map((p) => (
@@ -194,9 +193,3 @@ export function Ficha({ producto = null }: { producto?: ProductoDelPanel | null 
     </Pantalla>
   )
 }
-
-const Volver = () => (
-  <EnlaceDelPanel className={css.volver} href={LISTA} aria-label="Volver">
-    <Icono nombre="volver" />
-  </EnlaceDelPanel>
-)

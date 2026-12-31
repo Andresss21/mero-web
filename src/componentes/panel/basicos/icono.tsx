@@ -4,6 +4,7 @@ const TRAZOS = {
   volver: 'M16 10H4M9 5l-5 5 5 5',
   avanzar: 'M4 10h12M11 5l5 5-5 5',
   descuento: 'M5 15L15 5M4 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M12 14a2 2 0 1 0 4 0a2 2 0 1 0-4 0',
+  regla: 'M3 10V3h7l7 7-7 7zM6.5 6.5h.01',
   pagina: 'M3 4h14v12H3zM3 8h14M8 8v8',
   rotar: 'M4 7h12l-3-3M16 13H4l3 3',
   ajustes: 'M3 6h7M14 6h3M12 4v4M3 14h3M10 14h7M8 12v4',
