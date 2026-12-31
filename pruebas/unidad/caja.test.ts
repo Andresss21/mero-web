@@ -84,6 +84,9 @@ test('mensajes, palabra por palabra', () => {
     'Hola, Mero. Quiero estas piezas:\n- Acer ED320QR ($279.95)\n- 9 x Logitech G305 ($1,349.91)\nTotal: $1,629.86\n¿Para cuándo me las consiguen?',
   )
   expect(deCategoria('un monitor')).toBe('Hola, Mero. Ando buscando un monitor. ¿Qué me recomiendan?')
+  expect(deCaja([], 0)).toBe(
+    'Hola, Mero. Ando buscando una pieza que no vi en la página.\n¿Me ayudan a encontrarla?',
+  )
   expect(deBusqueda('rtx 5090')).toBe('Hola, Mero. Ando buscando: rtx 5090. ¿Lo consiguen?')
   expect(deBusqueda('')).toBe('Hola, Mero. Ando buscando una pieza que no vi en el catálogo.')
 })

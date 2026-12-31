@@ -1,6 +1,8 @@
+import { Adelanto } from '@/componentes/publico/adelanto/adelanto'
 import { Catalogo } from '@/componentes/publico/catalogo/catalogo'
 import { TiraDestacados } from '@/componentes/publico/destacados/tira'
 import { Marco } from '@/componentes/publico/marco/marco'
+import { Pedido } from '@/componentes/publico/pedido/pedido'
 import type { CatalogoPublico, ProductoPublico } from '@/compartido/tipos/catalogo'
 
 // Solo existe con `pnpm dev`. Los productos con los que se midió el diseño, para que las pruebas no
@@ -94,7 +96,20 @@ const productos = PRODUCTOS.map(
   }),
 )
 
-type Props = { searchParams: Promise<{ caso?: 'vacio' | 'sin-escena' | 'sin-destacados' | 'un-destacado' }> }
+type Caso = 'vacio' | 'sin-escena' | 'sin-destacados' | 'un-destacado' | 'pedido'
+type Props = { searchParams: Promise<{ caso?: Caso }> }
+
+/** Lo que se muestra en cada caso. En los demás, el catálogo. */
+const CONTENIDO: { [caso in Caso]?: React.ReactNode } = {
+  'sin-destacados': <TiraDestacados />,
+  'un-destacado': <TiraDestacados />,
+  pedido: (
+    <>
+      <Pedido />
+      <Adelanto />
+    </>
+  ),
+}
 
 export default async function Muestra({ searchParams }: Props) {
   const { caso } = await searchParams
@@ -120,5 +135,5 @@ export default async function Muestra({ searchParams }: Props) {
             ? productos.slice(0, 1).map((p) => ({ ...p, puesto: 1 as const }))
             : productos,
   }
-  return <Marco catalogo={catalogo}>{caso?.includes('destacado') ? <TiraDestacados /> : <Catalogo />}</Marco>
+  return <Marco catalogo={catalogo}>{(caso && CONTENIDO[caso]) ?? <Catalogo />}</Marco>
 }
