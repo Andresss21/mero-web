@@ -1,0 +1,30 @@
+.pantalla {
+  min-height: 100%;
+  background: #fff;
+}
+.encabezado {
+  position: sticky;
+  z-index: 14;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 32px;
+  border-bottom: 1px solid var(--linea);
+  background: #fff;
+}
+.contenido {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 32px 36px;
+}
+@media (max-width: 760px) {
+  .encabezado {
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .contenido {
+    padding: 20px 16px 28px;
+  }
+}

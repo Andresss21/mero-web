@@ -1,6 +1,7 @@
 import 'server-only'
 import { z } from 'zod'
 import { claveDeMarca } from '@/compartido/funciones/texto'
+import { LARGO } from '@/compartido/tipos/negocio'
 import type { Marca } from '@/compartido/tipos/panel'
 import { ErrorDeNegocio } from '@/infraestructura/errores'
 import type { Actor } from '@/modulos/acceso'
@@ -12,7 +13,7 @@ export const nombreDeMarca = z
   .string()
   .trim()
   .min(1, 'Falta el nombre.')
-  .max(60, 'Admite hasta 60 caracteres.')
+  .max(LARGO.marca, `Admite hasta ${LARGO.marca} caracteres.`)
   .refine((n) => claveDeMarca(n) !== '', 'Debe llevar letras o números.')
 
 export const marcaNueva = (nombre: string): Marca => ({

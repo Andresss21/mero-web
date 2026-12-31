@@ -1,0 +1,43 @@
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.etiqueta {
+  font-weight: 650;
+}
+.interruptor {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 44px;
+  border: 0;
+  border-radius: 13px;
+  background: none;
+  cursor: pointer;
+}
+.interruptor::before {
+  position: absolute;
+  inset: 9px 0;
+  border-radius: 13px;
+  background: var(--borde);
+  content: '';
+}
+.interruptor::after {
+  position: absolute;
+  top: 12px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 10px;
+  background: #fff;
+  content: '';
+  transition: left 0.2s;
+}
+.interruptor[aria-checked='true']::before {
+  background: var(--hondo);
+}
+.interruptor[aria-checked='true']::after {
+  left: 23px;
+}

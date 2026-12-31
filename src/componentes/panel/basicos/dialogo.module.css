@@ -20,3 +20,26 @@
   width: 92px;
   height: 30px;
 }
+.ventana {
+  width: min(100% - 48px, 440px);
+  padding: 18px 24px 24px;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  color: inherit;
+}
+.ventana[open] {
+  display: grid;
+  gap: 14px;
+}
+.ventana h2 {
+  font-size: 26px;
+}
+.ventana > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ventana::backdrop {
+  background: rgb(28 24 41 / 90%);
+}

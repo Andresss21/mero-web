@@ -5,11 +5,11 @@ import css from './dialogo.module.css'
 
 /**
  * Se dibuja solo mientras está abierto. El navegador encierra el foco y lo devuelve al botón que lo abrió.
- * `cabecera` reemplaza al título a la vista; `titulo` siempre se anuncia.
+ * Es una ventana, salvo con `cabecera`: entonces ocupa la pantalla, con esa cabecera y «Cerrar».
  */
 export function Dialogo(p: {
   titulo: string
-  cabecera: ReactNode
+  cabecera?: ReactNode
   alCerrar: () => void
   children: ReactNode
 }) {
@@ -22,19 +22,23 @@ export function Dialogo(p: {
   return (
     <dialog
       ref={ref}
-      className={css.pantalla}
+      className={p.cabecera ? css.pantalla : css.ventana}
       aria-label={p.titulo}
       onCancel={(e) => {
         e.preventDefault()
         p.alCerrar()
       }}
     >
-      <div className={css.cabecera}>
-        {p.cabecera}
-        <Boton variante="texto" onClick={p.alCerrar}>
-          Cerrar
-        </Boton>
-      </div>
+      {p.cabecera ? (
+        <div className={css.cabecera}>
+          {p.cabecera}
+          <Boton variante="texto" onClick={p.alCerrar}>
+            Cerrar
+          </Boton>
+        </div>
+      ) : (
+        <h2>{p.titulo}</h2>
+      )}
       {p.children}
     </dialog>
   )

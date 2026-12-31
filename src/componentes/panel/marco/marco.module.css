@@ -15,9 +15,20 @@
 .saltar:not(:focus) {
   transform: translateY(-200%);
 }
+.columna {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
 .contenido {
   flex: 1;
-  min-width: 0;
+}
+/* El aviso y la barra tienen su propio renglón: al llegar abajo, el contenido termina encima. */
+.pie {
+  position: sticky;
+  z-index: 20;
+  bottom: 0;
 }
 .contenido:focus-visible {
   outline: 0;
@@ -99,16 +110,10 @@
   display: none;
 }
 @media (max-width: 900px) {
-  .marco {
-    flex-direction: column;
-  }
   .menu {
     display: none;
   }
   .barra {
-    position: sticky;
-    z-index: 20;
-    bottom: 0;
     display: grid;
     grid-auto-columns: 1fr;
     grid-auto-flow: column;

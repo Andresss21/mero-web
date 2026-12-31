@@ -1,6 +1,7 @@
 import { execFileSync, spawn } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { setTimeout as esperar } from 'node:timers/promises'
+import { request } from '@playwright/test'
 import { Client } from 'pg'
 import { postgresDesechable } from '../postgres'
 
@@ -46,6 +47,7 @@ export default async function preparar() {
       /https?:\S+/.exec(conTsx('scripts/usuario.ts', 'invitar', `${quien}@mero.test`, quien))![0]
     process.env.PRUEBA_INVITACION = invitar('prueba')
     process.env.PRUEBA_INVITACION_PANEL = invitar('panel')
+    const invitacionDeAjustes = invitar('ajustes')
     process.env.PRUEBA_SECRETOS = [pg.clave, env.BETTER_AUTH_SECRETS.slice(2)].join()
 
     correr(next, 'build')
@@ -56,9 +58,25 @@ export default async function preparar() {
       if (intento > 100) throw new Error('El sitio no respondió en 20 segundos.')
       await esperar(200)
     }
+    process.env.PRUEBA_SESION = await abrirSesion('ajustes@mero.test', invitacionDeAjustes)
   } catch (error) {
     cerrar()
     throw error
   }
   return cerrar
+}
+
+/** Una sesión lista para las pruebas que no tratan de entrar: solo se admiten cinco ingresos por minuto. */
+async function abrirSesion(correo: string, invitacion: string) {
+  const sitio = await request.newContext({ baseURL: SITIO, extraHTTPHeaders: { Origin: SITIO } })
+  const clave = randomBytes(24).toString('base64url')
+  const pedir = async (ruta: string, data: object) => {
+    const r = await sitio.post(`/api/auth${ruta}`, { data })
+    if (!r.ok()) throw new Error(`${ruta} respondió ${r.status()}`)
+  }
+  await pedir('/reset-password', { token: new URL(invitacion).hash.slice(1), newPassword: clave })
+  await pedir('/sign-in/email', { email: correo, password: clave })
+  const sesion = JSON.stringify(await sitio.storageState())
+  await sitio.dispose()
+  return sesion
 }

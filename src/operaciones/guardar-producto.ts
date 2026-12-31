@@ -1,5 +1,6 @@
 import 'server-only'
 import { z } from 'zod'
+import { LARGO } from '@/compartido/tipos/negocio'
 import { instanteDesdeElSalvador } from '@/compartido/funciones/fechas'
 import type { Descuento } from '@/compartido/tipos/catalogo'
 import { PUESTOS } from '@/compartido/tipos/negocio'
@@ -33,9 +34,13 @@ export const entradaGuardarProducto = z
     id: z.uuid(),
     /** Solo al editar. */
     version: z.int().positive().optional(),
-    nombre: z.string().trim().min(1, 'Falta el nombre.').max(120, 'Admite hasta 120 caracteres.'),
+    nombre: z
+      .string()
+      .trim()
+      .min(1, 'Falta el nombre.')
+      .max(LARGO.producto, `Admite hasta ${LARGO.producto} caracteres.`),
     marca: z.union([z.strictObject({ id: z.uuid() }), z.strictObject({ nueva: nombreDeMarca })]).nullable(),
-    descripcion: z.string().trim().max(500, 'Admite hasta 500 caracteres.'),
+    descripcion: z.string().trim().max(LARGO.descripcion, `Admite hasta ${LARGO.descripcion} caracteres.`),
     categoriaId: z.string(),
     fotoId: z.uuid().nullable(),
     color: z.enum(COLORES),

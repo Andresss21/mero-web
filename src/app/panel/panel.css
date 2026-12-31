@@ -48,3 +48,11 @@
     transition: none !important;
   }
 }
+/* El encabezado y la barra fijos no tapan lo que recibe el foco. */
+html:has(.panel) {
+  scroll-padding: 80px 0 140px;
+}
+/* Un aviso vacío no ocupa lugar, pero sigue ahí para anunciar lo que aparezca. */
+.panel :is([role='alert'], [role='status']):empty {
+  position: absolute;
+}

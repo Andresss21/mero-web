@@ -32,6 +32,11 @@ export function Campo(p: { etiqueta: string; ayuda?: string; error?: string; chi
   )
 }
 
+/** Varios renglones. */
+export const TextoLargo = (p: Omit<ComponentProps<'textarea'>, 'className'>) => (
+  <textarea {...use(Contexto)} {...p} className={`${css.texto} ${css.largo}`} />
+)
+
 export const Texto = (p: Omit<ComponentProps<'input'>, 'className'>) => (
   <input {...use(Contexto)} {...p} className={css.texto} />
 )

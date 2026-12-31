@@ -1,7 +1,7 @@
 'use client'
 import { useState, type ReactNode } from 'react'
 import { Boton } from '../basicos/boton'
-import { Mensaje } from '../basicos/mensaje'
+import { Alerta } from '../basicos/mensaje'
 import css from './acceso.module.css'
 
 /** Bloquea el botón mientras espera y muestra lo que devuelva `enviar`. */
@@ -26,7 +26,7 @@ export function Formulario(p: {
     >
       {p.children}
       <div className={css.enviar}>
-        <div role="alert">{mensaje && <Mensaje tono="alerta">{mensaje}</Mensaje>}</div>
+        <Alerta>{mensaje}</Alerta>
         <Boton type="submit" ocupado={enviando && 'Un momento…'}>
           {p.boton}
         </Boton>

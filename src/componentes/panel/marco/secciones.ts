@@ -8,7 +8,12 @@ export const SECCIONES: {
   icono: NombreDeIcono
   permiso: Permiso
   enBarra?: true
-}[] = [{ ruta: '/panel', nombre: 'Inicio', icono: 'inicio', permiso: 'panel:leer', enBarra: true }]
+  /** Abajo en el menú, junto a «Cerrar sesión». */
+  alFinal?: true
+}[] = [
+  { ruta: '/panel', nombre: 'Inicio', icono: 'inicio', permiso: 'panel:leer', enBarra: true },
+  { ruta: '/panel/ajustes', nombre: 'Ajustes', icono: 'ajustes', permiso: 'ajustes:escribir', alFinal: true },
+]
 
 /** Inicio es la raíz de las demás rutas: solo se marca en la suya. */
 export const estaEn = (ruta: string, actual: string) =>

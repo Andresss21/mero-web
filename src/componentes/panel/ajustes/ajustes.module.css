@@ -1,0 +1,53 @@
+.ajustes {
+  display: grid;
+  gap: 34px;
+  max-width: 640px;
+}
+.bloque {
+  display: grid;
+  gap: 14px;
+}
+.inventario {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.agregar {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.agregar > * {
+  width: 100%;
+}
+.agregar > button {
+  width: auto;
+}
+.marca {
+  display: grid;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linea);
+}
+.fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 14px;
+}
+.nombre {
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.retirada {
+  padding: 1px 8px;
+  border-radius: 7px;
+  background: var(--gris-boton);
+  font-size: 13.5px;
+  font-weight: 600;
+}

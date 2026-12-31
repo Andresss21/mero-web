@@ -1,4 +1,5 @@
 const TRAZOS = {
+  ajustes: 'M3 6h7M14 6h3M12 4v4M3 14h3M10 14h7M8 12v4',
   inicio: 'M3 9l7-6 7 6v8H3z',
   menu: 'M3 5h14M3 10h14M3 15h14',
   salir: 'M12 4H4v12h8M9 10h8M14 7l3 3-3 3',

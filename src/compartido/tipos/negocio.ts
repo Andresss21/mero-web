@@ -1,6 +1,9 @@
 /** Productos que la portada muestra de cada categoría. */
 export const VISIBLES_POR_CATEGORIA = 2
 
+/** Letras que admite cada texto. */
+export const LARGO = { producto: 120, descripcion: 500, marca: 60, regla: 60 }
+
 export const PUESTOS = [1, 2, 3, 4, 5] as const
 export type Puesto = (typeof PUESTOS)[number]
 

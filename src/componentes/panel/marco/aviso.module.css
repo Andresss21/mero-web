@@ -1,0 +1,25 @@
+.aviso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 32px;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 600;
+}
+.botones {
+  display: flex;
+  flex: none;
+  gap: 14px;
+}
+.aviso .botones button {
+  background: none;
+  color: #fff;
+  outline-color: #fff;
+}
+@media (max-width: 760px) {
+  .aviso {
+    padding: 4px 16px;
+  }
+}

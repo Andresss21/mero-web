@@ -7,6 +7,9 @@ import type { Permiso } from '@/compartido/tipos/permisos'
 import { Dialogo } from '../basicos/dialogo'
 import { Icono } from '../basicos/icono'
 import css from './marco.module.css'
+import { AvisoDelUltimoCambio } from './aviso'
+import { ProveedorDeAvisos } from './avisos'
+import { ProveedorDeSalida, useSalida } from './salida'
 import { Salir } from './salir'
 import { estaEn, SECCIONES } from './secciones'
 
@@ -23,10 +26,19 @@ export function Permisos({ valor }: { valor: Permiso[] }) {
  * Menú lateral en computadora; barra inferior y hoja en celular. Queda fuera de lo que espera a la base:
  * si se reemplazara al terminar la carga, se perdería lo que se tocó mientras tanto.
  */
-export function Marco({ children }: { children: ReactNode }) {
+export const Marco = ({ children }: { children: ReactNode }) => (
+  <ProveedorDeSalida>
+    <ProveedorDeAvisos>
+      <Armazon>{children}</Armazon>
+    </ProveedorDeAvisos>
+  </ProveedorDeSalida>
+)
+
+function Armazon({ children }: { children: ReactNode }) {
   const [permisos, setPermisos] = useState<Permiso[]>()
   const [abierta, setAbierta] = useState(false)
   const secciones = SECCIONES.filter((s) => !permisos || permisos.includes(s.permiso))
+  const [alFinal, principales] = [secciones.filter((s) => s.alFinal), secciones.filter((s) => !s.alFinal)]
   const cerrar = () => setAbierta(false)
 
   return (
@@ -35,33 +47,42 @@ export function Marco({ children }: { children: ReactNode }) {
         Ir al contenido
       </a>
       <aside className={css.menu}>
-        <Link className={css.logo} href="/panel" aria-label="Mero, ir a Inicio">
-          <Logo />
-        </Link>
+        <Inicio />
         <nav aria-label="Principal">
-          <Enlaces secciones={secciones} />
+          <Enlaces secciones={principales} />
         </nav>
-        <div className={css.final}>
+        <nav className={css.final} aria-label="Cuenta">
+          <Enlaces secciones={alFinal} />
           <Salir />
-        </div>
+        </nav>
       </aside>
 
-      <main id="contenido" tabIndex={-1} className={css.contenido}>
-        <Permitir value={setPermisos}>{children}</Permitir>
-      </main>
+      <div className={css.columna}>
+        <main id="contenido" tabIndex={-1} className={css.contenido}>
+          <Permitir value={setPermisos}>{children}</Permitir>
+        </main>
 
-      <nav className={css.barra} aria-label="Principal">
-        <Enlaces secciones={secciones.filter((s) => s.enBarra)} />
-        <button type="button" className={css.item} aria-haspopup="dialog" onClick={() => setAbierta(true)}>
-          <Icono nombre="menu" />
-          Menú
-        </button>
-      </nav>
+        <div className={css.pie}>
+          <AvisoDelUltimoCambio />
+          <nav className={css.barra} aria-label="Principal">
+            <Enlaces secciones={secciones.filter((s) => s.enBarra)} />
+            <button
+              type="button"
+              className={css.item}
+              aria-haspopup="dialog"
+              onClick={() => setAbierta(true)}
+            >
+              <Icono nombre="menu" />
+              Menú
+            </button>
+          </nav>
+        </div>
+      </div>
 
       {abierta && (
         <Dialogo titulo="Menú" cabecera={<Logo />} alCerrar={cerrar}>
           <nav className={css.hoja} aria-label="Todas las secciones">
-            <Enlaces secciones={secciones} alIr={cerrar} />
+            <Enlaces secciones={[...principales, ...alFinal]} alIr={cerrar} />
             <Salir />
           </nav>
         </Dialogo>
@@ -70,8 +91,18 @@ export function Marco({ children }: { children: ReactNode }) {
   )
 }
 
+function Inicio() {
+  const { alNavegar } = useSalida()
+  return (
+    <Link className={css.logo} href="/panel" aria-label="Mero, ir a Inicio" onNavigate={alNavegar('/panel')}>
+      <Logo />
+    </Link>
+  )
+}
+
 function Enlaces({ secciones, alIr }: { secciones: typeof SECCIONES; alIr?: () => void }) {
   const actual = usePathname()
+  const { alNavegar } = useSalida()
   return secciones.map((s) => (
     <Link
       key={s.ruta}
@@ -79,6 +110,7 @@ function Enlaces({ secciones, alIr }: { secciones: typeof SECCIONES; alIr?: () =
       className={css.item}
       aria-current={estaEn(s.ruta, actual) ? 'page' : undefined}
       onClick={alIr}
+      onNavigate={alNavegar(s.ruta)}
     >
       <Icono nombre={s.icono} />
       {s.nombre}

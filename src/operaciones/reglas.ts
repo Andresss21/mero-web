@@ -1,5 +1,6 @@
 import 'server-only'
 import { z } from 'zod'
+import { LARGO } from '@/compartido/tipos/negocio'
 import type { Regla } from '@/compartido/tipos/panel'
 import { TERMINACIONES, TIPOS_DE_REGLA } from '@/compartido/tipos/valores'
 import { ErrorDeNegocio } from '@/infraestructura/errores'
@@ -23,7 +24,11 @@ export const entradaGuardarRegla = z
     id: z.uuid(),
     /** Solo al editar. */
     version: z.int().positive().optional(),
-    nombre: z.string().trim().min(1, 'Falta el nombre.').max(60, 'Admite hasta 60 caracteres.'),
+    nombre: z
+      .string()
+      .trim()
+      .min(1, 'Falta el nombre.')
+      .max(LARGO.regla, `Admite hasta ${LARGO.regla} caracteres.`),
     tipo: z.enum(TIPOS_DE_REGLA),
     valor: centavos,
     valorPorProducto: z.boolean(),
