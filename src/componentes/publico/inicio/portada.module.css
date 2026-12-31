@@ -1,0 +1,121 @@
+.portada {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  background: var(--azul);
+}
+.lema {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--margen);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(100px, 17svh, 190px) 0 clamp(26px, 6svh, 60px);
+  pointer-events: none;
+}
+.lema a {
+  pointer-events: auto;
+}
+.lema h1 {
+  font-size: min(5.7vw, 14svh);
+  line-height: 0.9;
+}
+.lema h1 span {
+  display: block;
+  margin: -0.12em 0 -0.16em;
+  padding: 0.12em 0.1em 0.16em 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.lema h1 i {
+  display: block;
+  font-style: normal;
+}
+.intro p {
+  max-width: 19em;
+  font-size: clamp(18px, 1.55vw, 24px);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-top: 22px;
+}
+.enlace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+.pausa {
+  position: absolute;
+  right: var(--margen);
+  bottom: 24px;
+  z-index: 3;
+}
+
+/* Entrada con CSS y no con GSAP: empieza con el primer cuadro, sin esperar al código. */
+@media (prefers-reduced-motion: no-preference) {
+  .lema h1 i {
+    animation: subir 1.25s cubic-bezier(0.16, 1, 0.3, 1) 0.15s backwards;
+  }
+  .lema h1 span:nth-child(2) i {
+    animation-delay: 0.25s;
+  }
+  .lema h1 span:nth-child(3) i {
+    animation-delay: 0.35s;
+  }
+  .intro > * {
+    animation: aparecer 0.8s ease-out 0.8s backwards;
+  }
+  .intro > :last-child {
+    animation-delay: 0.92s;
+  }
+}
+@keyframes subir {
+  from {
+    transform: translateY(118%);
+    font-stretch: 150%;
+  }
+}
+@keyframes aparecer {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .lema {
+    right: var(--margen);
+    justify-content: flex-start;
+    padding: 92px 0 0;
+  }
+  .lema h1 {
+    font-size: min(10.7vw, 8.4svh);
+  }
+  .intro p {
+    max-width: 21em;
+    margin-top: 16px;
+    font-size: 17px;
+  }
+  .enlaces {
+    gap: 8px 22px;
+    margin-top: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .enlace {
+    display: none;
+  }
+}

@@ -1,11 +1,11 @@
 'use client'
 import gsap from 'gsap'
 import { useEffect, useRef, useState } from 'react'
-import { Mero } from '../comunes/mero'
-import css from './pie.module.css'
+import { Mero } from './mero'
+import css from './saludo.module.css'
 
-/** Mero sentado sobre el logo. Saluda al tocarlo o al pasar el mouse. */
-export function Saludo() {
+/** Mero sentado. Saluda al tocarlo o al pasar el mouse. `className` lo ubica. */
+export function Saludo({ className }: { className: string | undefined }) {
   const dibujo = useRef<HTMLSpanElement>(null)
   const [saluda, setSaluda] = useState(false)
   useEffect(() => {
@@ -27,7 +27,7 @@ export function Saludo() {
   return (
     <button
       type="button"
-      className={css.saludo}
+      className={`${css.saludo} ${className}`}
       aria-label="Saludar a Mero"
       onClick={saludar}
       onPointerEnter={saludar}

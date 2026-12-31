@@ -5,6 +5,7 @@ const POSES = {
   c_triste: [812, 598],
   frente: [868, 900],
   hola: [763, 900],
+  salto: [698, 900],
   sentado: [775, 900],
 } as const
 

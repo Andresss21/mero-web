@@ -1,0 +1,36 @@
+.pausa {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: #ffffffd9;
+  cursor: pointer;
+}
+/* Dos barras, o un triángulo. */
+.pausa::before {
+  content: '';
+  width: 14px;
+  height: 16px;
+  border: solid var(--tinta);
+  border-width: 0 5px;
+}
+.pausa[data-en-pausa='true']::before {
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-color: transparent transparent transparent var(--tinta);
+  border-width: 9px 0 9px 15px;
+}
+@media (hover: hover) {
+  .pausa:hover {
+    background: #fff;
+  }
+}
+/* No hay nada que pausar. */
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  .pausa {
+    display: none;
+  }
+}
