@@ -1,7 +1,13 @@
 import { expect, test } from 'vitest'
 import { leerGuardada, VACIA, type Caja, type Linea } from '@/componentes/publico/caja/guardada'
 import { resolverCaja } from '@/componentes/publico/caja/resolver-caja'
-import { conCodigo, deBusqueda, deCaja, deCategoria } from '@/componentes/publico/mensajes/mensajes'
+import {
+  conCodigo,
+  deBusqueda,
+  deCaja,
+  deCategoria,
+  dePresupuesto,
+} from '@/componentes/publico/mensajes/mensajes'
 import type { ProductoPublico } from '@/compartido/tipos/catalogo'
 
 const DIA = 24 * 60 * 60 * 1000
@@ -86,6 +92,9 @@ test('mensajes, palabra por palabra', () => {
   expect(deCategoria('un monitor')).toBe('Hola, Mero. Ando buscando un monitor. ¿Qué me recomiendan?')
   expect(deCaja([], 0)).toBe(
     'Hola, Mero. Ando buscando una pieza que no vi en la página.\n¿Me ayudan a encontrarla?',
+  )
+  expect(dePresupuesto('una laptop', 'estudiar', '$700')).toBe(
+    'Hola, Mero. Quiero una laptop para estudiar. Mi presupuesto es de $700. ¿Qué me recomiendan?',
   )
   expect(deBusqueda('rtx 5090')).toBe('Hola, Mero. Ando buscando: rtx 5090. ¿Lo consiguen?')
   expect(deBusqueda('')).toBe('Hola, Mero. Ando buscando una pieza que no vi en el catálogo.')

@@ -1,0 +1,88 @@
+.ruta {
+  padding: clamp(64px, 5.6vw, 110px) 0 clamp(60px, 6vw, 100px);
+  overflow: hidden;
+  background: var(--azul);
+}
+.ruta h2 {
+  padding: 0 var(--margen);
+}
+.pista {
+  position: relative;
+  margin-top: clamp(10px, 1vw, 20px);
+  overflow: hidden;
+}
+.mapa {
+  --ancho: max(100vw, 1040px);
+  position: relative;
+  width: var(--ancho);
+  aspect-ratio: 3 / 1;
+  /* Centra al camión en su última parada, sin pasarse de las orillas del mapa. */
+  transform: translateX(min(0px, max(100vw - var(--ancho), 50vw - 0.74 * var(--ancho))));
+  will-change: transform;
+}
+.mapa > *,
+.camion > :first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.camion {
+  transform: translateX(24%);
+  will-change: transform;
+}
+.camion .rueda {
+  position: absolute;
+  top: 74.7%;
+  left: 46.833%;
+  width: 2.6%;
+  height: auto;
+  margin: -1.3% 0 0 -1.3%;
+  will-change: transform;
+}
+.camion .rueda:last-child {
+  left: 53.933%;
+}
+.pausa {
+  position: absolute;
+  right: var(--margen);
+  bottom: 16px;
+}
+.paradas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px 5vw;
+  margin: clamp(18px, 2vw, 34px) 0 0;
+  padding: 0 var(--margen);
+  list-style: none;
+}
+.paradas h3 {
+  /* El más largo cabe en su columna. */
+  font-size: clamp(24px, 2.65vw, 54px);
+  font-stretch: 108%;
+  white-space: nowrap;
+}
+.paradas [data-activa='false'] h3 {
+  font-stretch: 80%;
+}
+.paradas p {
+  max-width: 21em;
+  margin-top: 12px;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paradas h3 {
+    transition: font-stretch 0.6s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+}
+@media (max-width: 860px) {
+  .ruta {
+    padding-top: 104px;
+  }
+  .paradas {
+    grid-template-columns: 1fr;
+  }
+  .paradas h3 {
+    font-size: 28px;
+  }
+}

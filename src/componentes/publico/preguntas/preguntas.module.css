@@ -1,0 +1,64 @@
+.preguntas {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 40px 6vw;
+  padding: clamp(70px, 8vw, 140px) var(--margen);
+  background: var(--claro);
+}
+.lado {
+  position: relative;
+  min-height: 640px;
+}
+.lado h2 {
+  font-size: clamp(40px, 5.6vw, 98px);
+}
+/* Se mete detrás del pie. */
+.calcomania {
+  position: absolute;
+  bottom: clamp(-240px, -14vw, -120px);
+  left: 4%;
+  height: min(520px, 42vw);
+}
+.preguntas details {
+  border-bottom: 3px solid var(--tinta);
+}
+.preguntas summary {
+  padding: 26px 0;
+  font-size: clamp(23px, 2.4vw, 40px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  list-style: none;
+  cursor: pointer;
+}
+.preguntas summary::-webkit-details-marker {
+  display: none;
+}
+.preguntas [open] summary {
+  font-stretch: 112%;
+}
+.preguntas details p {
+  max-width: 32em;
+  padding-bottom: 28px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .preguntas summary {
+    transition: font-stretch 0.35s cubic-bezier(0.2, 0.9, 0.2, 1);
+  }
+}
+@media (max-width: 860px) {
+  .preguntas {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 104px;
+  }
+  .lado {
+    min-height: 0;
+  }
+  .calcomania {
+    position: relative;
+    bottom: 0;
+    left: 0;
+    height: 290px;
+    margin: 10px 0 -70px auto;
+  }
+}

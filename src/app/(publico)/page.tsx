@@ -2,7 +2,9 @@ import { Adelanto } from '@/componentes/publico/adelanto/adelanto'
 import { TiraDestacados } from '@/componentes/publico/destacados/tira'
 import { Portada } from '@/componentes/publico/inicio/portada'
 import { Pedido } from '@/componentes/publico/pedido/pedido'
-import css from './provisional.module.css'
+import { Preguntas } from '@/componentes/publico/preguntas/preguntas'
+import { Presupuesto } from '@/componentes/publico/presupuesto/presupuesto'
+import { Ruta } from '@/componentes/publico/ruta/ruta'
 
 const Inicio = () => (
   <>
@@ -10,16 +12,9 @@ const Inicio = () => (
     <TiraDestacados />
     <Pedido />
     <Adelanto />
-    {/* Provisional: cada una de estas secciones llega en su propia entrega. */}
-    <section className={css.seccion} id="ruta">
-      <h2>Del chat a tu casa</h2>
-    </section>
-    <section className={css.seccion} id="presupuesto">
-      <h2>Presupuesto</h2>
-    </section>
-    <section className={css.seccion} id="preguntas">
-      <h2>Lo que siempre preguntan</h2>
-    </section>
+    <Ruta />
+    <Presupuesto />
+    <Preguntas />
   </>
 )
 export default Inicio

@@ -41,5 +41,8 @@ export function deCaja(piezas: Pieza[], totalCentavos: number) {
   ].join('\n')
 }
 
+export const dePresupuesto = (busca: string, uso: string, monto: string) =>
+  `Hola, Mero. Quiero ${busca} para ${uso}. Mi presupuesto es de ${monto}. ¿Qué me recomiendan?`
+
 /** El código une el mensaje con lo que queda en las métricas. */
 export const conCodigo = (mensaje: string, codigo: string) => `${mensaje}\n\nCódigo: ${codigo}`

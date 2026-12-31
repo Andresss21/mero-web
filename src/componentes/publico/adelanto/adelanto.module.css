@@ -79,6 +79,10 @@
   }
 }
 @media (max-width: 860px) {
+  /* Mientras está ancho ocuparía dos renglones y movería lo que sigue. */
+  .texto h2 {
+    white-space: nowrap;
+  }
   .adelanto,
   .razones {
     grid-template-columns: minmax(0, 1fr);
