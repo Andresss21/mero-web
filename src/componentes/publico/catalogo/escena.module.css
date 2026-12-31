@@ -18,7 +18,29 @@
   height: var(--alto);
   aspect-ratio: 1200/1100;
   transform: translateX(-50%);
-  mask-image: linear-gradient(90deg, #0000, #000 var(--fundido) calc(100% - var(--fundido)), #0000);
+  --bordes: linear-gradient(90deg, #0000, #000 var(--fundido) calc(100% - var(--fundido)), #0000);
+}
+.capas {
+  position: absolute;
+  inset: 0;
+}
+/* En las piezas no: se cortarían antes de entrar en la imagen. */
+.mesa .fija {
+  mask-image: var(--bordes);
+}
+/* Quieta se ve solo la imagen final. Las demás aparecen durante la caída. */
+.mesa .suelta {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .escena {
+    cursor: pointer;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mesa .suelta {
+    display: none;
+  }
 }
 .mesa img {
   position: absolute;
