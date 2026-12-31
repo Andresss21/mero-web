@@ -4,9 +4,11 @@ import { instanteDesdeElSalvador } from '@/compartido/funciones/fechas'
 import { Boton } from '../basicos/boton'
 import { Mensaje } from '../basicos/mensaje'
 import { Opciones } from '../basicos/opciones'
+import { textoDeImporte } from '../estado/texto-de-importe'
 import { usePanel } from '../marco/panel'
 import { CampoDinero } from '../negocio/campo-dinero'
 import { CampoFecha } from '../negocio/campo-fecha'
+import { valorDeRegla } from '../negocio/regla'
 import { ResumenDePrecio } from '../negocio/resumen-de-precio'
 import { precioDe, type Paso } from './borrador'
 import css from './ficha.module.css'
@@ -31,7 +33,7 @@ export function PasoPrecio({ b, cambiar, error }: Paso) {
       ? 'Falta el precio de proveedor para calcular.'
       : [
           `${dinero(costoCentavos + (regla.incluyeEnvio ? (envioCentavos ?? 0) : 0))} de costo`,
-          ` + ${regla.tipo === 'porcentaje' ? `${valor! / 100}%` : dinero(valor!)}`,
+          ` + ${valorDeRegla(regla.tipo, valor!)}`,
           regla.terminacion === 'exacta' ? '' : `, terminado en .${regla.terminacion}`,
         ].join('')
 
@@ -65,7 +67,7 @@ export function PasoPrecio({ b, cambiar, error }: Paso) {
               cambiar({
                 reglaId,
                 // Al pasar a precio directo, se parte del que había.
-                ...(!reglaId && precioCentavos && { directo: (precioCentavos / 100).toFixed(2) }),
+                ...(!reglaId && precioCentavos && { directo: textoDeImporte(precioCentavos) }),
               })
             }
           />
@@ -75,9 +77,7 @@ export function PasoPrecio({ b, cambiar, error }: Paso) {
                 regla.tipo === 'porcentaje' ? 'Porcentaje de este producto' : 'Aumento de este producto'
               }
               unidad={regla.tipo === 'porcentaje' ? '%' : '$'}
-              ayuda={`Vacío, usa el de la regla: ${
-                regla.tipo === 'porcentaje' ? `${regla.valor / 100}%` : dinero(regla.valor)
-              }.`}
+              ayuda={`Vacío, usa el de la regla: ${valorDeRegla(regla.tipo, regla.valor)}.`}
               valor={b.valorPropio}
               alCambiar={(valorPropio) => cambiar({ valorPropio })}
               error={error('precio.valorPropio')}

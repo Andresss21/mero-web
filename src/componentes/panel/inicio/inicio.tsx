@@ -44,6 +44,12 @@ export function Inicio() {
             <span>{contar(rebajados.length, 'producto con descuento', 'productos con descuento')}</span>
           </Link>
         )}
+        {puede('precios:escribir') && (
+          <Link className={css.tarea} href="/panel/reglas">
+            <span className={css.nombre}>Reglas de precio</span>
+            <span>{datos.reglas.map((r) => r.nombre).join(', ') || 'Todavía no hay reglas'}</span>
+          </Link>
+        )}
       </div>
     </div>
   )

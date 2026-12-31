@@ -6,6 +6,7 @@ import type { Color } from '@/compartido/tipos/valores'
 import type { guardarProducto } from '@/entradas/panel/productos'
 import { igual } from '../estado/combinar'
 import { leerImporte } from '../estado/leer-importe'
+import { textoDeImporte } from '../estado/texto-de-importe'
 import type { Foto } from '../foto/campo-foto'
 import { buscarMarca } from '../negocio/marca'
 
@@ -42,9 +43,6 @@ export type Paso = {
 
 type Envio = Parameters<typeof guardarProducto>[0]
 
-const texto = (centesimas: number | null | undefined) =>
-  centesimas === null || centesimas === undefined ? '' : (centesimas / 100).toFixed(2)
-
 export function borradorDe(p: ProductoDelPanel | null, { marcas, portada }: DatosPanel): BorradorDeProducto {
   if (!p)
     return {
@@ -78,12 +76,12 @@ export function borradorDe(p: ProductoDelPanel | null, { marcas, portada }: Dato
     enCatalogo: p.enCatalogo,
     puesto: (portada.indexOf(p.id) + 1 || null) as Puesto | null,
     unidades: p.unidades === null ? '' : String(p.unidades),
-    costo: texto(p.interno?.costoCentavos),
-    envio: texto(p.interno?.envioCentavos),
+    costo: textoDeImporte(p.interno?.costoCentavos),
+    envio: textoDeImporte(p.interno?.envioCentavos),
     reglaId: p.interno?.reglaId ?? '',
-    valorPropio: texto(p.interno?.valorPropio),
-    directo: texto(p.precioCentavos),
-    descuento: texto(p.descuento?.centavos),
+    valorPropio: textoDeImporte(p.interno?.valorPropio),
+    directo: textoDeImporte(p.precioCentavos),
+    descuento: textoDeImporte(p.descuento?.centavos),
     fin: p.descuento?.fin ? fechaLocal(p.descuento.fin) : '',
   }
 }

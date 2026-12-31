@@ -140,7 +140,15 @@ test('con el inventario apagado, ninguna pantalla lo menciona salvo Ajustes', as
     await paso(page, nombre)
     await expect(cuerpo).not.toHaveText(mencion)
   }
-  for (const ruta of ['', '/pagina', '/rotar', '/descuentos', '/producto/nuevo']) {
+  for (const ruta of [
+    '',
+    '/pagina',
+    '/rotar',
+    '/descuentos',
+    '/reglas',
+    '/reglas/nueva',
+    '/producto/nuevo',
+  ]) {
     await page.goto(`/panel${ruta}`)
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(cuerpo).not.toHaveText(mencion)
