@@ -147,6 +147,7 @@ test('con el inventario apagado, ninguna pantalla lo menciona salvo Ajustes', as
     '/descuentos',
     '/reglas',
     '/reglas/nueva',
+    '/metricas',
     '/producto/nuevo',
   ]) {
     await page.goto(`/panel${ruta}`)

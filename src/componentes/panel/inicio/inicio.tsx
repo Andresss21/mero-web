@@ -1,14 +1,30 @@
 'use client'
 import Link from 'next/link'
 import { precioVigente } from '@/compartido/funciones/precio-vigente'
+import type { ProductoDelPanel } from '@/compartido/tipos/panel'
 import { contar } from '../estado/contar'
 import { usePanel } from '../marco/panel'
 import css from './inicio.module.css'
 
-/** Una tarjeta por tarea. Se agregan cuando existe su pantalla. */
+/** Las primeras que quepan: el resto se corta en la orilla. */
+const Fotos = ({ productos }: { productos: ProductoDelPanel[] }) => (
+  <span className={css.fotos}>
+    {productos
+      .flatMap((p) => (p.foto ? [{ id: p.id, ruta: p.foto.chica }] : []))
+      .slice(0, 5)
+      .map((f) => (
+        // eslint-disable-next-line @next/next/no-img-element -- ya viene en dos tamaños y en WebP
+        <img key={f.id} src={f.ruta} width={74} height={62} alt="" />
+      ))}
+  </span>
+)
+
+/** Una tarjeta por tarea. */
 export function Inicio() {
   const { datos, ahora, puede } = usePanel()
   const dentro = datos.productos.filter((p) => p.enCatalogo)
+  const fuera = datos.productos.filter((p) => !p.enCatalogo)
+  const enPortada = datos.portada.flatMap((id) => datos.productos.find((p) => p.id === id) ?? [])
   const rebajados = dentro.filter(
     (p) => precioVigente(p.precioCentavos ?? 0, p.descuento, ahora).descuentoCentavos !== null,
   )
@@ -27,21 +43,23 @@ export function Inicio() {
         {puede('catalogo:escribir') && (
           <Link className={css.tarea} href="/panel/rotar">
             <span className={css.nombre}>Rotar el catálogo</span>
+            <Fotos productos={fuera} />
             <span>
-              {dentro.length} en catálogo, {datos.productos.length - dentro.length} fuera
+              {dentro.length} en catálogo, {fuera.length} fuera
             </span>
-          </Link>
-        )}
-        {puede('catalogo:escribir') && (
-          <Link className={css.tarea} href="/panel/pagina">
-            <span className={css.nombre}>Editar la página</span>
-            <span>Portada, orden del catálogo y ficha de cada producto</span>
           </Link>
         )}
         {puede('precios:escribir') && (
           <Link className={css.tarea} href="/panel/descuentos">
             <span className={css.nombre}>Poner un descuento</span>
             <span>{contar(rebajados.length, 'producto con descuento', 'productos con descuento')}</span>
+          </Link>
+        )}
+        {puede('catalogo:escribir') && (
+          <Link className={`${css.tarea} ${css.ancha}`} href="/panel/pagina">
+            <span className={css.nombre}>Editar la página</span>
+            <Fotos productos={enPortada} />
+            <span>Portada, orden del catálogo y ficha de cada producto</span>
           </Link>
         )}
         {puede('precios:escribir') && (

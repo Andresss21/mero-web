@@ -1,0 +1,58 @@
+.filas li {
+  display: grid;
+  grid-template-columns: 170px 1fr 28px;
+  align-items: center;
+  gap: 12px;
+  min-height: 36px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.filas strong {
+  text-align: right;
+}
+.filas .barra {
+  display: block;
+  width: var(--parte);
+  height: 20px;
+  border-radius: 0 7px 7px 0;
+  background: var(--azul);
+}
+
+.columnas {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: 14px;
+  height: 210px;
+}
+.columnas li {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+}
+/* En la página va primero el nombre; a la vista, la cantidad arriba y el nombre abajo. */
+.columnas strong {
+  order: -2;
+  font-size: 21px;
+  font-weight: 850;
+}
+.columnas .riel {
+  display: flex;
+  order: -1;
+  align-items: end;
+  border-bottom: 1px solid var(--linea);
+}
+.columnas .barra {
+  width: 100%;
+  height: var(--parte);
+  border-radius: 9px 9px 0 0;
+  background: var(--azul);
+}
+@media (max-width: 760px) {
+  .filas li {
+    grid-template-columns: 136px 1fr 26px;
+  }
+}

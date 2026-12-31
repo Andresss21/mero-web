@@ -70,7 +70,8 @@ export type Metricas = {
   /** `porcentaje` es `null` si nadie empezó una caja. */
   cajas: { iniciadas: number; terminadas: number; porcentaje: number | null }
   noEncuentran: { termino: string; veces: number }[]
-  masPedidos: { nombre: string; unidades: number }[]
+  /** `id` es `null` si el producto ya no existe. */
+  masPedidos: { id: string | null; nombre: string; unidades: number }[]
   /** En catálogo y sin una sola consulta. */
   sinConsultas: { id: string; nombre: string }[]
   presupuesto: { usos: { uso: string; pedidos: number }[]; montoMasFrecuente: number | null }

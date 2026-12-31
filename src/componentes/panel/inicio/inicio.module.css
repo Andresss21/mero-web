@@ -29,6 +29,7 @@
   position: relative;
   display: grid;
   grid-area: 2 / 1;
+  grid-auto-flow: dense;
   grid-auto-rows: minmax(170px, auto);
   grid-template-columns: repeat(3, 1fr);
   align-content: start;
@@ -60,6 +61,24 @@
     0 12px 28px rgb(28 24 41 / 10%);
   transform: translateY(-4px);
 }
+.ancha {
+  grid-column: span 2;
+}
+.fotos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  height: 62px;
+  overflow: hidden;
+}
+.fotos img {
+  width: 74px;
+  height: 62px;
+  object-fit: contain;
+}
+.fotos:empty {
+  display: none;
+}
 .nombre {
   font-size: clamp(21px, 1.8vw, 26px);
   font-weight: 750;
@@ -90,5 +109,12 @@
   }
   .inicio .tarea {
     padding: 16px;
+  }
+  .fotos,
+  .fotos img {
+    height: 44px;
+  }
+  .fotos img {
+    width: 42px;
   }
 }
