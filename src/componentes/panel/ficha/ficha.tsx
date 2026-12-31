@@ -12,6 +12,8 @@ import { conConflicto } from '../estado/con-conflicto'
 import { Conflicto } from '../estado/conflicto'
 import { useBorrador } from '../estado/use-borrador'
 import { useGuardar } from '../estado/use-guardar'
+import type { Foto } from '../foto/campo-foto'
+import { olvidarFotos, subirFoto } from '../foto/foto-local'
 import { EnlaceDelPanel } from '../marco/enlace-del-panel'
 import { usePanel } from '../marco/panel'
 import type { Vista } from '../negocio/vista-de-producto'
@@ -26,12 +28,14 @@ import {
 } from './borrador'
 import css from './ficha.module.css'
 import { PasoDatos } from './paso-datos'
+import { PasoFoto } from './paso-foto'
 import { PasoLugar } from './paso-lugar'
 import { PasoPrecio } from './paso-precio'
 import { VistaPrevia } from './vista-previa'
 
 const LISTA = '/panel/pagina'
 const PASOS = [
+  { id: 'foto', nombre: 'Foto' },
   { id: 'datos', nombre: 'Datos' },
   { id: 'precio', nombre: 'Precio' },
   { id: 'lugar', nombre: 'Lugar' },
@@ -39,7 +43,20 @@ const PASOS = [
 type IdDePaso = (typeof PASOS)[number]['id']
 
 const pasoDe = (campo: string): IdDePaso =>
-  /^(precio|descuento)/.test(campo) ? 'precio' : /^(puesto|enCatalogo)/.test(campo) ? 'lugar' : 'datos'
+  /^foto/.test(campo)
+    ? 'foto'
+    : /^(precio|descuento)/.test(campo)
+      ? 'precio'
+      : /^(puesto|enCatalogo)/.test(campo)
+        ? 'lugar'
+        : 'datos'
+
+/** Primero la foto y después el producto que la usa. */
+async function guardarConFoto({ envio, foto }: { envio: ReturnType<typeof armarEnvio>; foto: Foto | null }) {
+  if (!foto || foto.id !== null) return guardarProducto(envio)
+  const subida = await subirFoto(foto)
+  return subida.ok ? guardarProducto({ ...envio, fotoId: subida.datos }) : subida
+}
 
 export function EditarProducto({ id }: { id: string }) {
   const producto = usePanel().datos.productos.find((p) => p.id === id)
@@ -56,11 +73,20 @@ export function Ficha({ producto = null }: { producto?: ProductoDelPanel | null 
   const { datos } = usePanel()
   const borrador = useBorrador(borradorDe(producto, datos))
   const { valor: b, base, sucio, cambiar, reiniciar, ajeno } = borrador
-  const guardado = useGuardar(guardarProducto)
+  const guardado = useGuardar(guardarConFoto)
   const { falla, ocupado } = guardado
-  const [paso, setPaso] = useState<IdDePaso>('datos')
+  const primero: IdDePaso = producto ? 'datos' : 'foto'
+  const [paso, setPaso] = useState<IdDePaso>(primero)
   const [vista, setVista] = useState<Vista>('catalogo')
   const router = useRouter()
+  // Next.js guarda oculta la pantalla: sin esto, la próxima vez abriría donde quedó.
+  useEffect(
+    () => () => {
+      setPaso(primero)
+      setVista('catalogo')
+    },
+    [primero],
+  )
   // El mismo al reintentar: si el primer intento sí llegó, el servidor no crea otro.
   const idNuevo = useRef<string>(null)
 
@@ -85,11 +111,10 @@ export function Ficha({ producto = null }: { producto?: ProductoDelPanel | null 
 
   const guardar = (final: BorradorDeProducto) => {
     const id = producto?.id ?? (idNuevo.current ??= crypto.randomUUID())
-    guardado.guardar(armarEnvio(id, final, base, datos), () => {
+    guardado.guardar({ envio: armarEnvio(id, final, base, datos), foto: final.foto }, () => {
+      olvidarFotos()
       idNuevo.current = null
       reiniciar()
-      setPaso('datos')
-      setVista('catalogo')
       router.push(LISTA)
     })
   }
@@ -158,6 +183,7 @@ export function Ficha({ producto = null }: { producto?: ProductoDelPanel | null 
       }
     >
       <div ref={cuerpo} className={css.campos}>
+        {paso === 'foto' && <PasoFoto {...props} />}
         {paso === 'datos' && <PasoDatos {...props} />}
         {paso === 'precio' && <PasoPrecio {...props} />}
         {paso === 'lugar' && (

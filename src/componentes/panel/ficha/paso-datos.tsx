@@ -4,6 +4,7 @@ import { Campo, Desplegable, Texto, TextoLargo } from '../basicos/campo'
 import { usePanel } from '../marco/panel'
 import { CampoMarca } from '../negocio/campo-marca'
 import type { Paso } from './borrador'
+import { CampoNombre } from './campo-nombre'
 import css from './ficha.module.css'
 
 export function PasoDatos({ b, cambiar, error }: Paso) {
@@ -19,14 +20,7 @@ export function PasoDatos({ b, cambiar, error }: Paso) {
   return (
     <>
       <h2>¿Cómo se describe?</h2>
-      <Campo etiqueta="Nombre" error={error('nombre')}>
-        <Texto
-          placeholder="Marca y modelo"
-          maxLength={LARGO.producto}
-          value={b.nombre}
-          onChange={(e) => cambiar({ nombre: e.target.value })}
-        />
-      </Campo>
+      <CampoNombre b={b} cambiar={cambiar} error={error} />
       <div className={css.dos}>
         <CampoMarca valor={b.marca} alCambiar={(marca) => cambiar({ marca })} error={error('marca')} />
         <Campo etiqueta="Categoría" error={error('categoriaId')}>
