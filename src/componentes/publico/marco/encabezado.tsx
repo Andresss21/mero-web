@@ -2,7 +2,6 @@
 import { usePathname } from 'next/navigation'
 import { useState, useSyncExternalStore } from 'react'
 import { Logo } from '@/compartido/componentes/logo'
-import type { CatalogoPublico } from '@/compartido/tipos/catalogo'
 import { EnlaceInterno } from '../comunes/enlace-interno'
 import { Cajon } from './cajon'
 import css from './encabezado.module.css'
@@ -15,7 +14,7 @@ const alBajar = (avisar: () => void) => {
 }
 const yaBajo = () => scrollY > innerHeight * 0.12
 
-export function Encabezado({ categorias }: { categorias: CatalogoPublico['categorias'] }) {
+export function Encabezado() {
   const bajo = useSyncExternalStore(alBajar, yaBajo, () => false)
   const ruta = usePathname()
   // Se recuerda dónde se abrió: al cambiar de página, también con «atrás», queda cerrado.
@@ -25,9 +24,9 @@ export function Encabezado({ categorias }: { categorias: CatalogoPublico['catego
 
   return (
     <>
-      <a className={css.salto} href="#contenido">
+      <EnlaceInterno className={css.salto} href="#contenido">
         Saltar al contenido
-      </a>
+      </EnlaceInterno>
       <header className={css.encabezado} data-bajo={bajo}>
         <EnlaceInterno className={css.marca} href="/" aria-label="Mero, inicio">
           <Logo />
@@ -61,7 +60,7 @@ export function Encabezado({ categorias }: { categorias: CatalogoPublico['catego
           <i />
         </button>
       </div>
-      <Menu abierto={estaAbierto('menu')} alCerrar={cerrar} categorias={categorias} />
+      <Menu abierto={estaAbierto('menu')} alCerrar={cerrar} />
       <Cajon abierto={estaAbierto('caja')} alCerrar={cerrar} />
     </>
   )

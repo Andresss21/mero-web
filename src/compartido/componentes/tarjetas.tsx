@@ -79,7 +79,8 @@ function Precio({ producto: p, ahora }: { producto: DatosDeTarjeta; ahora: numbe
       {descuentoCentavos !== null && (
         <div className={css.rebaja}>
           <span>
-            Antes <s>{dinero(p.precioCentavos)}</s>
+            <span className={css.antes}>Antes </span>
+            <s>{dinero(p.precioCentavos)}</s>
           </span>
           <em>-{dinero(descuentoCentavos)}</em>
         </div>

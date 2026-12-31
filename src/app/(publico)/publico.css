@@ -59,6 +59,10 @@ body:has(.publico) {
   outline-offset: 4px;
   border-radius: 6px;
 }
+/* Secciones que reciben el foco al llegar por un enlace. */
+:where(.publico) [tabindex='-1']:focus-visible {
+  outline: none;
+}
 @media (max-width: 860px) {
   .publico {
     font-size: 17px;

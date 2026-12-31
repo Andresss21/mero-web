@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 /**
  * Medidas tomadas de los diseños: por pantalla y tarjeta, `[x, y, ancho, alto]` de cada parte desde la
- * esquina de su tarjeta, en píxeles.
+ * esquina de su tarjeta, en píxeles. En 390, `antes` mide solo el precio tachado: Andrés quitó la palabra.
  */
 type Medidas = Record<string, [number, number, number, number]>
 const diseno: Record<string, Record<string, Medidas>> = JSON.parse(

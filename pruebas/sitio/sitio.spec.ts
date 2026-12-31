@@ -74,8 +74,8 @@ test('un cambio en el panel se ve en la siguiente carga de la página, y deshace
 
   const publica = await context.newPage()
   const precio = async () => {
-    await publica.goto('/')
-    return publica.getByRole('listitem').filter({ hasText: 'Acer ED320QR' }).textContent()
+    await publica.goto('/catalogo')
+    return publica.getByRole('article').filter({ hasText: 'Acer ED320QR' }).textContent()
   }
   expect(await precio()).toContain('$279.95')
 

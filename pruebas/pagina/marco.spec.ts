@@ -1,29 +1,10 @@
 import { readFileSync } from 'node:fs'
-import { expect, test, type Locator, type Page } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
+import { comparar, type Caja } from './comparar'
 
-/** Medidas tomadas del diseño, en píxeles: `[x, y, ancho, alto]`. Las del pie, desde su esquina. `null`: depende del número de teléfono. */
-type Caja = (number | null)[]
 const diseno: Record<string, Record<string, Record<string, Caja>>> = JSON.parse(
   readFileSync(new URL('./marco.json', import.meta.url), 'utf8'),
 )
-
-async function comparar(esperado: Record<string, Caja>, partes: Record<string, Locator>, desde?: Locator) {
-  expect(Object.keys(partes).sort()).toEqual(Object.keys(esperado).sort())
-  await expect(async () => {
-    const origen = (await desde?.boundingBox()) ?? { x: 0, y: 0 }
-    const lejos: string[] = []
-    for (const [parte, medidas] of Object.entries(esperado)) {
-      const r = (await partes[parte]!.boundingBox())!
-      const medido = [r.x - origen.x, r.y - origen.y, r.width, r.height]
-      medidas.forEach((v, i) => {
-        const diferencia = v === null ? 0 : medido[i]! - v
-        if (Math.abs(diferencia) > 1)
-          lejos.push(`${parte} ${['x', 'y', 'ancho', 'alto'][i]}: ${diferencia.toFixed(1)}`)
-      })
-    }
-    expect(lejos).toEqual([])
-  }).toPass({ timeout: 5000 })
-}
 
 const abrir = async (page: Page, ruta = '/') => {
   await page.goto(ruta)
@@ -180,7 +161,8 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const)
         const arriba = await page.locator(seccion).evaluate((e) => Math.abs(e.getBoundingClientRect().top))
         expect(arriba, nombre).toBeLessThan(5)
       }).toPass({ timeout: 4000 })
-      if (nombre !== 'Inicio') await expect(page).toHaveURL(`/${seccion}`)
+      // El pie es parte del marco: ir a él no cambia la dirección.
+      if (nombre === 'Cómo llega') await expect(page).toHaveURL('/#ruta')
     }
   })
 

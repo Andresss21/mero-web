@@ -1,0 +1,47 @@
+.escena {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(#3f8fae, #1f6480);
+  container-type: size;
+}
+.mesa {
+  position: absolute;
+  bottom: -6%;
+  left: 50%;
+  width: max(100cqw, 104cqh);
+  aspect-ratio: 1200/1100;
+  transform: translateX(-50%);
+}
+.mesa img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.generica img {
+  position: absolute;
+  inset: 12% 12% 0;
+  width: 76%;
+  height: 88%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+/* En una sola fila se ve menos alto: la imagen baja para que la pieza quede a la vista. */
+@media (min-width: 1181px) {
+  :not([data-unica]) > * > .escena .mesa {
+    bottom: calc(-1 * var(--bajada));
+  }
+}
+@media (max-width: 1180px) {
+  .escena {
+    min-height: 0;
+    aspect-ratio: 16/9;
+  }
+}
+@media (max-width: 860px) {
+  .escena {
+    aspect-ratio: 1/0.8;
+  }
+}
