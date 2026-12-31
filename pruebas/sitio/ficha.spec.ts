@@ -5,7 +5,7 @@ async function abrirFicha(browser: Browser, nombre: string) {
   const page = await abrirPanel(browser, '/panel/pagina')
   await page.getByLabel('Buscar').fill(nombre)
   await page
-    .getByRole('main')
+    .getByRole('region', { name: 'Resultados' })
     .getByRole('link', { name: new RegExp(nombre) })
     .click()
   await expect(page.getByLabel('Nombre')).toHaveValue(new RegExp(nombre))
@@ -173,5 +173,7 @@ test('en celular la ficha cabe y Atrás pregunta antes de perder lo escrito', as
   await page.getByRole('link', { name: 'Volver' }).click()
   await boton(page, 'Salir sin guardar').click()
   await expect(page).toHaveURL('/panel/pagina')
-  await expect(page.getByRole('link', { name: /Acer ED320QR/ })).toBeVisible()
+  await expect(
+    page.getByRole('region', { name: 'Resultados' }).getByRole('link', { name: /Acer ED320QR/ }),
+  ).toBeVisible()
 })

@@ -35,7 +35,7 @@ export function useGuardar<E, T>(
   const router = useRouter()
   const { avisar, pedirSesion } = useAvisos()
 
-  const guardar = (entrada: E, alGuardar?: (datos: T) => void) => {
+  const guardar = (entrada: E, alGuardar?: (datos: T) => void, alFallar?: () => void) => {
     if (enCurso.current) return
     enCurso.current = true
     setFalla(undefined)
@@ -50,6 +50,7 @@ export function useGuardar<E, T>(
           if (refrescar) router.refresh()
           return alGuardar?.(r.datos)
         }
+        alFallar?.()
         if (r.codigo === 'SIN_SESION' || r.codigo === 'FALTA_SEGUNDO_FACTOR') return pedirSesion(r.codigo)
         setFalla(r)
         if (r.codigo === 'CONFLICTO' || r.codigo === 'NO_EXISTE') router.refresh()

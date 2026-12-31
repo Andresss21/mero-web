@@ -7,7 +7,8 @@ import type { ProductoDelPanel } from '@/compartido/tipos/panel'
 import { Mensaje } from '../basicos/mensaje'
 import { usePanel } from '../marco/panel'
 
-export type Vista = 'catalogo' | 'destacado' | 'caja'
+/** `pagina`: la tarjeta del catálogo a su tamaño real. Las demás, a escala del espacio que haya. */
+export type Vista = 'catalogo' | 'destacado' | 'caja' | 'pagina'
 type Producto = Pick<
   ProductoDelPanel,
   'nombre' | 'descripcion' | 'precioCentavos' | 'descuento' | 'color' | 'anchoCaja'
@@ -27,18 +28,17 @@ export function VistaDeProducto(p: { producto: Producto; vista?: Vista; puesto?:
   const { foto } = producto
   const Tarjeta = vista === 'destacado' ? TarjetaDestacado : TarjetaCatalogo
   const src = vista === 'destacado' ? foto?.grande : foto?.chica
-  return (
-    <MarcoVista de={vista}>
-      <Tarjeta
-        modo="vista"
-        ahora={ahora}
-        producto={{
-          ...producto,
-          precioCentavos: producto.precioCentavos ?? 0,
-          puesto: p.puesto ?? null,
-          foto: foto && src ? { src, ancho: foto.ancho, alto: foto.alto } : null,
-        }}
-      />
-    </MarcoVista>
+  const tarjeta = (
+    <Tarjeta
+      modo={vista === 'pagina' ? 'pagina' : 'vista'}
+      ahora={ahora}
+      producto={{
+        ...producto,
+        precioCentavos: producto.precioCentavos ?? 0,
+        puesto: p.puesto ?? null,
+        foto: foto && src ? { src, ancho: foto.ancho, alto: foto.alto } : null,
+      }}
+    />
   )
+  return vista === 'pagina' ? tarjeta : <MarcoVista de={vista}>{tarjeta}</MarcoVista>
 }
