@@ -2,16 +2,20 @@ import { CajaVista, MarcoVista } from '@/compartido/componentes/vistas'
 import { TarjetaCatalogo, TarjetaDestacado, type DatosDeTarjeta } from '@/compartido/componentes/tarjetas'
 
 // Solo existe con `pnpm dev`: next.config.ts la deja fuera de lo publicado. La usa `pnpm probar:tarjetas`.
-const producto = (descuento: DatosDeTarjeta['descuento']): DatosDeTarjeta => ({
+const producto = (descuento: DatosDeTarjeta['descuento'], precioCentavos = 12495): DatosDeTarjeta => ({
   nombre: 'MSI Pro MP251',
   descripcion: 'Monitor IPS de 24.5", 1080p a 100 Hz, con bocinas integradas.',
-  precioCentavos: 12495,
+  precioCentavos,
   descuento,
   color: 'rosa',
   puesto: 2,
   foto: { src: '/ejemplo/mp251-1200.webp', ancho: 1200, alto: 942 },
 })
-const casos = { sin: producto(null), con: producto({ centavos: 1500, fin: null }) }
+const casos = {
+  sin: producto(null),
+  con: producto({ centavos: 1500, fin: null }),
+  largo: producto({ centavos: 100000, fin: null }, 499995),
+}
 
 export default function Muestra() {
   return (

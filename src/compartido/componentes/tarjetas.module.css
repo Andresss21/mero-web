@@ -76,6 +76,7 @@
 /* Catálogo */
 .catalogo {
   --cifra: clamp(calc(38 * var(--px)), calc(3.5 * var(--vw)), calc(58 * var(--px)));
+  --bajo-precio: calc(4 * var(--px));
   --letra-antes: calc(15 * var(--px));
   --sobre-antes: calc(
     8 * var(--px) + clamp(calc(34 * var(--px)), calc(3.2 * var(--vw)), calc(52 * var(--px))) - 0.85 *
@@ -111,13 +112,16 @@
 .catalogo .precio {
   float: left;
 }
+.catalogo .precio:has(+ .rebaja) {
+  margin-bottom: var(--bajo-precio);
+}
 .catalogo .rebaja {
   display: contents;
 }
 .catalogo .rebaja > span {
   float: left;
   clear: left;
-  margin-top: var(--sobre-antes);
+  margin-top: calc(var(--sobre-antes) - var(--bajo-precio));
   font-size: var(--letra-antes);
   font-weight: 600;
   white-space: nowrap;
@@ -258,6 +262,7 @@
   }
   .catalogo.pagina {
     --cifra: min(9.6vw, 46px);
+    --bajo-precio: 0px;
     --letra-antes: 12.5px;
     --sobre-antes: calc(4px + 0.15 * var(--cifra));
     grid-template-rows: auto 130px auto 1fr auto;
