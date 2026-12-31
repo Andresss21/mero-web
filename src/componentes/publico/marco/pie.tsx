@@ -4,6 +4,7 @@ import { useRef } from 'react'
 import { telefonoVisible } from '@/compartido/funciones/whatsapp'
 import boton from '../comunes/boton.module.css'
 import { EnlaceWhatsapp } from '../comunes/enlace-whatsapp'
+import { deContacto } from '../mensajes/mensajes'
 import { useAnimacion } from '../movimiento/use-animacion'
 import css from './pie.module.css'
 import { Saludo } from './saludo'
@@ -39,7 +40,8 @@ export function Pie({ anio }: { anio: string }) {
           <p>Sin formularios. Te contesta una persona, de lunes a sábado, de 9 a 6.</p>
           <EnlaceWhatsapp
             className={`${boton.boton} ${boton.claro}`}
-            mensaje="Hola Mero, ando buscando una pieza."
+            mensaje={deContacto}
+            registro={{ via: 'contacto' }}
           >
             Escribir al {telefonoVisible()}
           </EnlaceWhatsapp>

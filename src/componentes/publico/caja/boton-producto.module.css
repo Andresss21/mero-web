@@ -1,0 +1,21 @@
+.accion .agregar {
+  justify-content: center;
+  width: 100%;
+}
+.agregar span {
+  white-space: pre;
+}
+@media (max-width: 860px) {
+  .accion {
+    --cantidad-ancho: 0;
+    --cantidad-alto: 50px;
+  }
+  .accion .agregar {
+    min-height: 50px;
+    padding: 0 8px;
+    font-size: 15.5px;
+  }
+  .agregar span {
+    display: none;
+  }
+}

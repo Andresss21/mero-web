@@ -9,6 +9,7 @@ import { Estante } from './estante'
 import { filtrar, type Filtros } from './filtrar'
 import { Lista } from './lista'
 import { useCatalogo } from './proveedor'
+import { useBusquedaSinResultado } from './use-busqueda-sin-resultado'
 import { elegirCategoria, RUTA, useCategoria } from './use-categoria'
 
 const SIN_FILTROS: Omit<Filtros, 'categoria'> = { texto: '', orden: '' }
@@ -40,6 +41,11 @@ export function Catalogo() {
   }
 
   const productos = filtrar(catalogo, { ...filtros, categoria }, ahora)
+  // En todo el catálogo: que falte en una categoría no significa que no haya.
+  useBusquedaSinResultado(
+    buscado,
+    productos.length > 0 || filtrar(catalogo, { ...filtros, categoria: '' }, ahora).length > 0,
+  )
   const enLista = buscado !== '' || filtros.orden !== '' || !catalogo.productos.length
   const estantes = catalogo.categorias.filter((c) => !categoria || c.id === categoria)
   const cantidad = productos.length

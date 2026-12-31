@@ -3,6 +3,7 @@ const POSES = {
   asoma: [880, 702],
   c_alegre: [812, 598],
   c_triste: [812, 598],
+  frente: [868, 900],
   hola: [763, 900],
   sentado: [775, 900],
 } as const

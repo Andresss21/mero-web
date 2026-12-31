@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { comparar, type Caja } from './comparar'
+import { comparar, sinRegistrar, type Caja } from './comparar'
 
 type Estantes = Record<string, Record<string, Caja>>
 const diseno: Record<string, { cabeza: Record<string, Caja>; todo: Estantes; sola: Estantes }> = JSON.parse(
@@ -13,8 +13,9 @@ const NOMBRES: Record<string, string> = {
   gabinetes: 'Gabinetes y fuentes',
 }
 
-const MUESTRA = '/muestra-catalogo'
+const MUESTRA = '/muestra/catalogo'
 const abrir = async (page: Page, ruta = MUESTRA) => {
+  await sinRegistrar(page)
   await page.goto(ruta)
   await page.evaluate(() => document.fonts.ready)
 }

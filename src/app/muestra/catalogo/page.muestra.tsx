@@ -1,5 +1,5 @@
 import { Catalogo } from '@/componentes/publico/catalogo/catalogo'
-import { ProveedorCatalogo } from '@/componentes/publico/catalogo/proveedor'
+import { Marco } from '@/componentes/publico/marco/marco'
 import type { CatalogoPublico, ProductoPublico } from '@/compartido/tipos/catalogo'
 
 // Solo existe con `pnpm dev`. Los productos con los que se midió el diseño, para que las pruebas no
@@ -118,8 +118,8 @@ export default async function Muestra({ searchParams }: Props) {
           : productos,
   }
   return (
-    <ProveedorCatalogo catalogo={catalogo}>
+    <Marco catalogo={catalogo}>
       <Catalogo />
-    </ProveedorCatalogo>
+    </Marco>
   )
 }

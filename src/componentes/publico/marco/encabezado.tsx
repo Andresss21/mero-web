@@ -2,8 +2,9 @@
 import { usePathname } from 'next/navigation'
 import { useState, useSyncExternalStore } from 'react'
 import { Logo } from '@/compartido/componentes/logo'
+import { Cajon } from '../caja/cajon'
+import { useCaja } from '../caja/use-caja'
 import { EnlaceInterno } from '../comunes/enlace-interno'
-import { Cajon } from './cajon'
 import css from './encabezado.module.css'
 import { Menu } from './menu'
 import { SECCIONES } from './secciones'
@@ -17,6 +18,7 @@ const yaBajo = () => scrollY > innerHeight * 0.12
 export function Encabezado() {
   const bajo = useSyncExternalStore(alBajar, yaBajo, () => false)
   const ruta = usePathname()
+  const { unidades } = useCaja()
   // Se recuerda dónde se abrió: al cambiar de página, también con «atrás», queda cerrado.
   const [abierto, setAbierto] = useState<{ cual: 'menu' | 'caja'; ruta: string } | null>(null)
   const cerrar = () => setAbierto(null)
@@ -44,10 +46,11 @@ export function Encabezado() {
           type="button"
           className={css.caja}
           aria-haspopup="dialog"
-          aria-label="Tu caja, 0 productos"
+          aria-label={`Tu caja, ${unidades} ${unidades === 1 ? 'producto' : 'productos'}`}
+          data-caja
           onClick={() => setAbierto({ cual: 'caja', ruta })}
         >
-          Tu caja <b>0</b>
+          Tu caja <b>{unidades}</b>
         </button>
         <button
           type="button"

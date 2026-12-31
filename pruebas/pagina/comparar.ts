@@ -1,7 +1,11 @@
-import { expect, type Locator } from '@playwright/test'
+import { expect, type Locator, type Page } from '@playwright/test'
 
 /** Medida tomada del diseño, en píxeles: `[x, y, ancho, alto]`. `null` o ausente: depende del contenido. */
 export type Caja = (number | null)[]
+
+/** La base de desarrollo es compartida: las pruebas no suman consultas a sus métricas. */
+export const sinRegistrar = (page: Page) =>
+  page.route('**/api/publico/registro', (r) => r.fulfill({ status: 204 }))
 
 /** Compara la posición y el tamaño de cada parte con el diseño. `desde`: la esquina de referencia. */
 export async function comparar(

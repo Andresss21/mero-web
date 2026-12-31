@@ -10,6 +10,6 @@ export default defineConfig({
   testMatch: /[\\/](tarjetas|pagina)[\\/].+\.spec\.ts$/,
   fullyParallel: true,
   reporter: 'line',
-  use: { channel: 'msedge', baseURL: origen },
+  use: { channel: 'msedge', baseURL: origen, actionTimeout: 8000 },
   webServer: { command: `pnpm dev --port ${puerto}`, url: `${origen}/muestra`, reuseExistingServer: true },
 })

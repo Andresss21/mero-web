@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
-import { comparar, type Caja } from './comparar'
+import { comparar, sinRegistrar, type Caja } from './comparar'
 
 const diseno: Record<string, Record<string, Record<string, Caja>>> = JSON.parse(
   readFileSync(new URL('./marco.json', import.meta.url), 'utf8'),
 )
 
 const abrir = async (page: Page, ruta = '/') => {
+  await sinRegistrar(page)
   await page.goto(ruta)
   await page.evaluate(() => document.fonts.ready)
 }

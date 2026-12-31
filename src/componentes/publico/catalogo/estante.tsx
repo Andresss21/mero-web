@@ -1,6 +1,8 @@
 import { datosDeTarjeta, TarjetaCatalogo } from '@/compartido/componentes/tarjetas'
 import type { CatalogoPublico, ProductoPublico } from '@/compartido/tipos/catalogo'
 import { VISIBLES_POR_CATEGORIA } from '@/compartido/tipos/negocio'
+import { BotonProducto } from '../caja/boton-producto'
+import { deCategoria } from '../mensajes/mensajes'
 import { Cotizar } from './cotizar'
 import { Escena } from './escena'
 import css from './estante.module.css'
@@ -42,12 +44,18 @@ export function Estante({ categoria: c, productos, ahora, unico, alAbrir }: Prop
       <div className={css.fila} style={cotizar}>
         <Escena categoriaId={c.id} primero={productos[0]} />
         {visibles.map((p) => (
-          <TarjetaCatalogo key={p.id} producto={datosDeTarjeta(p, 'chica')} ahora={ahora} />
+          <TarjetaCatalogo
+            key={p.id}
+            producto={datosDeTarjeta(p, 'chica')}
+            ahora={ahora}
+            accion={<BotonProducto producto={p} />}
+          />
         ))}
         <Cotizar
           titulo={n ? '¿Otro modelo?' : 'Por ahora no hay nada aquí'}
           texto={n ? 'Se cotiza por WhatsApp.' : 'Decinos qué buscás y te lo cotizamos.'}
-          mensaje={`Hola, Mero. Ando buscando ${c.frase}. ¿Qué me recomiendan?`}
+          mensaje={deCategoria(c.frase)}
+          registro={{ via: 'otro_modelo', categoriaId: c.id }}
         />
       </div>
       {ocultos > 0 && abrir(css.abajo)}
