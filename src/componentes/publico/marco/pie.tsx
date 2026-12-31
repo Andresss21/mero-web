@@ -4,10 +4,10 @@ import { useRef } from 'react'
 import { telefonoVisible } from '@/compartido/funciones/whatsapp'
 import boton from '../comunes/boton.module.css'
 import { EnlaceWhatsapp } from '../comunes/enlace-whatsapp'
+import { Saludo } from '../comunes/saludo'
 import { deContacto } from '../mensajes/mensajes'
 import { useAnimacion } from '../movimiento/use-animacion'
 import css from './pie.module.css'
-import { Saludo } from './saludo'
 
 export function Pie({ anio }: { anio: string }) {
   const ref = useRef<HTMLElement>(null)
@@ -48,7 +48,7 @@ export function Pie({ anio }: { anio: string }) {
         </div>
       </div>
       <div className={css.firma} data-firma>
-        <Saludo />
+        <Saludo className={css.saludo} />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/publico/pie/logo.webp" alt="" width={2000} height={900} loading="lazy" />
       </div>

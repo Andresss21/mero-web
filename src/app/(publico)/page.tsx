@@ -1,22 +1,18 @@
+import { Portada } from '@/componentes/publico/inicio/portada'
 import { dinero } from '@/compartido/funciones/dinero'
 import { precioVigente } from '@/compartido/funciones/precio-vigente'
 import { obtenerCatalogo } from '@/lecturas/publica'
 import css from './provisional.module.css'
 
-// Provisional: cada sección llega en su propia entrega.
 export default async function Inicio() {
   const { productos, generadoEn } = await obtenerCatalogo()
   const ahora = Date.parse(generadoEn)
   return (
     <>
-      <section className={css.seccion}>
-        <h1>
-          Todo lo que
-          <br />
-          tu PC necesita
-          <br />
-          está en Mero
-        </h1>
+      <Portada />
+      {/* Provisional: cada una de estas secciones llega en su propia entrega. */}
+      <section className={css.seccion} id="destacados">
+        <h2>Catálogo de temporada</h2>
         <ul>
           {productos.map((p) => (
             <li key={p.id}>
