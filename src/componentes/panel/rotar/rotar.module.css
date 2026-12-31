@@ -30,6 +30,7 @@
 .tarjetas {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  align-items: start;
   gap: 16px;
 }
 .tarjetas li {

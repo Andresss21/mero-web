@@ -1,8 +1,9 @@
 .portada {
+  --orilla: 32px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
-  padding: 14px 32px;
+  padding: 14px var(--orilla);
   background: var(--azul);
 }
 .portada h2,
@@ -178,7 +179,8 @@
 }
 .tarjetas {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  /* Hasta cuatro por fila, como en la página. */
+  grid-template-columns: repeat(auto-fill, minmax(max(240px, 22%), 1fr));
   gap: 14px 16px;
 }
 .escoger {
@@ -193,8 +195,9 @@
 @media (max-width: 1120px) {
   .puestos {
     grid-template-columns: repeat(5, 230px);
-    margin: -4px;
-    padding: 4px;
+    margin: -4px calc(-1 * var(--orilla));
+    padding: 4px var(--orilla);
+    scroll-padding: var(--orilla);
     overflow-x: auto;
   }
 }
@@ -209,7 +212,8 @@
 }
 @media (max-width: 760px) {
   .portada {
-    padding: 12px 16px;
+    --orilla: 16px;
+    padding-block: 12px;
   }
   .cinta {
     top: 51px;

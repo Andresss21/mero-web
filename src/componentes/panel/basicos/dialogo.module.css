@@ -40,6 +40,9 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+.ventana > div > * {
+  flex: 1 1 auto;
+}
 .ventana::backdrop {
   background: rgb(28 24 41 / 90%);
 }

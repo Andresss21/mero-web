@@ -16,7 +16,8 @@
     system-ui,
     sans-serif;
 }
-.panel :is(h1, h2, h3, p, ul, ol) {
+/* Con `:where`, la clase de cualquier componente puede poner los suyos. */
+:where(.panel) :is(h1, h2, h3, p, ul, ol) {
   margin: 0;
   padding: 0;
 }

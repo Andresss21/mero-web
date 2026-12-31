@@ -13,6 +13,7 @@ export function Ajustes() {
     <div className={css.ajustes}>
       {puede('ajustes:escribir') && <Inventario />}
       {puede('catalogo:escribir') && <Marcas />}
+      <Instalar />
     </div>
   )
 }
@@ -34,3 +35,18 @@ function Inventario() {
     </div>
   )
 }
+
+const Instalar = () => (
+  <section className={css.bloque}>
+    <h2>Instalar en el celular o la computadora</h2>
+    <p>El panel queda como una aplicación más, con su ícono. Hace falta conexión para usarlo.</p>
+    <dl className={css.pasos}>
+      <dt>Android, con Chrome</dt>
+      <dd>En el menú de tres puntos, «Agregar a la pantalla principal».</dd>
+      <dt>iPhone, con Safari</dt>
+      <dd>En el botón Compartir, «Agregar a inicio». La primera vez puede pedir iniciar sesión de nuevo.</dd>
+      <dt>Computadora, con Chrome o Edge</dt>
+      <dd>En el ícono de instalar, al final de la barra de direcciones.</dd>
+    </dl>
+  </section>
+)

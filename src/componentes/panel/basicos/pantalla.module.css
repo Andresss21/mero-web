@@ -76,6 +76,12 @@
   .barra {
     padding: 10px 16px;
   }
+  .botones {
+    flex: 1 1 auto;
+  }
+  .botones > * {
+    flex: 1 1 auto;
+  }
   .encabezado {
     gap: 8px;
     padding: 10px 14px;

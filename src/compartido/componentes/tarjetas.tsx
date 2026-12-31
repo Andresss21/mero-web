@@ -49,9 +49,7 @@ export function TarjetaDestacado({ producto: p, ahora, modo = 'pagina', accion }
   } as React.CSSProperties
   return (
     <article className={`${css.tarjeta} ${css.destacado} ${css[modo]}`} style={estilo}>
-      <div>
-        <Precio producto={p} ahora={ahora} />
-      </div>
+      <Precio producto={p} ahora={ahora} />
       <div className={css.hueco}>
         <Foto producto={p} />
       </div>
@@ -68,7 +66,7 @@ function Precio({ producto: p, ahora }: { producto: DatosDeTarjeta; ahora: numbe
   const { finalCentavos, descuentoCentavos } = precioVigente(p.precioCentavos, p.descuento, ahora)
   const partes = partesDeDinero(finalCentavos)
   return (
-    <>
+    <div className={css.cabecera}>
       <div className={css.precio} data-pieza="precio">
         <span aria-hidden="true">
           {partes.entero}
@@ -78,14 +76,16 @@ function Precio({ producto: p, ahora }: { producto: DatosDeTarjeta; ahora: numbe
       </div>
       {descuentoCentavos !== null && (
         <div className={css.rebaja}>
+          <em>
+            <span className={css.oculto}>Descuento: </span>-{dinero(descuentoCentavos)}
+          </em>
           <span>
             <span className={css.antes}>Antes </span>
             <s>{dinero(p.precioCentavos)}</s>
           </span>
-          <em>-{dinero(descuentoCentavos)}</em>
         </div>
       )}
-    </>
+    </div>
   )
 }
 

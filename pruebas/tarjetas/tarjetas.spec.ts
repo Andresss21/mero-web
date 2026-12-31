@@ -37,6 +37,8 @@ const comparar = (medido: Medidas, esperado: Medidas, escala = 1) => {
   expect(Object.keys(medido)).toEqual(Object.keys(esperado))
   const lejos = Object.entries(esperado).flatMap(([parte, valores]) =>
     valores.flatMap((v, i) => {
+      // El recuadro del precio se ajusta a las cifras: su ancho no se ve, y los centavos ya dicen dónde terminan.
+      if (parte === 'precio' && i === 2) return []
       const diferencia = medido[parte]![i]! - v * escala
       return Math.abs(diferencia) > 1 ? [`${parte} ${['x', 'y', 'ancho', 'alto'][i]}: ${diferencia}`] : []
     }),
@@ -66,3 +68,26 @@ for (const [ancho, viewport] of Object.entries(pantallas)) {
     }
   })
 }
+
+for (const width of [1440, 390, 320])
+  for (const tarjeta of ['catalogo-largo', 'vista-catalogo-largo'])
+    test(`${width} px, ${tarjeta}: el descuento no toca el precio ni el precio anterior`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 844 })
+      await page.goto('/muestra')
+      await page.evaluate(() => document.fonts.ready)
+      const medido = await medir(page, tarjeta)
+      const [x, y, ancho, alto] = medido.rebaja!
+      for (const parte of ['precio', 'centavos', 'antes']) {
+        const [px, py, pAncho, pAlto] = medido[parte]!
+        const seTocan = x < px + pAncho && px < x + ancho && y < py + pAlto && py < y + alto
+        // El renglón de los centavos es más alto que sus cifras; solo importa si quedan lado a lado.
+        expect(seTocan, `${parte} ${medido[parte]} y descuento ${medido.rebaja}`).toBe(false)
+      }
+      // En celular la palabra no se ve, pero los lectores de pantalla la dicen.
+      await expect(page.locator(`[data-medir="${tarjeta}"] s`).locator('..')).toHaveText('Antes $4,999.95')
+      expect(await page.locator(`[data-medir="${tarjeta}"] article`).ariaSnapshot()).toMatch(
+        /\$3,999\.95[^]*Descuento: -\$1,000\.00[^]*Antes[^]*\$4,999\.95/,
+      )
+    })

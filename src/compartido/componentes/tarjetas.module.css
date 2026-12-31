@@ -18,6 +18,7 @@
 }
 .tarjeta :is(h3, p) {
   margin: 0;
+  overflow-wrap: break-word;
 }
 .tarjeta h3 {
   font-weight: 900;
@@ -75,7 +76,12 @@
 /* Catálogo */
 .catalogo {
   --cifra: clamp(calc(38 * var(--px)), calc(3.5 * var(--vw)), calc(58 * var(--px)));
-  --antes: calc(30 * var(--px) + clamp(calc(34 * var(--px)), calc(3.2 * var(--vw)), calc(52 * var(--px))));
+  --bajo-precio: calc(4 * var(--px));
+  --letra-antes: calc(15 * var(--px));
+  --sobre-antes: calc(
+    8 * var(--px) + clamp(calc(34 * var(--px)), calc(3.2 * var(--vw)), calc(52 * var(--px))) - 0.85 *
+      var(--cifra)
+  );
   display: grid;
   grid-template-rows: auto minmax(calc(150 * var(--px)), 1fr) auto auto auto;
   gap: calc(10 * var(--px));
@@ -93,22 +99,37 @@
   font-size: 0.42em;
   vertical-align: 0.86em;
 }
+/*
+ * La etiqueta va a la derecha del precio si cabe; si no, baja al renglón de «Antes», y este al siguiente.
+ * El margen negativo descuenta un renglón: la foto queda a la misma altura con o sin descuento, y solo
+ * baja si «Antes» necesita un tercero.
+ */
+.catalogo .cabecera {
+  display: flow-root;
+}
+.catalogo .cabecera:has(.rebaja) {
+  margin-bottom: calc(-1 * (var(--sobre-antes) + 1.45 * var(--letra-antes)));
+}
+.catalogo .precio {
+  float: left;
+}
+.catalogo .precio:has(+ .rebaja) {
+  margin-bottom: var(--bajo-precio);
+}
 .catalogo .rebaja {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+  display: contents;
 }
 .catalogo .rebaja > span {
-  position: absolute;
-  top: var(--antes);
-  left: calc(22 * var(--px));
-  font-size: calc(15 * var(--px));
+  float: left;
+  clear: left;
+  margin-top: calc(var(--sobre-antes) - var(--bajo-precio));
+  font-size: var(--letra-antes);
   font-weight: 600;
+  white-space: nowrap;
 }
 .catalogo .rebaja em {
-  position: absolute;
-  top: calc(20 * var(--px));
-  right: calc(18 * var(--px));
+  float: right;
+  margin: calc(-2 * var(--px)) calc(-4 * var(--px)) 0 calc(8 * var(--px));
   padding: calc(6 * var(--px)) calc(10 * var(--px));
   border-radius: calc(11 * var(--px));
   background: var(--rosa);
@@ -164,6 +185,9 @@
   font-size: clamp(calc(20 * var(--px)), calc(2.4 * var(--vw)), calc(36 * var(--px)));
   font-weight: 700;
   line-height: 1.1;
+}
+.destacado .rebaja > span {
+  order: -1;
 }
 .destacado .rebaja em {
   padding: calc(8 * var(--px)) calc(16 * var(--px));
@@ -239,7 +263,9 @@
   }
   .catalogo.pagina {
     --cifra: min(9.6vw, 46px);
-    --antes: calc(18px + var(--cifra));
+    --bajo-precio: 0px;
+    --letra-antes: 12.5px;
+    --sobre-antes: calc(4px + 0.15 * var(--cifra));
     grid-template-rows: auto 130px auto 1fr auto;
     padding: 14px;
     border-radius: 18px;
@@ -252,13 +278,9 @@
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .catalogo.pagina .rebaja > span {
-    left: 14px;
-    font-size: 12.5px;
-  }
   .catalogo.pagina .rebaja em {
-    top: calc(14px + var(--cifra));
-    right: 10px;
+    clear: both;
+    margin: calc(0.15 * var(--cifra)) -4px 0 8px;
     padding: 3px 7px;
     border-radius: 8px;
     font-size: 12px;

@@ -62,7 +62,7 @@ export function Inicio() {
             <span>Portada, orden del catálogo y ficha de cada producto</span>
           </Link>
         )}
-        {puede('precios:escribir') && (
+        {puede('costos:leer') && puede('precios:escribir') && (
           <Link className={css.tarea} href="/panel/reglas">
             <span className={css.nombre}>Reglas de precio</span>
             <span>{datos.reglas.map((r) => r.nombre).join(', ') || 'Todavía no hay reglas'}</span>
