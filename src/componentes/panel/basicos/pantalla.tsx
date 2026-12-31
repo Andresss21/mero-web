@@ -10,6 +10,8 @@ export const Pantalla = (p: {
   acciones?: ReactNode
   /** Dos mitades de borde a borde. En pantallas angostas, una debajo de la otra. */
   lado?: ReactNode
+  /** El contenido pone sus propios márgenes: para franjas de color. */
+  deOrillaAOrilla?: true
   children: ReactNode
   pie?: ReactNode
 }) => (
@@ -24,6 +26,8 @@ export const Pantalla = (p: {
         <div className={css.mitad}>{p.children}</div>
         <aside className={css.lado}>{p.lado}</aside>
       </div>
+    ) : p.deOrillaAOrilla ? (
+      p.children
     ) : (
       <div className={css.contenido}>{p.children}</div>
     )}

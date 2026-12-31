@@ -35,7 +35,7 @@ export function Inicio() {
         {puede('catalogo:escribir') && (
           <Link className={css.tarea} href="/panel/pagina">
             <span className={css.nombre}>Editar la página</span>
-            <span>Foto, datos, precio y lugar de cada producto</span>
+            <span>Portada, orden del catálogo y ficha de cada producto</span>
           </Link>
         )}
         {puede('precios:escribir') && (

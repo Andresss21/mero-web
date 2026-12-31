@@ -3,6 +3,7 @@ import { fallaDeMarcas, leerMarcas } from '@/componentes/panel/ajustes/leer-marc
 import { combinar } from '@/componentes/panel/estado/combinar'
 import { filtrar } from '@/componentes/panel/estado/filtrar'
 import { leerImporte } from '@/componentes/panel/estado/leer-importe'
+import { mover } from '@/componentes/panel/estado/mover'
 import { estaEn } from '@/componentes/panel/marco/secciones'
 import { rotacion, SIN_MARCAR } from '@/componentes/panel/rotar/rotacion'
 import type { DatosPanel } from '@/compartido/tipos/panel'
@@ -23,6 +24,13 @@ test('las marcas se separan por comas o renglones y el error dice cuál es', () 
   expect(fallaDeMarcas(nombres, { 'nombres.1': 'Muy largo.' })).toBe('«TP-Link»: Muy largo.')
   expect(fallaDeMarcas(nombres, { nombres: 'Demasiadas.' })).toBe('Demasiadas.')
   expect(fallaDeMarcas(nombres)).toBeUndefined()
+})
+
+test('mover lleva uno a su lugar nuevo y corre los demás', () => {
+  const lista = ['a', 'b', 'c', 'd']
+  expect(mover(lista, 0, 2)).toEqual(['b', 'c', 'a', 'd'])
+  expect(mover(lista, 3, 0)).toEqual(['d', 'a', 'b', 'c'])
+  for (const fuera of [-1, 4]) expect(mover(lista, 1, fuera)).toBe(lista)
 })
 
 test('el menú marca una sección también en sus pantallas internas, salvo Inicio', () => {
