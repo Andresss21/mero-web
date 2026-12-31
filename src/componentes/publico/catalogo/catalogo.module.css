@@ -54,9 +54,17 @@
   height: auto;
 }
 .estantes {
+  position: relative;
   min-height: 90vh;
   padding: clamp(34px, 4vw, 66px) var(--margen) clamp(60px, 6vw, 110px);
   background: var(--claro);
+}
+/* Ocupa el margen de arriba: al quitarla no se mueve nada. */
+.ejemplo {
+  position: absolute;
+  top: 12px;
+  font-size: 15px;
+  font-weight: 600;
 }
 .oculto {
   position: absolute;

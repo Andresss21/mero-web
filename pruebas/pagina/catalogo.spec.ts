@@ -128,6 +128,15 @@ for (const ancho of [320, 390, 600, 860, 861, 1024, 1180, 1181, 1440, 1920])
     }
   })
 
+test('avisa una sola vez que los precios son de ejemplo, en todas las vistas', async ({ page }) => {
+  for (const ruta of [MUESTRA, `${MUESTRA}#redes`, `${MUESTRA}?caso=vacio`]) {
+    await abrir(page, ruta)
+    const nota = page.getByText('de ejemplo')
+    await expect(nota).toHaveCount(1)
+    await expect(nota).toBeVisible()
+  }
+})
+
 test('buscar ignora tildes y mayúsculas, y avisa cuántos hay', async ({ page }) => {
   await abrir(page)
   await buscar(page).fill('TECLADO mecanico')

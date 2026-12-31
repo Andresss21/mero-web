@@ -87,6 +87,8 @@ export function Catalogo() {
         <p className={css.oculto} role="status">
           {cantidad ? `${cantidad} ${cantidad > 1 ? 'productos' : 'producto'}` : 'Sin resultados'}
         </p>
+        {/* Quitar al cargar los precios reales. */}
+        <p className={css.ejemplo}>Los precios son de ejemplo.</p>
         {enLista ? (
           <Lista productos={productos} ahora={ahora} buscado={buscado} />
         ) : (
