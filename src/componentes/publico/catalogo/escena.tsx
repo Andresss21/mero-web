@@ -20,7 +20,13 @@ export function Escena({ categoriaId, primero }: Props) {
         )}
       </div>
     )
-  const estilo = { '--bajada': `${escena.bajada ?? 18}%` } as React.CSSProperties
+  const { arriba, abajo, izquierda, derecha } = escena.foco
+  const estilo = {
+    '--foco-alto': (abajo - arriba) / 100,
+    // La imagen va centrada: cuenta el lado que más se aleja del centro.
+    '--foco-ancho': Math.max(50 - izquierda, derecha - 50) / 50,
+    '--foco-centro': (abajo + arriba) / 200,
+  } as React.CSSProperties
   return (
     <div className={css.escena} style={estilo} data-escena>
       <div className={css.mesa}>

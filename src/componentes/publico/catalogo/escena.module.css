@@ -7,12 +7,18 @@
   container-type: size;
 }
 .mesa {
+  /* El mayor tamaño en que el foco entra completo, con aire. Con % y no `cqh`, que aquí puede dar 0. */
+  --alto: min(88% / var(--foco-alto), 96cqw / var(--foco-ancho) * 1100 / 1200);
+  /* Solo si la imagen no llega a los costados, sus bordes se funden con el fondo. */
+  --fundido: clamp(0px, 100cqw - 100%, 14%);
   position: absolute;
-  bottom: -6%;
+  /* El foco va al centro, y el frente de la mesa siempre queda por debajo del panel. */
+  bottom: min(50% - var(--alto) * (1 - var(--foco-centro)), var(--alto) * -0.07);
   left: 50%;
-  width: max(100cqw, 104cqh);
+  height: var(--alto);
   aspect-ratio: 1200/1100;
   transform: translateX(-50%);
+  mask-image: linear-gradient(90deg, #0000, #000 var(--fundido) calc(100% - var(--fundido)), #0000);
 }
 .mesa img {
   position: absolute;
@@ -27,12 +33,6 @@
   height: 88%;
   object-fit: contain;
   object-position: 50% 100%;
-}
-/* En una sola fila se ve menos alto: la imagen baja para que la pieza quede a la vista. */
-@media (min-width: 1181px) {
-  :not([data-unica]) > * > .escena .mesa {
-    bottom: calc(-1 * var(--bajada));
-  }
 }
 @media (max-width: 1180px) {
   .escena {

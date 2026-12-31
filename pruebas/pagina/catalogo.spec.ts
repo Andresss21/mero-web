@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { escenas } from '../../src/componentes/publico/catalogo/escenas'
 import { comparar, sinRegistrar, type Caja } from './comparar'
 
 type Estantes = Record<string, Record<string, Caja>>
@@ -71,14 +72,60 @@ for (const [ancho, alto] of [
       ['todo', esperado.todo],
       ['sola', esperado.sola],
     ] as const)
-      for (const [id, { mesa, ...partes }] of Object.entries(medidas))
+      for (const [id, partes] of Object.entries(medidas))
         test(`${id}, ${vista === 'todo' ? 'entre todas' : 'sola'}`, async ({ page }) => {
           await abrir(page, vista === 'todo' ? MUESTRA : `${MUESTRA}#${id}`)
           if (vista === 'sola') await expect(estantes(page)).toHaveCount(1)
           const lugares = partesDe(page, id)
           await comparar(partes, lugares, lugares.estante)
-          if (mesa) await comparar({ mesa }, { mesa: lugares.escena.locator('> div') }, lugares.estante)
         })
+  })
+
+// A propósito distinto del diseño, que cortaba las piezas en los paneles anchos.
+for (const ancho of [320, 390, 600, 860, 861, 1024, 1180, 1181, 1440, 1920])
+  test(`lo principal de cada escena se ve completo, ${ancho} px`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 900 })
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await abrir(page)
+    await expect(estantes(page)).toHaveCount(8)
+    // La forma del panel depende de cuántos productos hay y de si la categoría está sola.
+    for (const [cantidad, unica] of [
+      ['0', false],
+      ['1', false],
+      ['2', false],
+      ['1', true],
+      ['4', true],
+    ] as const) {
+      const medidas = await estantes(page).evaluateAll(
+        (lista, [cantidad, unica]) => {
+          for (const e of lista) {
+            e.dataset.cantidad = cantidad
+            e.toggleAttribute('data-unica', unica)
+          }
+          return lista.map((e) => {
+            const panel = e.querySelector('[data-escena]')!
+            const { x, y, width, height } = panel.getBoundingClientRect()
+            const m = panel.firstElementChild!.getBoundingClientRect()
+            const imagen = { x: m.x - x, y: m.y - y, ancho: m.width, alto: m.height }
+            return { ancho: width, alto: height, imagen }
+          })
+        },
+        [cantidad, unica] as const,
+      )
+      expect(medidas).toHaveLength(Object.keys(escenas).length)
+      Object.entries(escenas).forEach(([id, { foco }], i) => {
+        const { ancho: w, alto: h, imagen } = medidas[i]!
+        const caso = `${id}, ${cantidad} productos${unica ? ', sola' : ''}, panel de ${w} × ${h}`
+        const x = (n: number) => imagen.x + (imagen.ancho * n) / 100
+        const y = (n: number) => imagen.y + (imagen.alto * n) / 100
+        expect(x(foco.izquierda), `${caso}: izquierda`).toBeGreaterThanOrEqual(0)
+        expect(x(foco.derecha), `${caso}: derecha`).toBeLessThanOrEqual(w)
+        expect(y(foco.arriba), `${caso}: arriba`).toBeGreaterThanOrEqual(h * 0.02)
+        expect(y(foco.abajo), `${caso}: abajo`).toBeLessThanOrEqual(h * 0.98)
+        expect(y(93), `${caso}: queda un hueco debajo`).toBeGreaterThanOrEqual(h - 0.5)
+        expect(imagen.ancho / imagen.alto, `${caso}: deformada`).toBeCloseTo(1200 / 1100, 1)
+      })
+    }
   })
 
 test('buscar ignora tildes y mayúsculas, y avisa cuántos hay', async ({ page }) => {
