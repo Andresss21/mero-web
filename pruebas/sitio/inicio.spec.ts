@@ -62,7 +62,7 @@ test('en un celular modesto aparece pronto, no salta y sin video pesa poco', asy
   expect.soft(sinVideo).toBeLessThan(700)
   // Con buena conexión, los dos videos llegan enteros.
   const videos = ['arma', 'prende'].map((v) => statSync(`public/publico/inicio/${v}.mp4`).size / KB)
-  expect.soft(videos[0]! + videos[1]!).toBeLessThan(2.5 * KB)
+  expect.soft(videos[0]! + videos[1]!).toBeLessThan(1.5 * KB)
 })
 
 test('la física de la caja se descarga al acercarse, no al entrar', async ({ page }) => {
