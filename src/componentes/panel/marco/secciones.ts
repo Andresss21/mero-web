@@ -12,6 +12,8 @@ export const SECCIONES: {
   alFinal?: true
 }[] = [
   { ruta: '/panel', nombre: 'Inicio', icono: 'inicio', permiso: 'panel:leer', enBarra: true },
+  { ruta: '/panel/rotar', nombre: 'Rotar el catálogo', icono: 'rotar', permiso: 'catalogo:escribir' },
+  { ruta: '/panel/descuentos', nombre: 'Descuentos', icono: 'descuento', permiso: 'precios:escribir' },
   { ruta: '/panel/ajustes', nombre: 'Ajustes', icono: 'ajustes', permiso: 'ajustes:escribir', alFinal: true },
 ]
 

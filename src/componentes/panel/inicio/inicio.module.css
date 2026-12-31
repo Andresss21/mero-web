@@ -1,0 +1,90 @@
+.inicio {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 26px 32px 40px;
+}
+.inicio h1 {
+  grid-area: 1 / 1;
+  align-self: center;
+  max-width: calc(100% - 230px);
+  font-size: clamp(32px, 3.6vw, 50px);
+  line-height: 1.05;
+}
+.gato {
+  grid-area: 1 / 1;
+  align-self: end;
+  justify-self: end;
+  width: 170px;
+  height: 176px;
+  margin-bottom: -24px;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.tareas {
+  position: relative;
+  display: grid;
+  grid-area: 2 / 1;
+  grid-auto-rows: minmax(170px, auto);
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  gap: 14px;
+}
+.inicio .tarea {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(28 24 41 / 7%),
+    0 6px 20px rgb(28 24 41 / 4%);
+  color: var(--tinta);
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.inicio .tarea:hover {
+  box-shadow:
+    0 0 0 2px var(--azul),
+    0 12px 28px rgb(28 24 41 / 10%);
+  transform: translateY(-4px);
+}
+.nombre {
+  font-size: clamp(21px, 1.8vw, 26px);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 900px) {
+  .tareas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .inicio {
+    gap: 18px;
+    padding: 18px 16px 24px;
+  }
+  .inicio h1 {
+    max-width: calc(100% - 92px);
+  }
+  .gato {
+    width: 88px;
+    height: 104px;
+    margin-bottom: -18px;
+  }
+  .tareas {
+    grid-auto-rows: minmax(136px, auto);
+    gap: 10px;
+  }
+  .inicio .tarea {
+    padding: 16px;
+  }
+}

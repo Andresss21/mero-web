@@ -18,7 +18,16 @@ const SIN_CONEXION: Falla = {
  */
 export function useGuardar<E, T>(
   accion: (entrada: E) => Promise<Resultado<T>>,
-  { refrescar = false, sePuedeDeshacer = true } = {},
+  {
+    refrescar = false,
+    sePuedeDeshacer = true,
+    agregarAlAviso,
+  }: {
+    refrescar?: boolean
+    sePuedeDeshacer?: boolean
+    /** Algo más que decir después del resumen del servidor. */
+    agregarAlAviso?: (datos: T) => string
+  } = {},
 ) {
   const [falla, setFalla] = useState<Falla>()
   const [ocupado, empezar] = useTransition()
@@ -36,7 +45,8 @@ export function useGuardar<E, T>(
       enCurso.current = false
       startTransition(() => {
         if (r.ok) {
-          avisar(r.cambio?.resumen ?? 'No había nada que cambiar', sePuedeDeshacer ? r.cambio?.id : undefined)
+          const resumen = r.cambio?.resumen ?? 'No había nada que cambiar'
+          avisar(resumen + (agregarAlAviso?.(r.datos) ?? ''), sePuedeDeshacer ? r.cambio?.id : undefined)
           if (refrescar) router.refresh()
           return alGuardar?.(r.datos)
         }

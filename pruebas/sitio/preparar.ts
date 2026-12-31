@@ -36,8 +36,10 @@ export default async function preparar() {
     await sql.connect()
     // Valores que no aparecen en ninguna otra parte: si salen, hay una fuga.
     await sql.query(`
+      insert into productos (id, nombre, descripcion, categoria_id, color, ancho_caja, en_catalogo, posicion)
+        values (gen_random_uuid(), 'Escondido Incompleto', '', 'gabinetes', 'blanco', 30, false, 99);
       update reglas_precio set nombre = 'Escondida ' || nombre;
-      update productos set nombre = 'Escondido ' || nombre where not en_catalogo;
+      update productos set nombre = 'Escondido ' || nombre where not en_catalogo and foto_id is not null;
       update producto_costos set costo_centavos = 7313731, envio_centavos = 7313732 where regla_id is null;
       insert into existencias (producto_id, unidades) select id, 7313734 from productos;
     `)

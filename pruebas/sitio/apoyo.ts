@@ -18,3 +18,7 @@ export async function esAccesible(page: Page) {
     .analyze()
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(' ')}`)).toEqual([])
 }
+
+/** El último cambio, abajo. */
+export const aviso = (page: Page) => page.getByRole('main').locator('..').getByRole('status').last()
+export const boton = (page: Page, nombre: string) => page.getByRole('button', { name: nombre, exact: true })

@@ -2,7 +2,9 @@ import { readdirSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 import { crearCodigo, PATRON_DE_CODIGO } from '@/compartido/funciones/codigo'
 import { dinero, leerDinero, partesDeDinero } from '@/compartido/funciones/dinero'
+import { faltaParaPublicar } from '@/compartido/funciones/falta-para-publicar'
 import { fechaLocal, instanteDesdeElSalvador, textoDeFecha } from '@/compartido/funciones/fechas'
+import { montoDeDescuento } from '@/compartido/funciones/monto-de-descuento'
 import { precioVigente, proximoVencimiento } from '@/compartido/funciones/precio-vigente'
 import { claveDeMarca, coincide } from '@/compartido/funciones/texto'
 
@@ -91,7 +93,30 @@ test('los códigos cumplen el mismo patrón que la base', () => {
   expect(new Set(codigos).size).toBeGreaterThan(1990)
 })
 
+test('monto de un descuento, o nada si no aplica', () => {
+  expect(montoDeDescuento(12495, { tipo: 'monto', valor: 1500 })).toBe(1500)
+  expect(montoDeDescuento(12495, { tipo: 'porcentaje', valor: 1250 })).toBe(1562)
+  expect(montoDeDescuento(4495, { tipo: 'monto', valor: 4495 })).toBeNull()
+  expect(montoDeDescuento(3, { tipo: 'porcentaje', valor: 100 })).toBeNull()
+  expect(montoDeDescuento(null, { tipo: 'monto', valor: 100 })).toBeNull()
+})
+
+test('lo que falta para publicar', () => {
+  expect(faltaParaPublicar({ tieneFoto: false, precioCentavos: null })).toEqual(['foto', 'precio'])
+  expect(faltaParaPublicar({ tieneFoto: true, precioCentavos: 100 })).toEqual([])
+})
+
 test('cada archivo de funciones compartidas tiene prueba', () => {
-  const probados = ['codigo', 'dinero', 'fechas', 'precio-vigente', 'texto', 'use-ahora', 'whatsapp']
+  const probados = [
+    'codigo',
+    'dinero',
+    'falta-para-publicar',
+    'fechas',
+    'monto-de-descuento',
+    'precio-vigente',
+    'texto',
+    'use-ahora',
+    'whatsapp',
+  ]
   expect(readdirSync('src/compartido/funciones').map((f) => f.replace(/\.tsx?$/, ''))).toEqual(probados)
 })

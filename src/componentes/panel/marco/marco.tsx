@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { createContext, use, useEffect, useState, type ReactNode } from 'react'
+import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Logo } from '@/compartido/componentes/logo'
 import type { Permiso } from '@/compartido/tipos/permisos'
 import { Dialogo } from '../basicos/dialogo'
@@ -37,6 +37,16 @@ export const Marco = ({ children }: { children: ReactNode }) => (
 function Armazon({ children }: { children: ReactNode }) {
   const [permisos, setPermisos] = useState<Permiso[]>()
   const [abierta, setAbierta] = useState(false)
+  const columna = useRef<HTMLDivElement>(null)
+  const pie = useRef<HTMLDivElement>(null)
+  // Una barra de acción fija se apoya encima del pie, que crece cuando hay un aviso.
+  useEffect(() => {
+    const medir = new ResizeObserver(() =>
+      columna.current?.style.setProperty('--pie', `${pie.current?.offsetHeight ?? 0}px`),
+    )
+    medir.observe(pie.current!)
+    return () => medir.disconnect()
+  }, [])
   const secciones = SECCIONES.filter((s) => !permisos || permisos.includes(s.permiso))
   const [alFinal, principales] = [secciones.filter((s) => s.alFinal), secciones.filter((s) => !s.alFinal)]
   const cerrar = () => setAbierta(false)
@@ -57,12 +67,12 @@ function Armazon({ children }: { children: ReactNode }) {
         </nav>
       </aside>
 
-      <div className={css.columna}>
+      <div className={css.columna} ref={columna}>
         <main id="contenido" tabIndex={-1} className={css.contenido}>
           <Permitir value={setPermisos}>{children}</Permitir>
         </main>
 
-        <div className={css.pie}>
+        <div className={css.pie} ref={pie}>
           <AvisoDelUltimoCambio />
           <nav className={css.barra} aria-label="Principal">
             <Enlaces secciones={secciones.filter((s) => s.enBarra)} />

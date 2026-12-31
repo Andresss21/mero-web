@@ -1,5 +1,6 @@
 import 'server-only'
 import { z } from 'zod'
+import { montoDeDescuento } from '@/compartido/funciones/monto-de-descuento'
 import { ErrorDeNegocio } from '@/infraestructura/errores'
 import { productosCompletos } from '@/lecturas/productos'
 import type { Actor } from '@/modulos/acceso'
@@ -30,9 +31,8 @@ export const aplicarDescuento = (actor: Actor, d: z.output<typeof entradaDescuen
     comprobarVersiones('producto', antes, d.productos)
     const omitidos: string[] = []
     const despues = antes.map((p) => {
-      const total = p.precioCentavos ?? 0
-      const centavos = d.tipo === 'monto' ? d.valor : Math.round((total * d.valor) / 10_000)
-      if (centavos > 0 && centavos < total) return { ...p, descuento: { centavos, fin: d.termina ?? null } }
+      const centavos = montoDeDescuento(p.precioCentavos, d)
+      if (centavos !== null) return { ...p, descuento: { centavos, fin: d.termina ?? null } }
       omitidos.push(p.id)
       return p
     })

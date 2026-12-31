@@ -1,0 +1,41 @@
+.opciones {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.titulo {
+  margin-bottom: 5px;
+  padding: 0;
+  font-weight: 600;
+}
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ficha {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 11px;
+  background: var(--gris);
+  font-weight: 600;
+  cursor: pointer;
+}
+.ficha input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.ficha:has(:checked) {
+  background: var(--tinta);
+  color: #fff;
+}
+.ficha:has(:focus-visible) {
+  outline: 3px solid var(--hondo);
+  outline-offset: 2px;
+}

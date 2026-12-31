@@ -22,7 +22,9 @@
   min-width: 0;
 }
 .contenido {
+  display: grid;
   flex: 1;
+  grid-template-columns: minmax(0, 1fr);
 }
 /* El aviso y la barra tienen su propio renglón: al llegar abajo, el contenido termina encima. */
 .pie {

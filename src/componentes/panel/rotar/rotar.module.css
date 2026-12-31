@@ -1,0 +1,57 @@
+.intro {
+  display: grid;
+  gap: 18px;
+  font-weight: 550;
+}
+.lados {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 36px;
+  margin-top: 22px;
+}
+.lados section,
+.vista section {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+@media (max-width: 900px) {
+  .lados {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.vista {
+  display: grid;
+  gap: 28px;
+}
+.vista h3 {
+  font-size: 19px;
+}
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
+  gap: 16px;
+}
+.tarjetas li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 18px;
+  background: var(--claro);
+}
+.entra {
+  justify-self: start;
+  padding: 1px 8px;
+  border-radius: 7px;
+  background: var(--tinta);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 650;
+}
+@media (max-width: 760px) {
+  .tarjetas {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+}

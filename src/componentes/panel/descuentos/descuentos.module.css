@@ -1,0 +1,14 @@
+.forma {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 18px;
+  margin-bottom: 26px;
+}
+.valor {
+  width: 170px;
+}
+.bloque {
+  display: grid;
+  gap: 14px;
+}

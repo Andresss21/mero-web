@@ -1,6 +1,8 @@
-import { PruebaDeCambio } from '@/componentes/panel/prueba-de-cambio'
+import type { Metadata } from 'next'
+import { Inicio } from '@/componentes/panel/inicio/inicio'
 
-// Provisional: prueba el camino completo, del panel a la página, hasta que exista Descuentos.
+export const metadata: Metadata = { title: 'Inicio' }
+
 export default function Pagina() {
-  return <PruebaDeCambio />
+  return <Inicio />
 }
