@@ -1,0 +1,70 @@
+/* Base de la página. `:where` deja que el estilo de cada componente siempre gane. */
+html:has(.publico) {
+  color-scheme: light;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+body:has(.publico) {
+  background: var(--azul);
+}
+.publico {
+  --margen: max(4.4vw, 18px);
+  position: relative;
+  overflow-x: clip;
+  color: var(--tinta);
+  font:
+    450 18px/1.45 var(--fuente-anybody),
+    system-ui,
+    sans-serif;
+}
+:where(.publico) * {
+  min-width: 0;
+}
+:where(.publico) :is(h1, h2, h3, p, ul) {
+  margin: 0;
+  padding: 0;
+}
+:where(.publico) ul {
+  list-style: none;
+}
+:where(.publico) :is(h1, h2, h3) {
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+}
+:where(.publico) h2 {
+  font-size: clamp(44px, 7vw, 124px);
+  text-wrap: balance;
+}
+:where(.publico) h3 {
+  font-size: clamp(26px, 2.9vw, 48px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+:where(.publico) a {
+  color: inherit;
+}
+:where(.publico) :is(img, canvas, svg) {
+  display: block;
+}
+:where(.publico) button {
+  font: inherit;
+  color: inherit;
+}
+:where(.publico) :focus-visible {
+  outline: 3px solid var(--tinta);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+/* Secciones que reciben el foco al llegar por un enlace. */
+:where(.publico) [tabindex='-1']:focus-visible {
+  outline: none;
+}
+@media (max-width: 860px) {
+  .publico {
+    font-size: 17px;
+  }
+}

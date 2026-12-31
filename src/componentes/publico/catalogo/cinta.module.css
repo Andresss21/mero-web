@@ -1,0 +1,97 @@
+.cinta {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 12px 260px 10px var(--margen);
+  background: #fff;
+}
+.rieles {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.rieles button {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: baseline;
+  justify-content: center;
+  gap: 5px 6px;
+  min-width: 104px;
+  max-width: 150px;
+  padding: 6px 8px 7px;
+  border: 0;
+  border-radius: 16px;
+  background: none;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rieles [aria-pressed='true'] {
+  background: var(--azul);
+}
+/* El borde de la cinta recorta lo que sobresale. */
+.rieles button:focus-visible {
+  outline-offset: -3px;
+  border-radius: 16px;
+}
+.rieles img {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 74px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+.rieles button:first-child img {
+  object-fit: contain;
+}
+.rieles small {
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rieles {
+    scroll-behavior: smooth;
+  }
+  .rieles button {
+    transition: background 0.25s;
+  }
+  .rieles img {
+    transition: transform 0.4s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rieles button:hover img {
+    transform: translateY(-3px) scale(1.06);
+  }
+}
+@media (max-width: 860px) {
+  /* Deja libre la franja de los botones flotantes. */
+  .cinta {
+    top: 64px;
+    padding: 10px 0 8px;
+  }
+  .cinta::before {
+    content: '';
+    position: absolute;
+    inset: -64px 0 100%;
+    background: #fff;
+  }
+  .rieles {
+    padding: 0 var(--margen);
+  }
+  .rieles button {
+    min-width: 88px;
+    padding: 5px 6px;
+    font-size: 14px;
+  }
+  .rieles img {
+    width: 62px;
+    height: 46px;
+  }
+}

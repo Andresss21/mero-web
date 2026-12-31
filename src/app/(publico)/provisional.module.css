@@ -1,0 +1,13 @@
+.seccion {
+  display: grid;
+  align-content: start;
+  gap: 32px;
+  min-height: 80svh;
+  padding: 120px var(--margen) 40px;
+}
+.seccion:nth-child(even) {
+  background: var(--claro);
+}
+.seccion h1 {
+  font-size: clamp(44px, 7vw, 124px);
+}

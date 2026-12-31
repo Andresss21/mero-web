@@ -1,0 +1,48 @@
+.cantidad {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: var(--cantidad-ancho, 170px);
+  min-height: var(--cantidad-alto, 56px);
+  padding: 0 4px;
+  border-radius: 16px;
+  background: var(--azul);
+}
+.cantidad output {
+  font-size: 22px;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+}
+.cantidad button {
+  position: relative;
+  width: var(--cantidad-boton, 48px);
+  height: var(--cantidad-boton, 48px);
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  cursor: pointer;
+}
+.cantidad button::before,
+.cantidad [data-mas]::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--tinta);
+  translate: -50% -50%;
+}
+.cantidad [data-mas]::after {
+  rotate: 90deg;
+}
+.cantidad [aria-disabled='true'] {
+  opacity: 0.35;
+  cursor: default;
+}
+@media (hover: hover) {
+  .cantidad button:not([aria-disabled='true']):hover {
+    background: #ffffff80;
+  }
+}

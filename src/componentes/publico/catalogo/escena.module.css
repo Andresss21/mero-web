@@ -1,0 +1,69 @@
+.escena {
+  position: relative;
+  min-height: 440px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: linear-gradient(#3f8fae, #1f6480);
+  container-type: size;
+}
+.mesa {
+  /* El mayor tamaño en que el foco entra completo, con aire. Con % y no `cqh`, que aquí puede dar 0. */
+  --alto: min(88% / var(--foco-alto), 96cqw / var(--foco-ancho) * 1100 / 1200);
+  /* Solo si la imagen no llega a los costados, sus bordes se funden con el fondo. */
+  --fundido: clamp(0px, 100cqw - 100%, 14%);
+  position: absolute;
+  /* El foco va al centro, y el frente de la mesa siempre queda por debajo del panel. */
+  bottom: min(50% - var(--alto) * (1 - var(--foco-centro)), var(--alto) * -0.07);
+  left: 50%;
+  height: var(--alto);
+  aspect-ratio: 1200/1100;
+  transform: translateX(-50%);
+  --bordes: linear-gradient(90deg, #0000, #000 var(--fundido) calc(100% - var(--fundido)), #0000);
+}
+.capas {
+  position: absolute;
+  inset: 0;
+}
+/* En las piezas no: se cortarían antes de entrar en la imagen. */
+.mesa .fija {
+  mask-image: var(--bordes);
+}
+/* Quieta se ve solo la imagen final. Las demás aparecen durante la caída. */
+.mesa .suelta {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .escena {
+    cursor: pointer;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mesa .suelta {
+    display: none;
+  }
+}
+.mesa img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.generica img {
+  position: absolute;
+  inset: 12% 12% 0;
+  width: 76%;
+  height: 88%;
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+@media (max-width: 1180px) {
+  .escena {
+    min-height: 0;
+    aspect-ratio: 16/9;
+  }
+}
+@media (max-width: 860px) {
+  .escena {
+    aspect-ratio: 1/0.8;
+  }
+}

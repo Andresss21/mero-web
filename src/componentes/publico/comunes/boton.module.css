@@ -1,0 +1,36 @@
+.boton {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--tinta);
+  color: #fff;
+  font-weight: 700;
+  font-stretch: 100%;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    font-stretch 0.35s cubic-bezier(0.2, 0.9, 0.2, 1),
+    letter-spacing 0.35s;
+}
+.boton:active {
+  transform: scale(0.97);
+}
+.claro {
+  background: #fff;
+  color: var(--tinta);
+}
+@media (hover: hover) {
+  .boton:hover {
+    font-stretch: 122%;
+    letter-spacing: -0.03em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .boton {
+    transition: none;
+  }
+}

@@ -1,0 +1,39 @@
+.dialogo {
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  color: var(--tinta);
+  overscroll-behavior: contain;
+}
+.dialogo::backdrop {
+  background: #1c182980;
+}
+.cerrar {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--tinta);
+  cursor: pointer;
+}
+.cerrar i {
+  position: absolute;
+  top: 24px;
+  left: 14px;
+  right: 14px;
+  height: 4px;
+  border-radius: 2px;
+  background: #fff;
+  rotate: 45deg;
+}
+.cerrar i + i {
+  rotate: -45deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialogo[open] {
+    animation: none;
+  }
+}

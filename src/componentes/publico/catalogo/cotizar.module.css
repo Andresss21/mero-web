@@ -1,0 +1,43 @@
+.cotizar {
+  position: relative;
+  min-height: 300px;
+  padding: 22px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--rosa);
+  text-decoration: none;
+}
+.cotizar h3 {
+  font-size: clamp(28px, 2.7vw, 46px);
+}
+.cotizar p {
+  max-width: 17em;
+  margin-top: 10px;
+  font-weight: 550;
+}
+.cotizar img {
+  position: absolute;
+  right: 6%;
+  bottom: -5%;
+  width: auto;
+  height: 62%;
+  transform-origin: 50% 100%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cotizar img {
+    transition: transform 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .cotizar:hover img {
+    transform: rotate(-5deg) scale(1.05);
+  }
+}
+@media (max-width: 860px) {
+  .cotizar {
+    min-height: 220px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+  .cotizar img {
+    height: 52%;
+  }
+}

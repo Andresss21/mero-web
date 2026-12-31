@@ -10,8 +10,7 @@ async function abrir(page: Page, ruta: string) {
   const bloqueos: string[] = []
   const recibido: Promise<string>[] = []
   page.on('console', (m) => {
-    // El ícono del sitio lo pone la página.
-    if (m.type() === 'error' && !m.location().url.endsWith('/favicon.ico')) bloqueos.push(m.text())
+    if (m.type() === 'error') bloqueos.push(m.text())
   })
   page.on('pageerror', (e) => bloqueos.push(e.message))
   page.on('response', (r) => {
@@ -75,8 +74,8 @@ test('un cambio en el panel se ve en la siguiente carga de la página, y deshace
 
   const publica = await context.newPage()
   const precio = async () => {
-    await publica.goto('/')
-    return publica.getByRole('listitem').filter({ hasText: 'Acer ED320QR' }).textContent()
+    await publica.goto('/catalogo')
+    return publica.getByRole('article').filter({ hasText: 'Acer ED320QR' }).textContent()
   }
   expect(await precio()).toContain('$279.95')
 

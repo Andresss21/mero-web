@@ -1,0 +1,17 @@
+.creditos {
+  margin-top: 60px;
+  font-size: 15px;
+}
+.creditos summary {
+  width: fit-content;
+  padding: 12px 0;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.creditos li {
+  max-width: 70em;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
