@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import { createContext, Suspense, use, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Logo } from '@/compartido/componentes/logo'
 import type { Permiso } from '@/compartido/tipos/permisos'
+import { Enlace } from '../basicos/boton'
 import { Dialogo } from '../basicos/dialogo'
 import { Icono } from '../basicos/icono'
 import css from './marco.module.css'
@@ -50,6 +51,7 @@ function Armazon({ children }: { children: ReactNode }) {
   const secciones = SECCIONES.filter((s) => !permisos || permisos.includes(s.permiso))
   const [alFinal, principales] = [secciones.filter((s) => s.alFinal), secciones.filter((s) => !s.alFinal)]
   const cerrar = () => setAbierta(false)
+  const puedeAgregar = !permisos || permisos.includes('catalogo:escribir')
 
   return (
     <div className={css.marco}>
@@ -58,6 +60,7 @@ function Armazon({ children }: { children: ReactNode }) {
       </a>
       <aside className={css.menu}>
         <Inicio />
+        {puedeAgregar && <Agregar />}
         <nav aria-label="Principal">
           <Enlaces secciones={principales} />
         </nav>
@@ -91,6 +94,11 @@ function Armazon({ children }: { children: ReactNode }) {
 
       {abierta && (
         <Dialogo titulo="Menú" cabecera={<Logo />} alCerrar={cerrar}>
+          {puedeAgregar && (
+            <div className={css.agregar}>
+              <Agregar alIr={cerrar} />
+            </div>
+          )}
           <nav className={css.hoja} aria-label="Todas las secciones">
             <Enlaces secciones={[...principales, ...alFinal]} alIr={cerrar} />
             <Salir />
@@ -107,6 +115,16 @@ function Inicio() {
     <Link className={css.logo} href="/panel" aria-label="Mero, ir a Inicio" onNavigate={alNavegar('/panel')}>
       <Logo />
     </Link>
+  )
+}
+
+const AGREGAR = '/panel/producto/nuevo'
+function Agregar({ alIr }: { alIr?: () => void }) {
+  const { alNavegar } = useSalida()
+  return (
+    <Enlace variante="principal" href={AGREGAR} onClick={alIr} onNavigate={alNavegar(AGREGAR)}>
+      Agregar producto
+    </Enlace>
   )
 }
 

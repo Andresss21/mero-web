@@ -10,13 +10,12 @@ const diseno: Record<string, Record<string, number[]>> = JSON.parse(
 const COMPUTADORA = { width: 1440, height: 900 }
 const CELULAR = { width: 390, height: 844 }
 
-/** `subido`: lo que falta encima de una pieza porque su pantalla todavía no existe. */
-async function comparar(page: Page, piezas: Record<string, Locator>, subido = 0) {
+async function comparar(page: Page, piezas: Record<string, Locator>) {
   const ancho = page.viewportSize()!.width
   for (const [nombre, pieza] of Object.entries(piezas)) {
     const c = (await pieza.boundingBox())!
     const [x, y, w, h] = diseno[ancho]![nombre]!
-    const lejos = [c.x - x!, c.y - (y! - subido), c.width - w!, c.height - h!].map(Math.abs)
+    const lejos = [c.x - x!, c.y - y!, c.width - w!, c.height - h!].map(Math.abs)
     expect(Math.max(...lejos), `${nombre} en ${ancho}: ${JSON.stringify(c)}`).toBeLessThanOrEqual(2)
   }
 }
@@ -94,11 +93,10 @@ test('entrar, activar el segundo factor y moverse por el panel, solo con teclado
   await expect(inicio).toHaveAttribute('aria-current', 'page')
   await comparar(page, {
     menu,
+    sección: inicio,
     'logo del menú': menu.getByRole('img'),
     'cerrar sesión': menu.getByRole('button', { name: 'Cerrar sesión' }),
   })
-  // Falta «Agregar producto», que llega con la ficha: 44 px y su separación de 18.
-  await comparar(page, { sección: inicio }, 62)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   await esAccesible(page)
 
@@ -113,8 +111,10 @@ test('entrar, activar el segundo factor y moverse por el panel, solo con teclado
   await teclado.press('Enter')
   const hoja = page.getByRole('dialog', { name: 'Menú' })
   await expect(page.locator('main h1')).toBeAttached()
-  await comparar(page, { 'logo de la hoja': hoja.getByRole('img', { name: 'Mero' }) })
-  await comparar(page, { 'sección de la hoja': hoja.getByRole('link', { name: 'Inicio' }) }, 60)
+  await comparar(page, {
+    'logo de la hoja': hoja.getByRole('img', { name: 'Mero' }),
+    'sección de la hoja': hoja.getByRole('link', { name: 'Inicio' }),
+  })
   await esAccesible(page)
   await teclado.press('Escape')
   await expect(hoja).toBeHidden()

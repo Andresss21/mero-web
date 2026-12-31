@@ -77,6 +77,7 @@ test('incompleto: se guarda fuera, y un error del servidor abre su paso', async 
   await expect(page.getByText('Falta: nombre, categoría, foto, precio.')).toBeVisible()
   await expect(boton(page, 'Guardar fuera del catálogo')).toBeDisabled()
   await page.getByLabel('Nombre').fill('Producto a medias')
+  await boton(page, 'Siguiente').click()
   await page.getByLabel('Categoría').selectOption('Monitores')
   await boton(page, 'Siguiente').click()
 
@@ -135,7 +136,7 @@ test('con el inventario apagado, ninguna pantalla lo menciona salvo Ajustes', as
   const page = await abrirFicha(browser, 'Acer ED320QR')
   const mencion = /unidades|inventario/i
   const cuerpo = page.locator('body')
-  for (const nombre of ['Datos', 'Precio', 'Lugar']) {
+  for (const nombre of ['Foto', 'Datos', 'Precio', 'Lugar']) {
     await paso(page, nombre)
     await expect(cuerpo).not.toHaveText(mencion)
   }
@@ -148,6 +149,7 @@ test('con el inventario apagado, ninguna pantalla lo menciona salvo Ajustes', as
   await page.getByRole('switch').click()
   await expect(aviso(page)).toContainText(/inventario/i)
   await page.goto('/panel/producto/nuevo')
+  await paso(page, 'Datos')
   await page.getByLabel('Unidades disponibles').fill('2.5')
   await expect(page.getByText('Se escribe un número entero, como 4.')).toBeVisible()
   await page.goto('/panel/ajustes')
@@ -158,7 +160,7 @@ test('con el inventario apagado, ninguna pantalla lo menciona salvo Ajustes', as
 test('en celular la ficha cabe y Atrás pregunta antes de perder lo escrito', async ({ browser }) => {
   const page = await abrirFicha(browser, 'Acer ED320QR')
   await page.setViewportSize({ width: 390, height: 3000 })
-  for (const nombre of ['Datos', 'Precio', 'Lugar']) {
+  for (const nombre of ['Foto', 'Datos', 'Precio', 'Lugar']) {
     await paso(page, nombre)
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
     await esAccesible(page)

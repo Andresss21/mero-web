@@ -19,6 +19,12 @@ export function Inicio() {
       <img className={css.gato} src="/panel/gato-inicio.webp" width={400} height={295} alt="" />
       <div className={css.tareas}>
         {puede('catalogo:escribir') && (
+          <Link className={`${css.tarea} ${css.oscura}`} href="/panel/producto/nuevo">
+            <span className={css.nombre}>Agregar un producto</span>
+            <span>Foto, datos, precio y lugar</span>
+          </Link>
+        )}
+        {puede('catalogo:escribir') && (
           <Link className={css.tarea} href="/panel/rotar">
             <span className={css.nombre}>Rotar el catálogo</span>
             <span>
@@ -29,7 +35,7 @@ export function Inicio() {
         {puede('catalogo:escribir') && (
           <Link className={css.tarea} href="/panel/pagina">
             <span className={css.nombre}>Editar la página</span>
-            <span>Datos, precio y lugar de cada producto</span>
+            <span>Foto, datos, precio y lugar de cada producto</span>
           </Link>
         )}
         {puede('precios:escribir') && (

@@ -6,6 +6,7 @@ import type { Color } from '@/compartido/tipos/valores'
 import type { guardarProducto } from '@/entradas/panel/productos'
 import { igual } from '../estado/combinar'
 import { leerImporte } from '../estado/leer-importe'
+import type { Foto } from '../foto/campo-foto'
 import { buscarMarca } from '../negocio/marca'
 
 /** Lo que se escribe en la ficha. Los importes son texto: `leerImporte` los convierte. */
@@ -15,7 +16,8 @@ export type BorradorDeProducto = {
   marca: string
   descripcion: string
   categoriaId: string
-  foto: ProductoDelPanel['foto']
+  /** Una sin `id` todavía no se sube. */
+  foto: Foto | null
   color: Color
   anchoCaja: number
   enCatalogo: boolean
@@ -126,7 +128,7 @@ export function hayNumerosMalEscritos(b: BorradorDeProducto, { reglas, inventari
 
 const DE_PRECIO = ['costo', 'envio', 'reglaId', 'valorPropio', 'directo'] as const
 
-/** Lo que recibe el servidor. Precio, descuento, puesto y unidades solo viajan si cambiaron. */
+/** Lo que recibe el servidor. Una foto sin subir va en `null`: quien guarda la sube antes. Precio, descuento, puesto y unidades solo viajan si cambiaron. */
 export function armarEnvio(
   id: string,
   b: BorradorDeProducto,
