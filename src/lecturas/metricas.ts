@@ -45,7 +45,11 @@ export const obtenerMetricas = (): Promise<Metricas> =>
       const unidades = sum(consultaProductos.cantidad).mapWith(Number)
       const masPedidos = await tx
         // Un producto borrado conserva su nombre en la consulta.
-        .select({ nombre: sql<string>`max(${consultaProductos.nombre})`, unidades })
+        .select({
+          id: sql<string | null>`max(${consultaProductos.productoId}::text)`,
+          nombre: sql<string>`max(${consultaProductos.nombre})`,
+          unidades,
+        })
         .from(consultaProductos)
         .innerJoin(consultas, eq(consultas.id, consultaProductos.consultaId))
         .where(enPeriodo)

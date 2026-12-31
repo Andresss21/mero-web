@@ -19,9 +19,10 @@ import css from './rotar.module.css'
 import { estaMarcado, rotacion, SIN_MARCAR } from './rotacion'
 import { VistaDeRotacion } from './vista-de-rotacion'
 
-export function Rotar() {
+/** `salen` llegan marcados: los que Métricas propone sacar. */
+export function Rotar({ salen: propuestos }: { salen: string[] }) {
   const { datos } = usePanel()
-  const { valor: marcados, cambiar, reiniciar } = useBorrador(SIN_MARCAR)
+  const { valor: marcados, cambiar, reiniciar } = useBorrador({ ...SIN_MARCAR, salen: propuestos })
   const { guardar, ocupado, falla } = useGuardar(rotarProductos)
   const { pasan, campos } = useFiltro(datos.productos)
   const [viendo, setViendo] = useState(false)

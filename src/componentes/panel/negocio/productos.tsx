@@ -15,7 +15,12 @@ type Detalles = {
   ruta?: string
 }
 
-export function FilaDeProducto({ producto: p, ...d }: { producto: ProductoDelPanel } & Detalles) {
+export function FilaDeProducto({
+  producto: p,
+  ...d
+}: {
+  producto: Pick<ProductoDelPanel, 'nombre' | 'foto'>
+} & Detalles) {
   const contenido = (
     <>
       {p.foto ? (

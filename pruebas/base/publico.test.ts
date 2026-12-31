@@ -368,8 +368,8 @@ describe('métricas', () => {
         { termino: 'ups', veces: 1 },
       ],
       masPedidos: [
-        { nombre: 'Borrado', unidades: 5 },
-        { nombre: 'A', unidades: 2 },
+        { id: null, nombre: 'Borrado', unidades: 5 },
+        { id: A, nombre: 'A', unidades: 2 },
       ],
       sinConsultas: [{ nombre: 'B' }],
       presupuesto: { usos: [{ uso: 'jugar', pedidos: 1 }], montoMasFrecuente: 80000 },
