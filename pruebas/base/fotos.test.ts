@@ -180,6 +180,8 @@ describe('limpieza', () => {
       enCatalogo: false,
     })
     expect(r).toMatchObject({ ok: true, datos: { foto: { id } } })
+    // Guardar deja pendiente vencer otra vez la caché: aquí solo interesa la limpieza de fotos.
+    falso.despues = []
     await subir(await lienzo(20, 20).png().toBuffer())
     await limpiar()
     expect(await quedan()).toContain(id)
