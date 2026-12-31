@@ -1,0 +1,128 @@
+.destacados {
+  position: relative;
+  z-index: 3;
+  background: var(--claro);
+}
+.ventana {
+  height: 100svh;
+  min-height: 600px;
+  overflow: auto clip;
+}
+.tira {
+  position: relative;
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+.panel {
+  position: relative;
+  flex: none;
+  height: 100%;
+  padding: clamp(84px, 12svh, 120px) var(--margen) clamp(26px, 5svh, 46px);
+  overflow: hidden;
+}
+.panel h2 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(46px, 8.2vw, 150px);
+}
+
+.apertura {
+  width: 64vw;
+  background: #fff;
+}
+.apertura p {
+  position: relative;
+  z-index: 1;
+  max-width: 21em;
+  margin-top: 24px;
+  font-weight: 550;
+}
+.calcomania {
+  position: absolute;
+  right: 2vw;
+  bottom: -6svh;
+  height: 62svh;
+}
+
+.panel.cierre {
+  width: 92vw;
+  background: var(--azul);
+  text-decoration: none;
+}
+.cierre:only-child {
+  width: 100vw;
+}
+.cierre h2 {
+  max-width: 6.2em;
+}
+.cierre span {
+  position: relative;
+  z-index: 1;
+  margin-top: 28px;
+}
+.cierre img {
+  position: absolute;
+  right: -7vw;
+  bottom: -16svh;
+  width: auto;
+  height: 88svh;
+}
+.cierre:focus-visible {
+  outline-offset: -8px;
+}
+
+/* La tira queda fija. El alto de la sección es lo que falta recorrer: 64 + 88 por producto + 92 − 100. */
+@media (width > 860px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .destacados {
+    height: calc(max(100svh, 600px) + (56 + 88 * var(--productos)) * 1vw);
+  }
+  .destacados:has(.cierre:only-child) {
+    height: auto;
+  }
+  .ventana {
+    position: sticky;
+    top: 0;
+    overflow: clip;
+  }
+  .tira {
+    will-change: transform;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cierre img {
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .cierre:hover img {
+    transform: translate(-2vw, -3svh) rotate(-2deg);
+  }
+}
+@media (max-width: 860px) {
+  .ventana {
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .tira > * {
+    scroll-snap-align: center;
+  }
+  .panel,
+  .panel.cierre:not(:only-child) {
+    width: 88vw;
+  }
+  .panel h2 {
+    font-size: 13.4vw;
+  }
+  .apertura h2 {
+    font-size: 11.4vw;
+  }
+  .calcomania {
+    right: -4vw;
+    height: 46svh;
+  }
+  .cierre img {
+    right: -24vw;
+    bottom: -6svh;
+    width: 118vw;
+    height: auto;
+  }
+}

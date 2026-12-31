@@ -53,7 +53,8 @@ test('en un celular modesto aparece pronto, no salta y sin video pesa poco', asy
   expect.soft(principal).toBeLessThan(2500)
   expect.soft(saltos).toBeLessThan(0.1)
   expect.soft(sinVideo).toBeLessThan(700)
-  // Lo que se descarga con buena conexión, cuando los dos videos llegan enteros.
+  // Con buena conexión, los dos videos llegan enteros. Van aparte: lo demás incluye lo que el navegador
+  // adelanta de la sección siguiente.
   const videos = ['arma', 'prende'].map((v) => statSync(`public/publico/inicio/${v}.mp4`).size / KB)
-  expect.soft(sinVideo + videos[0]! + videos[1]!).toBeLessThan(3 * KB)
+  expect.soft(videos[0]! + videos[1]!).toBeLessThan(2.5 * KB)
 })

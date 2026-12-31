@@ -15,7 +15,7 @@
     padding: 0 8px;
     font-size: 15.5px;
   }
-  .agregar span {
+  .accion .agregar span {
     display: none;
   }
 }

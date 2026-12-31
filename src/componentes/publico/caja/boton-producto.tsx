@@ -11,8 +11,14 @@ import { Cantidad } from './cantidad'
 import { useCantidad } from './use-caja'
 import { volarALaCaja } from './volar-a-la-caja'
 
+type Props = {
+  producto: ProductoPublico
+  /** Del mismo tamaño en cualquier pantalla. Sin esto se ajusta a la tarjeta del catálogo. */
+  amplio?: boolean
+}
+
 /** «Agregar a la caja». Con el producto adentro, muestra cuántos hay. */
-export function BotonProducto({ producto: p }: { producto: ProductoPublico }) {
+export function BotonProducto({ producto: p, amplio }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const { ahora } = useCatalogo()
   const cantidad = useCantidad(p.id)
@@ -27,7 +33,7 @@ export function BotonProducto({ producto: p }: { producto: ProductoPublico }) {
   const foto = () => ref.current!.closest('article')?.querySelector<HTMLElement>('[data-pieza=foto]')
 
   return (
-    <div className={css.accion} ref={ref}>
+    <div className={amplio ? undefined : css.accion} ref={ref}>
       {cantidad ? (
         <Cantidad
           nombre={p.nombre}
