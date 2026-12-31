@@ -1,0 +1,89 @@
+.adelanto {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  align-items: center;
+  gap: 30px 3vw;
+  padding: clamp(60px, 6vw, 100px) var(--margen) clamp(70px, 8vw, 130px);
+  overflow: hidden;
+  background: var(--rosa);
+}
+.globos {
+  position: relative;
+  margin-left: -3vw;
+}
+.globos > img {
+  width: 100%;
+  height: auto;
+}
+/* El hueco del cero en la imagen. */
+.dormido {
+  position: absolute;
+  top: 20%;
+  left: 52.4%;
+  width: 31.4%;
+  height: 54.6%;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0 0 46% 46% / 0 0 48% 48%;
+  background: none;
+  cursor: pointer;
+}
+.dormido:focus-visible {
+  outline-offset: 0;
+}
+.dormido span {
+  position: absolute;
+  bottom: 0;
+  left: 1%;
+  display: grid;
+  align-items: end;
+  width: 98%;
+}
+.dormido img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+}
+.dormido[data-despierto='false'] img:last-child,
+.dormido[data-despierto='true'] img:first-child {
+  visibility: hidden;
+}
+.texto p {
+  max-width: 21em;
+  margin-top: 24px;
+  font-size: clamp(19px, 1.6vw, 25px);
+  font-weight: 550;
+}
+.razones {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 34px 5vw;
+  margin-top: clamp(20px, 4vw, 70px);
+}
+.razones p {
+  max-width: 28em;
+  margin-top: 14px;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dormido[data-despierto='true'] img {
+    animation: brinca 0.6s cubic-bezier(0.34, 2.6, 0.64, 1);
+  }
+}
+@keyframes brinca {
+  from {
+    transform: translateY(26%);
+  }
+}
+@media (max-width: 860px) {
+  .adelanto,
+  .razones {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .globos {
+    margin: 0 -3vw;
+  }
+}

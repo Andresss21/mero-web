@@ -10,18 +10,23 @@ import { MensajeListo } from './mensaje-listo'
 import { RenglonDeCaja } from './renglon-de-caja'
 import { useCaja } from './use-caja'
 
-type Props = { abierto: boolean; alCerrar: () => void }
+type Props = {
+  abierto: boolean
+  alCerrar: () => void
+  /** Abre en el mensaje ya preparado, en vez de en las piezas. */
+  enMensaje?: boolean
+}
 
-/** El contenido se monta al abrir: así siempre empieza por las piezas. */
-export const Cajon = ({ abierto, alCerrar }: Props) => (
+/** El contenido se monta al abrir: así siempre empieza por el mismo paso. */
+export const Cajon = ({ abierto, alCerrar, enMensaje = false }: Props) => (
   <Dialogo abierto={abierto} alCerrar={alCerrar} nombre="Tu caja" className={css.cajon}>
-    {abierto && <Contenido alCerrar={alCerrar} />}
+    {abierto && <Contenido alCerrar={alCerrar} empezarPreparado={enMensaje} />}
   </Dialogo>
 )
 
-function Contenido({ alCerrar }: Pick<Props, 'alCerrar'>) {
+function Contenido({ alCerrar, empezarPreparado }: { alCerrar: () => void; empezarPreparado: boolean }) {
   const { renglones, vigentes, totalCentavos, envio } = useCaja()
-  const [preparado, setPreparado] = useState(false)
+  const [preparado, setPreparado] = useState(empezarPreparado)
   // Si todo lo que había se retiró mientras se preparaba, no queda mensaje que enviar.
   const enMensaje = preparado && vigentes.length > 0 && envio !== null
   const titulo = useRef<HTMLHeadingElement>(null)

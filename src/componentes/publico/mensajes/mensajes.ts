@@ -13,16 +13,31 @@ export const deBusqueda = (buscado: string) =>
     ? `Hola, Mero. Ando buscando: ${buscado}. ¿Lo consiguen?`
     : 'Hola, Mero. Ando buscando una pieza que no vi en el catálogo.'
 
-export function deCaja(piezas: Pieza[], totalCentavos: number) {
+/** «2 x MSI Pro MP251». */
+export const conCantidad = ({ cantidad, nombre }: Pick<Pieza, 'nombre' | 'cantidad'>) =>
+  cantidad > 1 ? `${cantidad} x ${nombre}` : nombre
+
+/** Lo que va antes y después de las piezas. */
+export function saludoYCierre(piezas: Pieza[]) {
+  if (!piezas.length)
+    return {
+      saludo: 'Hola, Mero. Ando buscando una pieza que no vi en la página.',
+      cierre: '¿Me ayudan a encontrarla?',
+    }
   const varias = piezas.reduce((suma, p) => suma + p.cantidad, 0) > 1
+  return {
+    saludo: `Hola, Mero. Quiero ${varias ? 'estas piezas' : 'esta pieza'}:`,
+    cierre: `¿Para cuándo me ${varias ? 'las' : 'la'} consiguen?`,
+  }
+}
+
+export function deCaja(piezas: Pieza[], totalCentavos: number) {
+  const { saludo, cierre } = saludoYCierre(piezas)
   return [
-    `Hola, Mero. Quiero ${varias ? 'estas piezas' : 'esta pieza'}:`,
-    ...piezas.map(
-      (p) =>
-        `- ${p.cantidad > 1 ? `${p.cantidad} x ` : ''}${p.nombre} (${dinero(p.precioCentavos * p.cantidad)})`,
-    ),
-    `Total: ${dinero(totalCentavos)}`,
-    `¿Para cuándo me ${varias ? 'las' : 'la'} consiguen?`,
+    saludo,
+    ...piezas.map((p) => `- ${conCantidad(p)} (${dinero(p.precioCentavos * p.cantidad)})`),
+    ...(piezas.length ? [`Total: ${dinero(totalCentavos)}`] : []),
+    cierre,
   ].join('\n')
 }
 

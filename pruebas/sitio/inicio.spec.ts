@@ -40,12 +40,19 @@ test('en un celular modesto aparece pronto, no salta y sin video pesa poco', asy
   const { principal, saltos } = await page.evaluate(
     () => (window as unknown as { medidas: { principal: number; saltos: number } }).medidas,
   )
-  const sinVideo =
-    [...pesos].reduce((n, [id, peso]) => n + (rutas.get(id)!.endsWith('.mp4') ? 0 : peso), 0) / KB
+  // El navegador adelanta imágenes que están más abajo: no son de la primera pantalla.
+  const deAbajo = await page.locator('img').evaluateAll((l: HTMLImageElement[]) => {
+    const arriba = l.filter((i) => i.getBoundingClientRect().top < innerHeight).map((i) => i.currentSrc)
+    return l.map((i) => i.currentSrc).filter((url) => !arriba.includes(url))
+  })
+  const sumar = (cuenta: (url: string) => boolean) =>
+    [...pesos].reduce((n, [id, peso]) => n + (cuenta(rutas.get(id)!) ? peso : 0), 0) / KB
+  const adelantado = sumar((url) => deAbajo.includes(url))
+  const sinVideo = sumar((url) => !url.endsWith('.mp4') && !deAbajo.includes(url))
   const detalle = [...pesos].map(([id, n]) => [new URL(rutas.get(id)!).pathname, Math.round(n / KB)] as const)
   const resumen = [
     `Contenido principal: ${Math.round(principal)} ms. Saltos: ${saltos.toFixed(3)}.`,
-    `Sin video: ${Math.round(sinVideo)} KB.`,
+    `Sin video: ${Math.round(sinVideo)} KB. De más abajo: ${Math.round(adelantado)} KB.`,
     ...detalle.sort((a, b) => b[1] - a[1]).map(([ruta, kb]) => `${kb} KB ${ruta}`),
   ].join('\n')
   await info.attach('medidas', { body: resumen, contentType: 'text/plain' })
@@ -53,8 +60,38 @@ test('en un celular modesto aparece pronto, no salta y sin video pesa poco', asy
   expect.soft(principal).toBeLessThan(2500)
   expect.soft(saltos).toBeLessThan(0.1)
   expect.soft(sinVideo).toBeLessThan(700)
-  // Con buena conexión, los dos videos llegan enteros. Van aparte: lo demás incluye lo que el navegador
-  // adelanta de la sección siguiente.
+  // Con buena conexión, los dos videos llegan enteros.
   const videos = ['arma', 'prende'].map((v) => statSync(`public/publico/inicio/${v}.mp4`).size / KB)
   expect.soft(videos[0]! + videos[1]!).toBeLessThan(2.5 * KB)
+})
+
+test('la física de la caja se descarga al acercarse, no al entrar', async ({ page }) => {
+  const conFisica: string[] = []
+  page.on('response', async (r) => {
+    if (r.url().endsWith('.js') && (await r.text().catch(() => '')).includes('positionImpulse'))
+      conFisica.push(r.url())
+  })
+  await page.goto('/', { waitUntil: 'networkidle' })
+  expect(conFisica).toEqual([])
+  await page.getByRole('region', { name: 'Tu pedido' }).scrollIntoViewIfNeeded()
+  await expect.poll(() => conFisica.length).toBe(1)
+})
+
+test('si la física no carga, las piezas quedan acomodadas en la caja', async ({ page }) => {
+  let bloqueada = false
+  await page.route('**/*.js', async (r) => {
+    const respuesta = await r.fetch()
+    if (!(await respuesta.text()).includes('positionImpulse')) return r.fulfill({ response: respuesta })
+    bloqueada = true
+    return r.abort()
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Agregar Acer ED320QR a la caja' }).focus()
+  await page.keyboard.press('Enter')
+  const monton = page.locator('[data-parte=monton]')
+  await monton.scrollIntoViewIfNeeded()
+  await expect(monton).not.toHaveAttribute('data-fisica')
+  expect(bloqueada).toBe(true)
+  await expect(monton.locator('img')).toBeVisible()
+  await expect(monton.locator('img')).toBeInViewport()
 })
