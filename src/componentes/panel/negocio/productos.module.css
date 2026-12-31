@@ -1,6 +1,6 @@
 .lista {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr));
   align-content: start;
   gap: 8px;
 }
@@ -42,6 +42,11 @@ button.fila {
   width: 52px;
   height: 46px;
   object-fit: contain;
+}
+/* Sin foto. */
+span.foto {
+  border: 1.5px dashed var(--borde);
+  border-radius: 9px;
 }
 .nombre {
   display: block;

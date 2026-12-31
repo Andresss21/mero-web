@@ -50,6 +50,7 @@ export default async function preparar() {
     process.env.PRUEBA_INVITACION = invitar('prueba')
     process.env.PRUEBA_INVITACION_PANEL = invitar('panel')
     const invitacionDeAjustes = invitar('ajustes')
+    process.env.PRUEBA_BASE = pg.url('postgres', 'plantilla')
     process.env.PRUEBA_SECRETOS = [pg.clave, env.BETTER_AUTH_SECRETS.slice(2)].join()
 
     correr(next, 'build')

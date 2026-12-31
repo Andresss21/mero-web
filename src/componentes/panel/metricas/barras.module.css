@@ -1,6 +1,6 @@
 .filas li {
   display: grid;
-  grid-template-columns: 170px 1fr 28px;
+  grid-template-columns: 190px 1fr 28px;
   align-items: center;
   gap: 12px;
   min-height: 36px;

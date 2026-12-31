@@ -101,7 +101,7 @@ export function PasoPrecio({ b, cambiar, error }: Paso) {
 
       <div className={css.bloque}>
         <h3>Descuento</h3>
-        <div className={css.dos}>
+        <div className={`${css.dos} ${css.conFecha}`}>
           <CampoDinero
             etiqueta="Descuento"
             ayuda="Opcional."
