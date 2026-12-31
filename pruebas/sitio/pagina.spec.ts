@@ -10,16 +10,19 @@ async function orden(donde: Locator) {
 }
 const guardado = (page: Page, texto: string) => expect(aviso(page)).toContainText(texto)
 
-/** Lo que lee otra ventana: viene de la base, no de lo que quedó en pantalla. */
-async function guardadaEnLaBase(page: Page) {
-  const otra = await page.context().newPage()
-  await otra.goto('/panel/pagina')
-  await expect(parte(otra, 'Portada').getByRole('listitem')).toHaveCount(5)
-  const nombres = await orden(parte(otra, 'Portada'))
-  await otra.close()
+/** Los destacados que ve la gente en Inicio, en orden. */
+async function enElInicio(page: Page) {
+  const publica = await page.context().newPage()
+  await publica.goto('/')
+  const titulos = publica
+    .getByRole('region', { name: 'Destacados de temporada' })
+    .getByRole('article')
+    .getByRole('heading')
+  await expect(titulos.first()).toBeAttached()
+  const nombres = await titulos.allTextContents()
+  await publica.close()
   return nombres
 }
-
 async function enElCatalogo(page: Page) {
   const publica = await page.context().newPage()
   await publica.goto('/catalogo')
@@ -102,8 +105,7 @@ test('portada: mover, cambiar, dejar libre, llenar y deshacer', async ({ browser
   await portada.getByRole('button', { name: `Mover después: ${a}` }).click()
   await guardado(page, 'Se guardaron los destacados')
   expect(await orden(portada)).toEqual([b, a, ...resto])
-  // La página todavía no dibuja los destacados: por ahora se comprueba en otra ventana del panel.
-  expect(await guardadaEnLaBase(page)).toEqual([b, a, ...resto])
+  expect(await enElInicio(page)).toEqual([b, a, ...resto])
   await boton(page, 'Deshacer').click()
   await guardado(page, 'Se deshizo')
   await expect.poll(() => orden(portada)).toEqual(inicial)
@@ -130,7 +132,7 @@ test('portada: mover, cambiar, dejar libre, llenar y deshacer', async ({ browser
   await boton(page, 'Escoger producto para el puesto 2').click()
   await page.getByRole('dialog').getByRole('button', { name: b }).click()
   await expect.poll(() => orden(portada)).toEqual(inicial)
-  await expect.poll(() => guardadaEnLaBase(page)).toEqual(inicial)
+  await expect.poll(() => enElInicio(page)).toEqual(inicial)
 })
 
 test('si no se pudo guardar, el orden regresa y se dice por qué', async ({ browser }) => {
