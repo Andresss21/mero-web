@@ -1,4 +1,5 @@
 import { Catalogo } from '@/componentes/publico/catalogo/catalogo'
+import { TiraDestacados } from '@/componentes/publico/destacados/tira'
 import { Marco } from '@/componentes/publico/marco/marco'
 import type { CatalogoPublico, ProductoPublico } from '@/compartido/tipos/catalogo'
 
@@ -93,7 +94,7 @@ const productos = PRODUCTOS.map(
   }),
 )
 
-type Props = { searchParams: Promise<{ caso?: 'vacio' | 'sin-escena' }> }
+type Props = { searchParams: Promise<{ caso?: 'vacio' | 'sin-escena' | 'sin-destacados' | 'un-destacado' }> }
 
 export default async function Muestra({ searchParams }: Props) {
   const { caso } = await searchParams
@@ -115,11 +116,9 @@ export default async function Muestra({ searchParams }: Props) {
         ? []
         : caso === 'sin-escena'
           ? productos.slice(0, 1).map((p) => ({ ...p, categoriaId: 'sillas' }))
-          : productos,
+          : caso === 'un-destacado'
+            ? productos.slice(0, 1).map((p) => ({ ...p, puesto: 1 as const }))
+            : productos,
   }
-  return (
-    <Marco catalogo={catalogo}>
-      <Catalogo />
-    </Marco>
-  )
+  return <Marco catalogo={catalogo}>{caso?.includes('destacado') ? <TiraDestacados /> : <Catalogo />}</Marco>
 }

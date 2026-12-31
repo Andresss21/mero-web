@@ -1,0 +1,18 @@
+/* La imagen ocupa el centro: alrededor queda lugar para la parte doblada y su sombra. */
+.calcomania {
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  pointer-events: none;
+}
+.calcomania > * {
+  grid-area: 1 / 1;
+}
+.calcomania img {
+  width: auto;
+  height: calc(100% / 1.44);
+}
+.calcomania canvas {
+  width: auto;
+  height: 100%;
+}
