@@ -33,6 +33,15 @@ export function Presupuesto() {
   const cifra = `$${monto.toLocaleString('en-US')}${oMas}`
   const cara = CARAS.find(([hasta]) => monto < hasta)![1]
 
+  // Se puede cambiar algo antes de que React arranque: entonces manda lo que se ve.
+  const campos = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const [enBusca, enUso] = campos.current!.querySelectorAll('select')
+    setBusca(enBusca!.value)
+    setUso(enUso!.value)
+    setMonto(campos.current!.querySelector('input')!.valueAsNumber)
+  }, [])
+
   const dibujo = useRef<HTMLDivElement>(null)
   const anterior = useRef(cara)
   useEffect(() => {
@@ -43,7 +52,7 @@ export function Presupuesto() {
 
   return (
     <section className={css.presupuesto} id="presupuesto" aria-label="Presupuesto">
-      <div>
+      <div ref={campos}>
         <p className={css.frase}>
           Quiero <Opciones nombre="Qué buscás" valor={busca} opciones={BUSCA} alCambiar={setBusca} /> para{' '}
           <Opciones nombre="Para qué" valor={uso} opciones={USOS} alCambiar={setUso} /> con{' '}

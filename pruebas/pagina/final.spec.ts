@@ -94,6 +94,19 @@ for (const ancho of [1920, 1440, 1024, 900, 390, 320])
       ).toBeLessThan(ancho)
   })
 
+for (const width of [390, 1440])
+  test(`los títulos animados no mueven lo que sigue, ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 })
+    await abrir(page)
+    const alto = () => page.evaluate(() => document.documentElement.scrollHeight)
+    await expect.poll(() => preguntas(page).locator('h2').getAttribute('style')).toContain('opacity')
+    const antes = await alto()
+    for (const seccion of ['Cómo llega', 'Presupuesto', 'Preguntas'])
+      await page.getByRole('region', { name: seccion }).evaluate((s) => s.scrollIntoView())
+    await expect(preguntas(page).locator('h2')).toHaveCSS('opacity', '1')
+    expect(await alto()).toBe(antes)
+  })
+
 test('el camión recorre las tres paradas y vuelve a empezar', async ({ page }) => {
   await abrir(page)
   await verRuta(page)
@@ -137,6 +150,8 @@ test('el camión se detiene fuera de la vista y con la pausa, que es la misma de
   page,
 }) => {
   await abrir(page)
+  // Su lugar antes de salir: la animación ya está montada.
+  await expect.poll(() => xDelCamion(page)).toBeCloseTo(-0.62)
   expect(await seMueve(page)).toBe(false)
   await verRuta(page)
   await expect.poll(() => seMueve(page)).toBe(true)
@@ -209,6 +224,27 @@ test('el presupuesto arma el mensaje, cambia la cara y se registra', async ({ pa
     uso: 'estudiar',
     montoCentavos: 250000,
   })
+})
+
+test('un cambio hecho antes de que la página arranque no se pierde', async ({ page }) => {
+  await sinRegistrar(page)
+  // Cambia los campos apenas existen, sin esperar a React.
+  await page.addInitScript(() => {
+    new MutationObserver((_, observador) => {
+      const monto = document.querySelector<HTMLInputElement>('#monto')
+      const uso = document.querySelectorAll<HTMLSelectElement>('#presupuesto select')[1]
+      if (!monto || !uso) return
+      observador.disconnect()
+      monto.value = '2000'
+      uso.value = 'programar'
+    }).observe(document, { childList: true, subtree: true })
+  })
+  await page.goto('/')
+  await expect(presupuesto(page).locator('output')).toHaveText('$2,000')
+  await expect(presupuesto(page).getByRole('link', { name: 'Pedir propuesta' })).toHaveAttribute(
+    'href',
+    new RegExp(`${encodeURIComponent('para programar. Mi presupuesto es de $2,000')}`),
+  )
 })
 
 test('las preguntas se abren con el teclado', async ({ page }) => {

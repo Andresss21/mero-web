@@ -8,8 +8,8 @@ import { cambiarDireccion } from './direccion'
 type Props = Omit<React.ComponentProps<typeof Link>, 'href' | 'onNavigate'> & { href: string }
 
 /**
- * Entre páginas navega Next.js, detrás del telón. Dentro de la misma, lleva a la sección con scroll suave. Un `href` que
- * empieza con `#` apunta al marco, igual en todas las páginas: no cambia la dirección.
+ * Entre páginas navega Next.js, detrás del telón. Dentro de la misma, lleva a la sección con scroll
+ * suave. Un `href` que empieza con `#` apunta al marco, igual en todas: no cambia la dirección.
  */
 export function EnlaceInterno({ href, ...resto }: Props) {
   const [ruta, seccion] = href.split('#')
