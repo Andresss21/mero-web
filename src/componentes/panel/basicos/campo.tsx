@@ -42,6 +42,10 @@ export const Desplegable = (p: Omit<ComponentProps<'select'>, 'className'>) => (
   <select {...use(Contexto)} {...p} className={css.texto} />
 )
 
+export const Deslizador = (p: Omit<ComponentProps<'input'>, 'className' | 'type'>) => (
+  <input {...use(Contexto)} {...p} type="range" className={css.deslizador} />
+)
+
 export const Texto = (p: Omit<ComponentProps<'input'>, 'className'>) => (
   <input {...use(Contexto)} {...p} className={css.texto} />
 )

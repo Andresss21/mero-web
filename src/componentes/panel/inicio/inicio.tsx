@@ -26,6 +26,12 @@ export function Inicio() {
             </span>
           </Link>
         )}
+        {puede('catalogo:escribir') && (
+          <Link className={css.tarea} href="/panel/pagina">
+            <span className={css.nombre}>Editar la página</span>
+            <span>Datos, precio y lugar de cada producto</span>
+          </Link>
+        )}
         {puede('precios:escribir') && (
           <Link className={css.tarea} href="/panel/descuentos">
             <span className={css.nombre}>Poner un descuento</span>

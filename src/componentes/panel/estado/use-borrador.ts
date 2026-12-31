@@ -20,6 +20,8 @@ export function useBorrador<T extends object>(inicial: T) {
 
   return {
     valor,
+    /** Lo que había al empezar a escribir. */
+    base,
     sucio,
     cambiar: (campos: Partial<T>) => editar(base, { ...valor, ...campos }),
     reiniciar: () => setEdicion(null),

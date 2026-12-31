@@ -1,0 +1,113 @@
+.pasos {
+  display: flex;
+  gap: 6px;
+}
+.paso {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--gris);
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.paso[aria-current] {
+  background: var(--tinta);
+  color: #fff;
+}
+.volver {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.volver svg {
+  color: var(--tinta);
+}
+.campos {
+  display: grid;
+  gap: 20px;
+}
+.dos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 14px;
+}
+.bloque {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.bloque > * {
+  width: 100%;
+}
+.bloque > button {
+  width: auto;
+}
+.puestos {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.puesto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 64px;
+  padding: 6px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--gris);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.puesto > span {
+  z-index: 1;
+  position: absolute;
+  top: 4px;
+  left: 7px;
+}
+.puesto img {
+  width: 100%;
+  height: 50px;
+  object-fit: contain;
+}
+.puesto[aria-pressed='true'] {
+  background: var(--azul);
+  box-shadow: 0 0 0 3px var(--tinta);
+}
+.vista {
+  position: sticky;
+  top: 104px;
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+.vista > * {
+  width: 100%;
+}
+.vista > .tarjeta {
+  max-width: 300px;
+}
+.vista > .caja {
+  max-width: 420px;
+}
+@media (max-width: 760px) {
+  .pasos {
+    flex: 1 0 100%;
+  }
+  .paso {
+    flex: 1;
+    padding: 0 8px;
+  }
+  .vista {
+    position: static;
+  }
+}

@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { createContext, use, useEffect, useRef, useState, type ReactNode } from 'react'
+import { createContext, Suspense, use, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Logo } from '@/compartido/componentes/logo'
 import type { Permiso } from '@/compartido/tipos/permisos'
 import { Dialogo } from '../basicos/dialogo'
@@ -75,7 +75,7 @@ function Armazon({ children }: { children: ReactNode }) {
         <div className={css.pie} ref={pie}>
           <AvisoDelUltimoCambio />
           <nav className={css.barra} aria-label="Principal">
-            <Enlaces secciones={secciones.filter((s) => s.enBarra)} />
+            <Enlaces secciones={secciones.filter((s) => s.enBarra)} cortos />
             <button
               type="button"
               className={css.item}
@@ -110,20 +110,29 @@ function Inicio() {
   )
 }
 
-function Enlaces({ secciones, alIr }: { secciones: typeof SECCIONES; alIr?: () => void }) {
-  const actual = usePathname()
+type PropsDeEnlaces = { secciones: typeof SECCIONES; alIr?: () => void; cortos?: boolean }
+
+/** En una ruta con parámetro, la dirección llega después: mientras tanto ninguna sección está marcada. */
+const Enlaces = (p: PropsDeEnlaces) => (
+  <Suspense fallback={<Lista {...p} />}>
+    <EnlacesConActual {...p} />
+  </Suspense>
+)
+const EnlacesConActual = (p: PropsDeEnlaces) => <Lista {...p} actual={usePathname()} />
+
+function Lista({ secciones, alIr, cortos, actual }: PropsDeEnlaces & { actual?: string }) {
   const { alNavegar } = useSalida()
   return secciones.map((s) => (
     <Link
       key={s.ruta}
       href={s.ruta}
       className={css.item}
-      aria-current={estaEn(s.ruta, actual) ? 'page' : undefined}
+      aria-current={actual && estaEn(s.ruta, actual) ? 'page' : undefined}
       onClick={alIr}
       onNavigate={alNavegar(s.ruta)}
     >
       <Icono nombre={s.icono} />
-      {s.nombre}
+      {(cortos && s.corto) || s.nombre}
     </Link>
   ))
 }

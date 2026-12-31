@@ -1,0 +1,18 @@
+.resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--claro);
+}
+.titulo {
+  font-weight: 650;
+}
+.precio {
+  font-size: 27px;
+  font-weight: 850;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}

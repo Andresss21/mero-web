@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import type { ProductoDelPanel } from '@/compartido/tipos/panel'
 import { Icono } from '../basicos/icono'
+import { EnlaceDelPanel } from '../marco/enlace-del-panel'
 import css from './productos.module.css'
 
 type Detalles = {
@@ -10,6 +11,8 @@ type Detalles = {
   escogido?: 'rosa' | 'azul' | false
   /** Sin esto, la fila solo informa. */
   alEscoger?: () => void
+  /** En vez de escoger, abre otra pantalla. */
+  ruta?: string
 }
 
 export function FilaDeProducto({ producto: p, ...d }: { producto: ProductoDelPanel } & Detalles) {
@@ -31,6 +34,12 @@ export function FilaDeProducto({ producto: p, ...d }: { producto: ProductoDelPan
       </span>
     </>
   )
+  if (d.ruta)
+    return (
+      <EnlaceDelPanel className={css.fila} href={d.ruta}>
+        {contenido}
+      </EnlaceDelPanel>
+    )
   if (!d.alEscoger) return <div className={css.fila}>{contenido}</div>
   return (
     <button

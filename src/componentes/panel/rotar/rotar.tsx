@@ -42,7 +42,8 @@ export function Rotar() {
 
   const fila = (p: ProductoDelPanel) => {
     const falta = faltaParaPublicar({ tieneFoto: p.foto !== null, precioCentavos: p.precioCentavos })
-    if (!p.enCatalogo && falta.length) return { detalle: `Falta: ${falta.join(', ')}` }
+    if (!p.enCatalogo && falta.length)
+      return { detalle: `Falta: ${falta.join(', ')}`, etiqueta: 'Completar', ruta: `/panel/producto/${p.id}` }
     const marcado = estaMarcado(marcados, p)
     const lado = p.enCatalogo ? 'salen' : 'entran'
     return {

@@ -1,17 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
-import { abrirPanel, aviso, boton, esAccesible } from './apoyo'
+import { abrirPanel, aviso, boton, enLaPagina, esAccesible } from './apoyo'
 
 const producto = (page: Page, nombre: string) =>
   page.getByRole('main').getByRole('button', { name: new RegExp(nombre) })
-
-/** Lo que muestra la página pública de un producto, o nada si no está. */
-async function enLaPagina(page: Page, nombre: string) {
-  const publica = await page.context().newPage()
-  await publica.goto('/')
-  const textos = await publica.getByRole('listitem').filter({ hasText: nombre }).allTextContents()
-  await publica.close()
-  return textos.join()
-}
 
 test('rotar: salen dos destacados, una categoría queda vacía, entra otro y se deshace', async ({
   browser,

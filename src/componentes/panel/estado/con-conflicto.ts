@@ -1,7 +1,7 @@
 import type { Falla } from '@/compartido/tipos/resultado'
 
-/** Donde solo hay marcas y no textos: la lista ya se actualizó, basta revisar y repetir. */
+/** Donde no hay textos en conflicto: lo de los demás ya se ve, basta revisar y repetir. */
 export const conConflicto = (falla: Falla | undefined) =>
   falla?.codigo === 'CONFLICTO'
-    ? `${falla.mensaje} La lista ya está al día: conviene revisarla y aplicar de nuevo.`
+    ? `${falla.mensaje} Lo que se ve ya está al día: conviene revisarlo e intentar de nuevo.`
     : falla?.mensaje

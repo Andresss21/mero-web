@@ -22,3 +22,12 @@ export async function esAccesible(page: Page) {
 /** El último cambio, abajo. */
 export const aviso = (page: Page) => page.getByRole('main').locator('..').getByRole('status').last()
 export const boton = (page: Page, nombre: string) => page.getByRole('button', { name: nombre, exact: true })
+
+/** Lo que muestra la página pública de un producto, o nada si no está. */
+export async function enLaPagina(page: Page, nombre: string) {
+  const publica = await page.context().newPage()
+  await publica.goto('/')
+  const textos = await publica.getByRole('listitem').filter({ hasText: nombre }).allTextContents()
+  await publica.close()
+  return textos.join()
+}

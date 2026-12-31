@@ -8,10 +8,20 @@ export const SECCIONES: {
   icono: NombreDeIcono
   permiso: Permiso
   enBarra?: true
+  /** En la barra inferior, donde no cabe el nombre completo. */
+  corto?: string
   /** Abajo en el menú, junto a «Cerrar sesión». */
   alFinal?: true
 }[] = [
   { ruta: '/panel', nombre: 'Inicio', icono: 'inicio', permiso: 'panel:leer', enBarra: true },
+  {
+    ruta: '/panel/pagina',
+    nombre: 'Editar la página',
+    corto: 'Página',
+    icono: 'pagina',
+    permiso: 'catalogo:escribir',
+    enBarra: true,
+  },
   { ruta: '/panel/rotar', nombre: 'Rotar el catálogo', icono: 'rotar', permiso: 'catalogo:escribir' },
   { ruta: '/panel/descuentos', nombre: 'Descuentos', icono: 'descuento', permiso: 'precios:escribir' },
   { ruta: '/panel/ajustes', nombre: 'Ajustes', icono: 'ajustes', permiso: 'ajustes:escribir', alFinal: true },

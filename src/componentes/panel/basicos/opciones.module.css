@@ -24,7 +24,20 @@
   font-weight: 600;
   cursor: pointer;
 }
-.ficha input {
+.color {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid var(--borde);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.color:has(:checked) {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 5px var(--tinta);
+}
+:is(.ficha, .color) input {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -35,7 +48,7 @@
   background: var(--tinta);
   color: #fff;
 }
-.ficha:has(:focus-visible) {
+:is(.ficha, .color):has(:focus-visible) {
   outline: 3px solid var(--hondo);
   outline-offset: 2px;
 }
