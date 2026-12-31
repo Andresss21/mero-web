@@ -1,0 +1,90 @@
+.pie {
+  position: relative;
+  padding-top: clamp(80px, 9vw, 150px);
+  overflow: hidden;
+  background: var(--azul);
+}
+.contacto {
+  display: grid;
+  grid-template-columns: auto minmax(0, 24em);
+  align-items: end;
+  justify-content: space-between;
+  gap: 30px 6vw;
+  padding: 0 var(--margen);
+}
+.contacto h2 {
+  font-size: clamp(50px, 8.2vw, 164px);
+  white-space: nowrap;
+}
+.contacto p {
+  margin-bottom: 22px;
+  font-size: clamp(18px, 1.5vw, 23px);
+  font-weight: 600;
+}
+.firma {
+  position: relative;
+  margin-top: clamp(120px, 20vw, 360px);
+}
+.firma > img {
+  width: 104%;
+  max-width: none;
+  height: auto;
+  margin-left: -2%;
+}
+.saludo {
+  position: absolute;
+  bottom: 80.5%;
+  left: 38.5%;
+  z-index: 1;
+  width: 23%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  aspect-ratio: 775/900;
+}
+.saludo span {
+  position: absolute;
+  inset: 0;
+}
+.saludo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 10px 10px #1c405544);
+}
+.saludo [data-saluda='false'] img:last-child,
+.saludo [data-saluda='true'] img:first-child {
+  visibility: hidden;
+}
+.legal {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 34px;
+  padding: 18px var(--margen);
+  background: var(--tinta);
+  color: #fff;
+  font-size: 15px;
+}
+.legal span:first-child {
+  margin-right: auto;
+}
+@media (max-width: 860px), (max-aspect-ratio: 1/1) {
+  .contacto {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 860px) {
+  .firma {
+    margin-top: 44vw;
+  }
+  .saludo {
+    left: 34%;
+    width: 32%;
+  }
+}

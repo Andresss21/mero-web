@@ -1,0 +1,52 @@
+.cajon {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 540px);
+  height: 100%;
+  background: #fff;
+}
+.cajon[open] {
+  animation: entra 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.hoja {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 14px clamp(18px, 3vw, 34px) 28px;
+}
+.tapa {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.tapa h2 {
+  font-size: 52px;
+}
+.vacia {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin: auto;
+  text-align: center;
+}
+.vacia img {
+  width: 210px;
+  height: auto;
+}
+@media (max-width: 860px) {
+  .tapa h2 {
+    font-size: 42px;
+  }
+}
+@keyframes entra {
+  from {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cajon[open] {
+    animation: none;
+  }
+}

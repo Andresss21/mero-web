@@ -10,8 +10,7 @@ async function abrir(page: Page, ruta: string) {
   const bloqueos: string[] = []
   const recibido: Promise<string>[] = []
   page.on('console', (m) => {
-    // El ícono del sitio lo pone la página.
-    if (m.type() === 'error' && !m.location().url.endsWith('/favicon.ico')) bloqueos.push(m.text())
+    if (m.type() === 'error') bloqueos.push(m.text())
   })
   page.on('pageerror', (e) => bloqueos.push(e.message))
   page.on('response', (r) => {
