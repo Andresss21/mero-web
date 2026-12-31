@@ -59,6 +59,10 @@ test('un fondo claro se quita, salvo en productos blancos', () => {
   ).toBeGreaterThanOrEqual(14)
 })
 
+test('un fondo oscuro se quita cuando el producto no se confunde con él', () => {
+  expect(probar(() => [40, 42, 46]).bien).toBeGreaterThanOrEqual(7)
+})
+
 test('un degradado o una mesa no se intentan', () => {
   expect(
     probar((_, y, alto) => {
