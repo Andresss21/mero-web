@@ -65,6 +65,20 @@ const paso = (page: Page, nombre: string) =>
 const escoger = (page: Page, nombre: string | RegExp) =>
   page.getByRole('main').getByRole('button', { name: nombre }).first().click()
 
+const sinConexion = (page: Page) =>
+  page.route('**/panel/**', (r) => (r.request().method() === 'POST' ? r.abort() : r.continue()))
+const responder = (page: Page, ruta: string, status: number, json: object) =>
+  page.route(`**/api/auth/${ruta}`, (r) => r.fulfill({ status, json }))
+async function entrar(page: Page, status: number, json: object) {
+  await responder(page, 'sign-in/email', status, json)
+  await page.getByLabel('Correo').fill('prueba@mero.test')
+  await page.getByLabel('Contraseña').fill('una contraseña larga')
+  await boton(page, 'Iniciar sesión').click()
+  await expect(
+    status === 200 ? page.getByLabel('Código de la aplicación') : page.getByRole('alert').locator('p'),
+  ).toBeVisible()
+}
+
 const FICHA = '/panel/producto/00000000-0000-4000-8000-0000000d0000'
 const PANTALLAS: [nombre: string, ruta: string, preparar?: (page: Page) => Promise<unknown>][] = [
   ['inicio', '/panel'],
@@ -160,6 +174,120 @@ const PANTALLAS: [nombre: string, ruta: string, preparar?: (page: Page) => Promi
       await p.getByLabel('Nombre').fill('Otro nombre')
       await p.getByRole('link', { name: 'Volver' }).click()
       await expect(p.getByRole('dialog')).toBeVisible()
+    },
+  ],
+  // Lo que responde el servidor se simula: solo se admiten cinco ingresos por minuto.
+  ['entrar', '/panel/entrar', (p) => entrar(p, 401, { code: 'INVALID_EMAIL_OR_PASSWORD' })],
+  ['entrar-codigo', '/panel/entrar', (p) => entrar(p, 200, { twoFactorRedirect: true })],
+  [
+    'entrar-respaldo',
+    '/panel/entrar',
+    async (p) => {
+      await entrar(p, 200, { twoFactorRedirect: true })
+      await boton(p, 'Usar un código de respaldo').click()
+    },
+  ],
+  [
+    'clave',
+    '/panel/clave',
+    async (p) => {
+      await p.getByLabel('Contraseña', { exact: true }).fill('una contraseña larga')
+      await p.getByLabel('Repetir la contraseña').fill('otra contraseña larga')
+      await boton(p, 'Guardar contraseña').click()
+      await expect(p.getByText('Las contraseñas no son iguales.')).toBeVisible()
+    },
+  ],
+  [
+    'clave-lista',
+    '/panel/clave',
+    async (p) => {
+      await responder(p, 'reset-password', 200, { status: true })
+      await p.getByLabel('Contraseña', { exact: true }).fill('una contraseña larga')
+      await p.getByLabel('Repetir la contraseña').fill('una contraseña larga')
+      await boton(p, 'Guardar contraseña').click()
+      await expect(p.getByText('La contraseña quedó guardada.')).toBeVisible()
+    },
+  ],
+  [
+    'segundo-factor',
+    '/panel/segundo-factor',
+    async (p) => {
+      await responder(p, 'two-factor/enable', 200, {
+        totpURI: `otpauth://totp/Mero:prueba@mero.test?secret=${'ABCDEFGH'.repeat(6)}&issuer=Mero`,
+        backupCodes: Array.from({ length: 10 }, (_, i) => `WMWMW-MWMW${i}`),
+      })
+      await p.getByLabel('Contraseña').fill('una contraseña larga')
+      await boton(p, 'Continuar').click()
+      await boton(p, 'Copiar los códigos').click()
+      await expect(p.getByText(/copiar/i).last()).toBeVisible()
+    },
+  ],
+  [
+    'deshacer',
+    FICHA,
+    async (p) => {
+      await p.getByLabel('Descripción').fill('Otra descripción.')
+      await boton(p, 'Guardar y publicar').click()
+      await expect(boton(p, 'Deshacer')).toBeVisible()
+    },
+  ],
+  [
+    'deshacer-error',
+    FICHA,
+    async (p) => {
+      await p.getByLabel('Descripción').fill('Una más.')
+      await boton(p, 'Guardar y publicar').click()
+      await expect(boton(p, 'Deshacer')).toBeVisible()
+      await sinConexion(p)
+      await boton(p, 'Deshacer').click()
+      await expect(p.getByText(/No se pudo guardar/)).toBeVisible()
+    },
+  ],
+  [
+    'ficha-error',
+    FICHA,
+    async (p) => {
+      await sinConexion(p)
+      await p.getByLabel('Descripción').fill('No se guarda.')
+      await boton(p, 'Guardar y publicar').click()
+      await expect(p.getByText(/No se pudo guardar/)).toBeVisible()
+    },
+  ],
+  [
+    'pagina-error',
+    '/panel/pagina',
+    async (p) => {
+      await sinConexion(p)
+      await p
+        .getByRole('button', { name: /^Mover después/ })
+        .first()
+        .click()
+      await expect(p.getByText(/No se pudo guardar/)).toBeVisible()
+    },
+  ],
+  [
+    'sesion-vencida',
+    FICHA,
+    async (p) => {
+      await p.context().clearCookies()
+      await p.getByLabel('Descripción').fill('No se guarda.')
+      await boton(p, 'Guardar y publicar').click()
+      await expect(p.getByRole('dialog', { name: 'La sesión venció' })).toBeVisible()
+    },
+  ],
+  ['no-existe', '/panel/producto/00000000-0000-4000-8000-00000000ffff'],
+  [
+    'no-carga',
+    '/panel/ajustes',
+    async (p) => {
+      await sql.query('alter table reglas_precio rename to reglas_precio_x')
+      try {
+        await p.reload()
+        await expect(p.getByText(/No se pud(o|ieron) cargar/)).toBeVisible()
+        expect((await boton(p, 'Intentar de nuevo').boundingBox())!.height).toBe(44)
+      } finally {
+        await sql.query('alter table reglas_precio_x rename to reglas_precio')
+      }
     },
   ],
 ]

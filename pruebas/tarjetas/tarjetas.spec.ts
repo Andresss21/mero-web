@@ -87,4 +87,7 @@ for (const width of [1440, 390, 320])
       }
       // En celular la palabra no se ve, pero los lectores de pantalla la dicen.
       await expect(page.locator(`[data-medir="${tarjeta}"] s`).locator('..')).toHaveText('Antes $4,999.95')
+      expect(await page.locator(`[data-medir="${tarjeta}"] article`).ariaSnapshot()).toMatch(
+        /\$3,999\.95[^]*Descuento: -\$1,000\.00[^]*Antes[^]*\$4,999\.95/,
+      )
     })

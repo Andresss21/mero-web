@@ -101,7 +101,8 @@
 }
 /*
  * La etiqueta va a la derecha del precio si cabe; si no, baja al renglón de «Antes», y este al siguiente.
- * El margen negativo descuenta ese renglón: con o sin descuento, la foto queda a la misma altura.
+ * El margen negativo descuenta un renglón: la foto queda a la misma altura con o sin descuento, y solo
+ * baja si «Antes» necesita un tercero.
  */
 .catalogo .cabecera {
   display: flow-root;

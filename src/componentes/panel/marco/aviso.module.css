@@ -1,17 +1,25 @@
 .aviso {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 0 14px;
   padding: 6px 32px;
   background: var(--tinta);
   color: #fff;
   font-weight: 600;
 }
+/* En celular, un aviso largo ocupa su propio renglón y los botones bajan. */
+.aviso [role='status'] {
+  flex: 1 1 min-content;
+  min-width: min(100%, 240px);
+  padding: 6px 0;
+}
 .botones {
   display: flex;
   flex: none;
   gap: 14px;
+  margin-left: auto;
 }
 .aviso .botones button {
   background: none;
