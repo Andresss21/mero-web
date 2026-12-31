@@ -1,13 +1,16 @@
 'use client'
 import { useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
-import type { ProductoDelPanel } from '@/compartido/tipos/panel'
 import type { Resultado } from '@/compartido/tipos/resultado'
 import { deshacerCambio } from '@/entradas/panel/general'
 import { aplicarDescuento } from '@/entradas/panel/precios'
+import { Boton } from './basicos/boton'
+import { usePanel } from './marco/panel'
+import css from './prueba-de-cambio.module.css'
 
 /** Provisional: descuenta un dólar y lo deshace, para ver el cambio en la página. */
-export function PruebaDeCambio({ productos }: { productos: ProductoDelPanel[] }) {
+export function PruebaDeCambio() {
+  const { productos } = usePanel().datos
   const [aviso, setAviso] = useState('')
   const [cambio, setCambio] = useState<string | null>(null)
   const [ocupado, empezar] = useTransition()
@@ -22,16 +25,16 @@ export function PruebaDeCambio({ productos }: { productos: ProductoDelPanel[] })
     })
 
   return (
-    <>
+    <div className={css.prueba}>
+      <h1>¿Qué cambia hoy en la página?</h1>
       <p role="status">{aviso}</p>
       {cambio && (
-        <button
-          type="button"
-          disabled={ocupado}
+        <Boton
+          ocupado={ocupado && 'Un momento…'}
           onClick={() => hacer(() => deshacerCambio({ cambioId: cambio }), true)}
         >
           Deshacer
-        </button>
+        </Boton>
       )}
       <ul>
         {productos
@@ -39,18 +42,18 @@ export function PruebaDeCambio({ productos }: { productos: ProductoDelPanel[] })
           .map(({ id, version, nombre }) => (
             <li key={id}>
               {nombre}{' '}
-              <button
-                type="button"
+              <Boton
+                variante="secundario"
                 disabled={ocupado}
                 onClick={() =>
                   hacer(() => aplicarDescuento({ productos: [{ id, version }], tipo: 'monto', valor: 100 }))
                 }
               >
                 Descontar $1
-              </button>
+              </Boton>
             </li>
           ))}
       </ul>
-    </>
+    </div>
   )
 }

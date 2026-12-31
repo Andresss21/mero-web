@@ -1,0 +1,38 @@
+.fondo {
+  position: relative;
+  display: grid;
+  place-content: center;
+  grid-template-columns: min(100%, 400px);
+  min-height: 100dvh;
+  padding: 24px;
+  overflow: hidden;
+  background: var(--azul);
+}
+.tarjeta {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 18px;
+  padding: 34px 32px;
+  border-radius: 24px;
+  background: #fff;
+}
+.tarjeta > svg {
+  width: 138px;
+  height: 45px;
+}
+.gato {
+  position: absolute;
+  right: 6%;
+  bottom: -20px;
+  width: 240px;
+  height: 290px;
+  object-fit: contain;
+}
+@media (max-width: 900px) {
+  .gato {
+    right: 2%;
+    width: 150px;
+    height: 180px;
+  }
+}

@@ -1,0 +1,15 @@
+import type { Permiso } from '@/compartido/tipos/permisos'
+import type { NombreDeIcono } from '../basicos/icono'
+
+/** Una línea por pantalla. De aquí salen el menú, la hoja de celular y, con `enBarra`, la barra inferior. */
+export const SECCIONES: {
+  ruta: string
+  nombre: string
+  icono: NombreDeIcono
+  permiso: Permiso
+  enBarra?: true
+}[] = [{ ruta: '/panel', nombre: 'Inicio', icono: 'inicio', permiso: 'panel:leer', enBarra: true }]
+
+/** Inicio es la raíz de las demás rutas: solo se marca en la suya. */
+export const estaEn = (ruta: string, actual: string) =>
+  actual === ruta || (ruta !== '/panel' && actual.startsWith(`${ruta}/`))

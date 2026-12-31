@@ -1,0 +1,32 @@
+.formulario,
+.alta {
+  display: grid;
+  gap: 18px;
+}
+.enviar {
+  display: grid;
+}
+.enviar [role='alert'] > * {
+  margin-bottom: 18px;
+}
+.qr {
+  justify-self: center;
+  width: 220px;
+  height: 220px;
+}
+.clave {
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+.respaldo {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--gris);
+}
+.respaldo ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 6px 12px;
+}

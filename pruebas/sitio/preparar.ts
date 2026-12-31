@@ -42,8 +42,10 @@ export default async function preparar() {
     `)
     await sql.end()
 
-    const invitacion = conTsx('scripts/usuario.ts', 'invitar', 'prueba@mero.test', 'Prueba')
-    process.env.PRUEBA_INVITACION = /https?:\S+/.exec(invitacion)![0]
+    const invitar = (quien: string) =>
+      /https?:\S+/.exec(conTsx('scripts/usuario.ts', 'invitar', `${quien}@mero.test`, quien))![0]
+    process.env.PRUEBA_INVITACION = invitar('prueba')
+    process.env.PRUEBA_INVITACION_PANEL = invitar('panel')
     process.env.PRUEBA_SECRETOS = [pg.clave, env.BETTER_AUTH_SECRETS.slice(2)].join()
 
     correr(next, 'build')

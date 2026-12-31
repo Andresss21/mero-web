@@ -1,5 +1,8 @@
 'use client'
 import { useState } from 'react'
+import { Boton } from '../basicos/boton'
+import { Campo, Texto } from '../basicos/campo'
+import { CampoCodigo } from './codigo'
 import { Formulario } from './formulario'
 import { cambiarDeSesion, pedir } from './pedir'
 
@@ -18,15 +21,16 @@ export function Entrar() {
           else cambiarDeSesion('/panel')
         }}
       >
-        <label>
-          Correo <input name="correo" type="email" autoComplete="username" required />
-        </label>
-        <label>
-          Contraseña <input name="clave" type="password" autoComplete="current-password" required />
-        </label>
+        <Campo etiqueta="Correo">
+          <Texto name="correo" type="email" autoComplete="username" required />
+        </Campo>
+        <Campo etiqueta="Contraseña">
+          <Texto name="clave" type="password" autoComplete="current-password" required />
+        </Campo>
       </Formulario>
     )
 
+  // El campo del paso nuevo recibe el foco: el botón que lo tenía ya no está.
   const conRespaldo = paso === 'respaldo'
   return (
     <>
@@ -41,25 +45,16 @@ export function Entrar() {
         }}
       >
         {conRespaldo ? (
-          <label>
-            Código de respaldo <input name="codigo" autoComplete="off" required />
-          </label>
+          <Campo etiqueta="Código de respaldo" ayuda="Cada uno sirve una sola vez.">
+            <Texto name="codigo" autoComplete="off" autoFocus required />
+          </Campo>
         ) : (
-          <label>
-            Código de la aplicación{' '}
-            <input
-              name="codigo"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              pattern="\s*\d{6}\s*"
-              required
-            />
-          </label>
+          <CampoCodigo autoFocus />
         )}
       </Formulario>
-      <button type="button" onClick={() => setPaso(conRespaldo ? 'codigo' : 'respaldo')}>
+      <Boton variante="texto" onClick={() => setPaso(conRespaldo ? 'codigo' : 'respaldo')}>
         {conRespaldo ? 'Usar la aplicación' : 'Usar un código de respaldo'}
-      </button>
+      </Boton>
     </>
   )
 }

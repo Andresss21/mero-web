@@ -1,0 +1,20 @@
+.prueba {
+  display: grid;
+  gap: 14px;
+  max-width: 760px;
+  padding: 28px 32px;
+}
+.prueba li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--linea);
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .prueba {
+    padding: 20px 16px;
+  }
+}

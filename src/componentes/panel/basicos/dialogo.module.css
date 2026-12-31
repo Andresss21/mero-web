@@ -1,0 +1,22 @@
+.pantalla {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 16px;
+  border: 0;
+  background: #fff;
+  color: inherit;
+}
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.cabecera > svg {
+  width: 92px;
+  height: 30px;
+}

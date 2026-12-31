@@ -1,0 +1,12 @@
+.vacio {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  max-width: 460px;
+  padding: 28px 32px;
+}
+@media (max-width: 760px) {
+  .vacio {
+    padding: 20px 16px;
+  }
+}

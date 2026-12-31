@@ -1,0 +1,10 @@
+.nota {
+  color: var(--nota);
+  font-size: 13.5px;
+}
+.alerta {
+  padding: 10px 13px;
+  border-radius: 11px;
+  background: var(--rosa);
+  font-weight: 600;
+}

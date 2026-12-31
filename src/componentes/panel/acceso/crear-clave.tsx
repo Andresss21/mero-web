@@ -1,6 +1,8 @@
 'use client'
 import { useState } from 'react'
 import { CLAVE_MAXIMA, CLAVE_MINIMA } from '@/compartido/tipos/negocio'
+import { Enlace } from '../basicos/boton'
+import { Campo, Texto } from '../basicos/campo'
 import { Formulario } from './formulario'
 import { pedir } from './pedir'
 
@@ -9,10 +11,21 @@ export function CrearClave() {
   const [lista, setLista] = useState(false)
   if (lista)
     return (
-      <p>
-        La contraseña quedó guardada. <a href="/panel/entrar">Iniciar sesión</a>
-      </p>
+      <>
+        <p role="status">La contraseña quedó guardada.</p>
+        <Enlace href="/panel/entrar" variante="principal">
+          Iniciar sesión
+        </Enlace>
+      </>
     )
+
+  const nueva = {
+    type: 'password',
+    autoComplete: 'new-password',
+    minLength: CLAVE_MINIMA,
+    maxLength: CLAVE_MAXIMA,
+    required: true,
+  }
   return (
     <Formulario
       boton="Guardar contraseña"
@@ -24,19 +37,12 @@ export function CrearClave() {
         setLista(true)
       }}
     >
-      {(['clave', 'repetida'] as const).map((nombre) => (
-        <label key={nombre}>
-          {nombre === 'clave' ? `Contraseña, de ${CLAVE_MINIMA} caracteres o más` : 'Repetir la contraseña'}{' '}
-          <input
-            name={nombre}
-            type="password"
-            autoComplete="new-password"
-            minLength={CLAVE_MINIMA}
-            maxLength={CLAVE_MAXIMA}
-            required
-          />
-        </label>
-      ))}
+      <Campo etiqueta="Contraseña" ayuda={`De ${CLAVE_MINIMA} caracteres o más.`}>
+        <Texto name="clave" {...nueva} />
+      </Campo>
+      <Campo etiqueta="Repetir la contraseña">
+        <Texto name="repetida" {...nueva} />
+      </Campo>
     </Formulario>
   )
 }

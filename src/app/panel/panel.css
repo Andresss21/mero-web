@@ -1,21 +1,50 @@
-/* Lo mínimo para que se pueda usar. El diseño es de Dashboard. */
+/* Colores, letra y medidas del panel. Los estilos de cada pieza van junto a su componente. */
 .panel {
-  min-height: 100svh;
-  padding: 24px;
-  background: #f4f4f6;
-  color: var(--tinta, #1c1829);
-  font-family: var(--fuente-onest), sans-serif;
+  --papel: #f6f5f8;
+  --gris: #f4f2f7;
+  --gris-boton: #ebe8f0;
+  --linea: #e4e1eb;
+  /* Contraste de 3.6 sobre blanco: el mínimo para el borde de un control es 3. */
+  --borde: #7c8791;
+  --nota: #4a5060;
+
+  min-height: 100dvh;
+  background: var(--papel);
+  color: var(--tinta);
+  font:
+    450 15px/1.4 var(--fuente-onest),
+    system-ui,
+    sans-serif;
 }
-.panel form {
-  display: grid;
-  gap: 12px;
-  max-width: 360px;
+.panel :is(h1, h2, h3, p, ul, ol) {
+  margin: 0;
+  padding: 0;
 }
-.panel label {
-  display: grid;
-  gap: 4px;
+.panel :is(ul, ol) {
+  list-style: none;
 }
-.panel :is(input, button) {
-  padding: 10px 12px;
-  font: inherit;
+.panel :is(h1, h2) {
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.panel h1 {
+  font-size: 28px;
+}
+.panel h2 {
+  font-size: 21px;
+}
+.panel a {
+  color: var(--hondo);
+}
+.panel :focus-visible {
+  outline: 3px solid var(--hondo);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel * {
+    animation: none !important;
+    transition: none !important;
+  }
 }

@@ -1,0 +1,22 @@
+.cargando {
+  display: grid;
+  gap: 14px;
+  max-width: 1240px;
+  padding: 28px 32px;
+}
+.bloque {
+  height: 64px;
+  border-radius: 14px;
+  background: var(--linea);
+  animation: latir 1.4s ease-in-out infinite alternate;
+}
+@keyframes latir {
+  to {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 760px) {
+  .cargando {
+    padding: 20px 16px;
+  }
+}
