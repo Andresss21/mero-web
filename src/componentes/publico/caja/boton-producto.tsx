@@ -47,7 +47,7 @@ export function BotonProducto({ producto: p, amplio }: Props) {
         <button
           type="button"
           className={`${boton.boton} ${css.agregar}`}
-          aria-label={`Agregar ${p.nombre} a la caja`}
+          aria-label={`Agregar a la caja: ${p.nombre}`}
           onClick={() => {
             volarALaCaja(foto())
             cambiar(() => agregar(p, precioVigente(p.precioCentavos, p.descuento, ahora).finalCentavos))

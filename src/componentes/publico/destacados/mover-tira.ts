@@ -2,6 +2,7 @@ import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { aparecer } from '../movimiento/aparecer'
 import { saltarA } from '../movimiento/scroll-suave'
+import { seguirFoco } from '../movimiento/seguir-foco'
 
 /** El scroll de la página mueve la tira de lado. Las condiciones son las mismas de `tira.module.css`. */
 export function moverTira(seccion: HTMLElement, { quieto, movil }: { quieto: boolean; movil: boolean }) {
@@ -12,11 +13,12 @@ export function moverTira(seccion: HTMLElement, { quieto, movil }: { quieto: boo
     once: true,
     onEnter: () => seccion.querySelectorAll('img').forEach((i) => (i.loading = 'eager')),
   })
-  if (quieto) return
+  // Se desliza: la mueve el navegador.
+  if (quieto) return seguirFoco(seccion)
   const productos = [...seccion.querySelectorAll('article')]
   if (!productos.length) return
   aparecer(seccion.querySelector('h2')!)
-  if (movil) return
+  if (movil) return seguirFoco(seccion)
 
   const tira = seccion.querySelector<HTMLElement>('[data-parte=tira]')!
   const recorrido = () => tira.offsetWidth - innerWidth
@@ -53,7 +55,7 @@ export function moverTira(seccion: HTMLElement, { quieto, movil }: { quieto: boo
   })
 
   /** Con el teclado, la tira avanza hasta lo que recibe el foco. */
-  const seguirFoco = ({ target }: FocusEvent) => {
+  const avanzarAlFoco = ({ target }: FocusEvent) => {
     const panel = (target as HTMLElement).closest<HTMLElement>('[data-parte=tira] > *')
     if (!panel || !(target as HTMLElement).matches(':focus-visible')) return
     // En el siguiente cuadro, cuando el navegador ya bajó o subió hasta la sección.
@@ -65,6 +67,6 @@ export function moverTira(seccion: HTMLElement, { quieto, movil }: { quieto: boo
         saltarA(inicio + Math.min(izquierda, recorrido()))
     })
   }
-  seccion.addEventListener('focusin', seguirFoco)
-  return () => seccion.removeEventListener('focusin', seguirFoco)
+  seccion.addEventListener('focusin', avanzarAlFoco)
+  return () => seccion.removeEventListener('focusin', avanzarAlFoco)
 }

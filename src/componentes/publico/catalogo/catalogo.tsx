@@ -11,14 +11,17 @@ import { Lista } from './lista'
 import { useCatalogo } from './proveedor'
 import { useBusquedaSinResultado } from './use-busqueda-sin-resultado'
 import { elegirCategoria, RUTA, useCategoria } from './use-categoria'
+import { useEntrada } from './use-entrada'
 
 const SIN_FILTROS: Omit<Filtros, 'categoria'> = { texto: '', orden: '' }
 
 export function Catalogo() {
   const { catalogo, ahora } = useCatalogo()
   const cabeza = useRef<HTMLElement>(null)
+  const estantesRef = useRef<HTMLElement>(null)
   const categoria = useCategoria(catalogo.categorias.map((c) => c.id))
   const [filtros, setFiltros] = useState(SIN_FILTROS)
+  useEntrada(estantesRef, categoria)
   const buscado = filtros.texto.trim()
 
   useEffect(() => {
@@ -83,7 +86,7 @@ export function Catalogo() {
         <Mero pose="asoma" className={css.mero} />
       </section>
       <Cinta catalogo={catalogo} elegida={categoria} alElegir={elegir} />
-      <section className={css.estantes} aria-label="Productos">
+      <section className={css.estantes} aria-label="Productos" ref={estantesRef}>
         <p className={css.oculto} role="status">
           {cantidad ? `${cantidad} ${cantidad > 1 ? 'productos' : 'producto'}` : 'Sin resultados'}
         </p>
@@ -93,12 +96,13 @@ export function Catalogo() {
           <Lista productos={productos} ahora={ahora} buscado={buscado} />
         ) : (
           <div>
-            {estantes.map((c) => (
+            {estantes.map((c, i) => (
               <Estante
                 key={c.id}
                 categoria={c}
                 productos={productos.filter((p) => p.categoriaId === c.id)}
                 ahora={ahora}
+                primero={i === 0}
                 unico={c.id === categoria}
                 alAbrir={() => elegir(c.id)}
               />

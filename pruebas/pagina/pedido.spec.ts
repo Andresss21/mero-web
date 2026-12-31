@@ -161,7 +161,7 @@ test('«Preparar el mensaje» abre el mensaje listo, y no sigue abierto al volve
   const p = pedido(page)
   // En el catálogo real el producto tiene otro id: se agrega desde la tira.
   await p.getByRole('button', { name: 'Sacar MSI Pro H610M-G' }).click()
-  await page.getByRole('button', { name: 'Agregar MSI Pro H610M-G a la caja' }).focus()
+  await page.getByRole('button', { name: 'Agregar a la caja: MSI Pro H610M-G' }).focus()
   await page.keyboard.press('Enter')
   await p.getByRole('button', { name: 'Preparar el mensaje' }).click()
   const cajon = page.getByRole('dialog', { name: 'Tu caja' })
@@ -178,7 +178,7 @@ test('«Preparar el mensaje» abre el mensaje listo, y no sigue abierto al volve
 
 test('al salir y volver, las piezas caen otra vez, sin repetirse', async ({ page }) => {
   await abrir(page, [], '/')
-  await page.getByRole('button', { name: 'Agregar Asus Prime A520M-K a la caja' }).focus()
+  await page.getByRole('button', { name: 'Agregar a la caja: Asus Prime A520M-K' }).focus()
   await page.keyboard.press('Enter')
   const errores: string[] = []
   page.on('pageerror', (e) => errores.push(e.message))

@@ -13,7 +13,7 @@ const botonCaja = (page: Page) => page.getByRole('button', { name: /^Tu caja/ })
 const tarjeta = (page: Page, nombre: string) =>
   page.getByRole('article').filter({ has: page.getByRole('heading', { name: nombre, exact: true }) })
 const agregar = (page: Page, nombre: string) =>
-  page.getByRole('button', { name: `Agregar ${nombre} a la caja` }).click()
+  page.getByRole('button', { name: `Agregar a la caja: ${nombre}` }).click()
 const renglon = (page: Page, nombre: string) => cajon(page).getByRole('listitem').filter({ hasText: nombre })
 const preparar = async (page: Page) => {
   await botonCaja(page).click()
@@ -230,7 +230,7 @@ test('dos pestañas comparten la caja', async ({ page, context }) => {
 test('con el teclado: agregar, llegar al máximo, quitar y volver', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await abrir(page)
-  await page.getByRole('button', { name: 'Agregar Acer ED320QR a la caja' }).focus()
+  await page.getByRole('button', { name: 'Agregar a la caja: Acer ED320QR' }).focus()
   await page.keyboard.press('Enter')
   const mas = tarjeta(page, 'Acer ED320QR').getByRole('button', { name: 'Agregar otro Acer ED320QR' })
   await expect(mas).toBeFocused()
@@ -253,7 +253,7 @@ test('con el teclado: agregar, llegar al máximo, quitar y volver', async ({ pag
   await expect(cajon(page).getByRole('heading', { name: 'Tu caja' })).toBeFocused()
   await page.keyboard.press('Escape')
   await expect(botonCaja(page)).toBeFocused()
-  await expect(page.getByRole('button', { name: 'Agregar Acer ED320QR a la caja' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Agregar a la caja: Acer ED320QR' })).toBeVisible()
 })
 
 test('la foto vuela a la caja y no deja restos', async ({ page }) => {

@@ -86,7 +86,7 @@ test('si la física no carga, las piezas quedan acomodadas en la caja', async ({
     return r.abort()
   })
   await page.goto('/')
-  await page.getByRole('button', { name: 'Agregar Acer ED320QR a la caja' }).focus()
+  await page.getByRole('button', { name: 'Agregar a la caja: Acer ED320QR' }).focus()
   await page.keyboard.press('Enter')
   const monton = page.locator('[data-parte=monton]')
   await monton.scrollIntoViewIfNeeded()
@@ -94,4 +94,10 @@ test('si la física no carga, las piezas quedan acomodadas en la caja', async ({
   expect(bloqueada).toBe(true)
   await expect(monton.locator('img')).toBeVisible()
   await expect(monton.locator('img')).toBeInViewport()
+})
+
+test('lo que no existe responde 404, y esa página no viaja en el panel', async ({ page, request }) => {
+  expect((await page.goto('/no-existe'))!.status()).toBe(404)
+  await expect(page.getByRole('heading', { level: 1, name: 'Esta página no existe' })).toBeVisible()
+  expect(await (await request.get('/panel/entrar')).text()).not.toContain('Esta página no existe')
 })

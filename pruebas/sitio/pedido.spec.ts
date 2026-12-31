@@ -9,7 +9,7 @@ test('un pedido completo: catálogo, precios verificados, WhatsApp y registro', 
 
   await page.goto('/catalogo')
   const iniciada = respuesta('/registro')
-  await page.getByRole('button', { name: 'Agregar Acer ED320QR a la caja' }).click()
+  await page.getByRole('button', { name: 'Agregar a la caja: Acer ED320QR' }).click()
   expect((await iniciada).status()).toBe(204)
 
   await page.getByRole('button', { name: /^Tu caja/ }).click()

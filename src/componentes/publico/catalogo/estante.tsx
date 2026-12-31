@@ -14,10 +14,12 @@ type Props = {
   ahora: number
   /** Es el único en pantalla: muestra todos sus productos. */
   unico: boolean
+  /** El primero de la página. */
+  primero: boolean
   alAbrir: () => void
 }
 
-export function Estante({ categoria: c, productos, ahora, unico, alAbrir }: Props) {
+export function Estante({ categoria: c, productos, ahora, unico, primero, alAbrir }: Props) {
   const visibles = unico ? productos : productos.slice(0, VISIBLES_POR_CATEGORIA)
   const ocultos = productos.length - visibles.length
   // Columnas que ocupa «cotizar» para completar la última fila, de cuatro columnas o de dos.
@@ -41,8 +43,8 @@ export function Estante({ categoria: c, productos, ahora, unico, alAbrir }: Prop
         <h2>{c.nombre}</h2>
         {!unico && productos.length > 0 && abrir(css.arriba)}
       </header>
-      <div className={css.fila} style={cotizar}>
-        <Escena categoriaId={c.id} primero={productos[0]} />
+      <div className={css.fila} data-parte="fila" style={cotizar}>
+        <Escena categoriaId={c.id} primero={productos[0]} urgente={primero} />
         {visibles.map((p) => (
           <TarjetaCatalogo
             key={p.id}

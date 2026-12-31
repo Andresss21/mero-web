@@ -6,7 +6,12 @@ import { caer } from './caer'
 import css from './escena.module.css'
 import { escenas, rutaDeEscena, type Caida } from './escenas'
 
-type Props = { categoriaId: string; primero: ProductoPublico | undefined }
+type Props = {
+  categoriaId: string
+  primero: ProductoPublico | undefined
+  /** Está arriba en la página: su fondo se pide antes que el resto. */
+  urgente?: boolean
+}
 
 const CAIDA_GENERICA: Caida[] = [{ y: -115, giro: -8 }]
 
@@ -14,7 +19,7 @@ const CAIDA_GENERICA: Caida[] = [{ y: -115, giro: -8 }]
  * Decorativa. Se arma cada vez que entra en pantalla, o al tocarla. Sin escena propia cae el primer
  * producto o, si no hay, Mero.
  */
-export function Escena({ categoriaId, primero }: Props) {
+export function Escena({ categoriaId, primero, urgente }: Props) {
   const ref = useRef<HTMLDivElement>(null)
   const escena = escenas[categoriaId]
   const foto = primero?.fotos[0]
@@ -84,7 +89,7 @@ export function Escena({ categoriaId, primero }: Props) {
       width={1200}
       height={1100}
       alt=""
-      loading="lazy"
+      {...(urgente && parte === 'base' ? { fetchPriority: 'high' } : { loading: 'lazy' })}
       data-parte={parte}
     />
   )

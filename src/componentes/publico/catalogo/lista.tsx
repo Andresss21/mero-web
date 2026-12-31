@@ -9,7 +9,7 @@ type Props = { productos: ProductoPublico[]; ahora: number; buscado: string }
 
 /** Resultados de una búsqueda o de ordenar por precio: sin escenas. */
 export const Lista = ({ productos, ahora, buscado }: Props) => (
-  <div className={css.fila} data-vacia={!productos.length || undefined}>
+  <div className={css.fila} data-parte="fila" data-vacia={!productos.length || undefined}>
     {productos.map((p) => (
       <TarjetaCatalogo
         key={p.id}

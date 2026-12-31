@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import type { CatalogoPublico } from '@/compartido/tipos/catalogo'
 import { Mero } from '../comunes/mero'
+import { seguirFoco } from '../movimiento/seguir-foco'
 import css from './cinta.module.css'
 import { escenas, rutaDeEscena } from './escenas'
 
@@ -15,6 +16,8 @@ export function Cinta({ catalogo: { categorias, productos }, elegida, alElegir }
       left: boton.offsetLeft - (rieles.current!.clientWidth - boton.offsetWidth) / 2,
     })
   }, [elegida])
+
+  useEffect(() => seguirFoco(rieles.current!), [])
 
   const opcion = (id: string, nombre: string, cantidad: number, imagen: React.ReactNode) => (
     <button key={id} type="button" aria-pressed={id === elegida} onClick={() => alElegir(id)}>
